@@ -1,4 +1,7 @@
 .venv/
+
+# Standalone repositories for PPOIS labs (lab1-lab4)
+sem3/ppois/lab1/
 sem3/ppois/lab2/
 sem3/ppois/lab3/
 sem3/ppois/lab4/

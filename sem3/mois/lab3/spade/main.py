@@ -1,7 +1,7 @@
 import asyncio
 import json
 import spade
-from rdflib import Graph, Namespace, URIRef, Literal
+from rdflib import Graph
 from spade.agent import Agent
 from spade.behaviour import CyclicBehaviour, OneShotBehaviour
 from spade.message import Message
@@ -12,8 +12,8 @@ from pyjabber.server_parameters import Parameters
 
 EX = "http://www.bank_system/ontologies/bank"
 ONTOLOGY_FILE_PATH = "/home/maksim/Documents/labs/sem3/mois/lab1/lab1.rdf"
-REQUESTS_FILE_PATH = "/home/maksim/Documents/labs/sem3/mois/lab3/sparql_requests.txt"
-RESPONSES_FILE_PATH = "/home/maksim/Documents/labs/sem3/mois/lab3/sparql_responses"
+REQUESTS_FILE_PATH = "sparql_requests.txt"
+RESPONSES_FILE_PATH = "sparql_responses.txt"
 
 
 def try_to_convert(value):
@@ -204,7 +204,6 @@ async def main():
 
 
 if __name__ == "__main__":
-
     _real_server = container.Server
 
     def _server_with_alt_ports(param=None):

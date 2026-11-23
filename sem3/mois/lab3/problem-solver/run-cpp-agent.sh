@@ -1,24 +1,3 @@
-#!/usr/bin/env bash
-# Запуск ostis-example-app только с C++-агентами из этого проекта.
-#
-# Отличие от ostis-example-app/scripts/start.sh machine:
-#   - не загружается scp-machine, поэтому SCP-агенты не выполняются
-#     и не конфликтуют с C++-агентами за один и тот же класс действия;
-#   - загружается build/Release/extensions этого проекта.
-#
-# Использование:
-#   ./run-cpp-agent.sh              # запустить машину с C++-агентами
-#   ./run-cpp-agent.sh --build      # сначала пересобрать модуль
-#   ./run-cpp-agent.sh --kb         # сначала пересобрать базу знаний
-#   ./run-cpp-agent.sh --no-web     # не запускать веб-интерфейс
-#   ./run-cpp-agent.sh --check      # после старта прогнать оба действия
-#                                   # и напечатать результат в терминал
-#
-# Обычный запуск (SCP-реализация) остаётся как раньше:
-#   cd /home/maksim/Documents/labs/tools/ostis-example-app
-#   ./scripts/start.sh machine
-#   ./scripts/start.sh web
-
 set -euo pipefail
 
 PROBLEM_SOLVER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

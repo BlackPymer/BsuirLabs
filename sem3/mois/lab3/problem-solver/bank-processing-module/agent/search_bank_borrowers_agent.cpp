@@ -21,7 +21,7 @@ ScResult SearchBankBorrowersAgent::DoProgram(ScAction &action)
     m_logger.Debug("Searching borrowers of the bank");
 
     ScStructure result = m_context.GenerateStructure();
-    result << BankKeynodes::concept_bank_client;
+    result.Append(BankKeynodes::concept_bank_client);
 
     ScIterator5Ptr const creditsIt = m_context.CreateIterator5(
         ScType::Unknown,
