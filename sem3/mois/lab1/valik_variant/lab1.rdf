@@ -1,0 +1,776 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://mois.bguir.by/ontology/personnel-management#"
+     xml:base="http://mois.bguir.by/ontology/personnel-management"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:personnel-management="http://mois.bguir.by/ontology/personnel-management#">
+    <owl:Ontology rdf:about="http://mois.bguir.by/ontology/personnel-management">
+        <rdfs:label xml:lang="ru">Онтология предметной области «Управление персоналом»</rdfs:label>
+        <owl:versionInfo>1.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#appliesFor -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#appliesFor">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Candidate"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Vacancy"/>
+        <rdfs:label xml:lang="ru">претендует на</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#contractOf -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#contractOf">
+        <owl:inverseOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#hasContract"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:label xml:lang="ru">является договором сотрудника</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#departmentOf -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#departmentOf">
+        <owl:inverseOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#hasDepartment"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Organization"/>
+        <rdfs:label xml:lang="ru">является подразделением</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#hasContract -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#hasContract">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <rdfs:label xml:lang="ru">имеет трудовой договор</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#hasDepartment -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#hasDepartment">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Organization"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <rdfs:label xml:lang="ru">имеет подразделение</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#hasHead -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#hasHead">
+        <owl:inverseOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#isHeadOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:label xml:lang="ru">имеет руководителя</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#hasSupervisor -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#hasSupervisor">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:label xml:lang="ru">имеет непосредственного руководителя</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#hasVacancy -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#hasVacancy">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Vacancy"/>
+        <rdfs:label xml:lang="ru">имеет вакансию</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#holdsPosition -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#holdsPosition">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Position"/>
+        <rdfs:label xml:lang="ru">занимает должность</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#isHeadOf -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#isHeadOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <rdfs:label xml:lang="ru">возглавляет</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#receivesBonus -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#receivesBonus">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Bonus"/>
+        <rdfs:label xml:lang="ru">получает премию</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#replaces -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#replaces">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:label xml:lang="ru">замещает</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#worksIn -->
+
+    <owl:ObjectProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#worksIn">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <rdfs:label xml:lang="ru">работает в</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#bonusAmount -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#bonusAmount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Bonus"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="ru">размер премии</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#contractNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#contractNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">номер трудового договора</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#contractStartDate -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#contractStartDate">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:label xml:lang="ru">дата начала договора</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#email -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#email">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Agent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">адрес электронной почты</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#fullName -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#fullName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Agent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">полное имя</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#hireDate -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#hireDate">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:label xml:lang="ru">дата приёма на работу</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#organizationName -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#organizationName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Organization"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">название организации</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#personnelNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#personnelNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">табельный номер</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#phone -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#phone">
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Agent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">телефон</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#salary -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#salary">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="ru">оклад</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#vacancyTitle -->
+
+    <owl:DatatypeProperty rdf:about="http://mois.bguir.by/ontology/personnel-management#vacancyTitle">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://mois.bguir.by/ontology/personnel-management#Vacancy"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="ru">наименование вакансии</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Agent -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Agent">
+        <rdfs:label xml:lang="en">agent</rdfs:label>
+        <rdfs:label xml:lang="ru">субъект</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Bonus -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Bonus">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#bonusAmount"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">bonus</rdfs:label>
+        <rdfs:label xml:lang="ru">премия</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Candidate -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Candidate">
+        <rdfs:subClassOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#Agent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#appliesFor"/>
+                <owl:someValuesFrom rdf:resource="http://mois.bguir.by/ontology/personnel-management#Vacancy"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:label xml:lang="en">candidate</rdfs:label>
+        <rdfs:label xml:lang="ru">кандидат</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Department -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Department">
+        <rdfs:subClassOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#OrganizationalUnit"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#departmentOf"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://mois.bguir.by/ontology/personnel-management#Organization"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#hasHead"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://mois.bguir.by/ontology/personnel-management#Organization"/>
+        <rdfs:label xml:lang="en">department</rdfs:label>
+        <rdfs:label xml:lang="ru">подразделение</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Employee -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Employee">
+        <rdfs:subClassOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#Agent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#hasContract"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#fullName"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">employee</rdfs:label>
+        <rdfs:label xml:lang="ru">сотрудник</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#EmploymentContract -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#EmploymentContract">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#contractNumber"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">employment contract</rdfs:label>
+        <rdfs:label xml:lang="ru">трудовой договор</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#ExternalPartTime -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#ExternalPartTime">
+        <rdfs:subClassOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#holdsPosition"/>
+                <owl:someValuesFrom rdf:resource="http://mois.bguir.by/ontology/personnel-management#Position"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#worksIn"/>
+                <owl:someValuesFrom rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://mois.bguir.by/ontology/personnel-management#StaffEmployee"/>
+        <rdfs:label xml:lang="en">external part-time employee</rdfs:label>
+        <rdfs:label xml:lang="ru">внешний совместитель</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Organization -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Organization">
+        <rdfs:subClassOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#OrganizationalUnit"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#hasDepartment"/>
+                <owl:someValuesFrom rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">organization</rdfs:label>
+        <rdfs:label xml:lang="ru">организация</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#OrganizationalUnit -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#OrganizationalUnit">
+        <rdfs:label xml:lang="en">organizational unit</rdfs:label>
+        <rdfs:label xml:lang="ru">организационная единица</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Position -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Position">
+        <rdfs:label xml:lang="en">position</rdfs:label>
+        <rdfs:label xml:lang="ru">должность</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#StaffEmployee -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#StaffEmployee">
+        <rdfs:subClassOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#Employee"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#holdsPosition"/>
+                <owl:someValuesFrom rdf:resource="http://mois.bguir.by/ontology/personnel-management#Position"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://mois.bguir.by/ontology/personnel-management#worksIn"/>
+                <owl:someValuesFrom rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">staff employee</rdfs:label>
+        <rdfs:label xml:lang="ru">штатный сотрудник</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#Vacancy -->
+
+    <owl:Class rdf:about="http://mois.bguir.by/ontology/personnel-management#Vacancy">
+        <rdfs:label xml:lang="en">vacancy</rdfs:label>
+        <rdfs:label xml:lang="ru">вакансия</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#bonus_petrova -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#bonus_petrova">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Bonus"/>
+        <bonusAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1500.00</bonusAmount>
+        <rdfs:label xml:lang="ru">Премия Петровой А. С.</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#candidate_smirnov -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#candidate_smirnov">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Candidate"/>
+        <appliesFor rdf:resource="http://mois.bguir.by/ontology/personnel-management#vacancy_ml_developer"/>
+        <fullName>Смирнов Алексей Игоревич</fullName>
+        <rdfs:label xml:lang="ru">Смирнов Алексей Игоревич</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#candidate_volkova -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#candidate_volkova">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Candidate"/>
+        <appliesFor rdf:resource="http://mois.bguir.by/ontology/personnel-management#vacancy_qa"/>
+        <fullName>Волкова Мария Дмитриевна</fullName>
+        <rdfs:label xml:lang="ru">Волкова Мария Дмитриевна</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#contract_ivanov -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#contract_ivanov">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <contractOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_ivanov"/>
+        <contractNumber>C-001</contractNumber>
+        <contractStartDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-06-15</contractStartDate>
+        <rdfs:label xml:lang="ru">Трудовой договор № C-001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#contract_kuznetsov -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#contract_kuznetsov">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <contractOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_kuznetsov"/>
+        <contractNumber>C-004</contractNumber>
+        <contractStartDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-01</contractStartDate>
+        <rdfs:label xml:lang="ru">Трудовой договор № C-004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#contract_petrova -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#contract_petrova">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <contractOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_petrova"/>
+        <contractNumber>C-003</contractNumber>
+        <contractStartDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-02-08</contractStartDate>
+        <rdfs:label xml:lang="ru">Трудовой договор № C-003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#contract_sidorov -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#contract_sidorov">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#EmploymentContract"/>
+        <contractOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_sidorov"/>
+        <contractNumber>C-002</contractNumber>
+        <contractStartDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-09-01</contractStartDate>
+        <rdfs:label xml:lang="ru">Трудовой договор № C-002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#department_hr -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#department_hr">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <departmentOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#organization_it_soft"/>
+        <hasHead rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_ivanov"/>
+        <rdfs:label xml:lang="ru">Отдел кадров</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#department_it -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#department_it">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Department"/>
+        <departmentOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#organization_it_soft"/>
+        <hasHead rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_sidorov"/>
+        <hasVacancy rdf:resource="http://mois.bguir.by/ontology/personnel-management#vacancy_ml_developer"/>
+        <hasVacancy rdf:resource="http://mois.bguir.by/ontology/personnel-management#vacancy_qa"/>
+        <rdfs:label xml:lang="ru">Отдел разработки</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#employee_ivanov -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#employee_ivanov">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#StaffEmployee"/>
+        <hasContract rdf:resource="http://mois.bguir.by/ontology/personnel-management#contract_ivanov"/>
+        <holdsPosition rdf:resource="http://mois.bguir.by/ontology/personnel-management#position_hr_manager"/>
+        <isHeadOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_hr"/>
+        <worksIn rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_hr"/>
+        <fullName>Иванов Иван Иванович</fullName>
+        <hireDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-06-15</hireDate>
+        <personnelNumber>P-0001</personnelNumber>
+        <salary rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2600.00</salary>
+        <rdfs:label xml:lang="ru">Иванов Иван Иванович</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#employee_kuznetsov -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#employee_kuznetsov">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#ExternalPartTime"/>
+        <hasContract rdf:resource="http://mois.bguir.by/ontology/personnel-management#contract_kuznetsov"/>
+        <hasSupervisor rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_sidorov"/>
+        <holdsPosition rdf:resource="http://mois.bguir.by/ontology/personnel-management#position_qa"/>
+        <replaces rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_petrova"/>
+        <worksIn rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_it"/>
+        <fullName>Кузнецов Дмитрий Олегович</fullName>
+        <hireDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-01</hireDate>
+        <personnelNumber>P-0004</personnelNumber>
+        <salary rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1200.00</salary>
+        <rdfs:label xml:lang="ru">Кузнецов Дмитрий Олегович</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#employee_petrova -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#employee_petrova">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#StaffEmployee"/>
+        <hasContract rdf:resource="http://mois.bguir.by/ontology/personnel-management#contract_petrova"/>
+        <hasSupervisor rdf:resource="http://mois.bguir.by/ontology/personnel-management#employee_sidorov"/>
+        <holdsPosition rdf:resource="http://mois.bguir.by/ontology/personnel-management#position_ml_developer"/>
+        <receivesBonus rdf:resource="http://mois.bguir.by/ontology/personnel-management#bonus_petrova"/>
+        <worksIn rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_it"/>
+        <fullName>Петрова Анна Сергеевна</fullName>
+        <hireDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2021-02-08</hireDate>
+        <personnelNumber>P-0003</personnelNumber>
+        <salary rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2400.00</salary>
+        <rdfs:label xml:lang="ru">Петрова Анна Сергеевна</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#employee_sidorov -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#employee_sidorov">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#StaffEmployee"/>
+        <hasContract rdf:resource="http://mois.bguir.by/ontology/personnel-management#contract_sidorov"/>
+        <holdsPosition rdf:resource="http://mois.bguir.by/ontology/personnel-management#position_it_head"/>
+        <isHeadOf rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_it"/>
+        <worksIn rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_it"/>
+        <fullName>Сидоров Пётр Алексеевич</fullName>
+        <hireDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-09-01</hireDate>
+        <personnelNumber>P-0002</personnelNumber>
+        <salary rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3100.00</salary>
+        <rdfs:label xml:lang="ru">Сидоров Пётр Алексеевич</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#organization_it_soft -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#organization_it_soft">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Organization"/>
+        <hasDepartment rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_hr"/>
+        <hasDepartment rdf:resource="http://mois.bguir.by/ontology/personnel-management#department_it"/>
+        <organizationName>ООО «АйТиСофт»</organizationName>
+        <rdfs:label xml:lang="ru">ООО «АйТиСофт»</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#position_hr_manager -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#position_hr_manager">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Position"/>
+        <rdfs:label xml:lang="ru">Менеджер по персоналу</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#position_it_head -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#position_it_head">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Position"/>
+        <rdfs:label xml:lang="ru">Руководитель отдела разработки</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#position_ml_developer -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#position_ml_developer">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Position"/>
+        <rdfs:label xml:lang="ru">ML-разработчик</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#position_qa -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#position_qa">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Position"/>
+        <rdfs:label xml:lang="ru">QA-инженер</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#vacancy_ml_developer -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#vacancy_ml_developer">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Vacancy"/>
+        <vacancyTitle>ML-разработчик</vacancyTitle>
+        <rdfs:label xml:lang="ru">Вакансия «ML-разработчик»</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://mois.bguir.by/ontology/personnel-management#vacancy_qa -->
+
+    <owl:NamedIndividual rdf:about="http://mois.bguir.by/ontology/personnel-management#vacancy_qa">
+        <rdf:type rdf:resource="http://mois.bguir.by/ontology/personnel-management#Vacancy"/>
+        <vacancyTitle>QA-инженер</vacancyTitle>
+        <rdfs:label xml:lang="ru">Вакансия «QA-инженер»</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

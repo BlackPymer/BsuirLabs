@@ -50,6 +50,20 @@ ScResult SearchBankBorrowersAgent::DoProgram(ScAction &action)
                 continue;
 
             result << borrowerAddr;
+
+            // Привязать заёмщика к его классу, иначе элемент «висит» в
+            // результате без типа и не отображается в интерфейсе.
+            if (!m_context.CheckConnector(
+                    BankKeynodes::concept_borrower,
+                    borrowerAddr,
+                    ScType::ConstPermPosArc))
+            {
+                m_context.GenerateConnector(
+                    ScType::ConstPermPosArc,
+                    BankKeynodes::concept_borrower,
+                    borrowerAddr);
+            }
+
             ++foundCount;
         }
     }

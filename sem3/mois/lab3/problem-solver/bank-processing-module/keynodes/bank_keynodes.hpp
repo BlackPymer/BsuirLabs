@@ -19,6 +19,8 @@ public:
         "concept_bank_account", ScType::ConstNodeClass};
     static inline ScKeynode const concept_bank_client{
         "concept_bank_client", ScType::ConstNodeClass};
+    static inline ScKeynode const concept_borrower{
+        "concept_borrower", ScType::ConstNodeClass};
     static inline ScKeynode const concept_credit{
         "concept_credit", ScType::ConstNodeClass};
 

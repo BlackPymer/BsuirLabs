@@ -160,6 +160,30 @@ program_for_searching_bank_borrowers = [*
             _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_result_set_to_borrower;;
             _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._borrower;;
 
+            _=> nrel_goto:: .._check_borrower_has_class;;
+        *);;
+
+        //заемщику нужна дуга от класса, иначе он не отобразится в UI
+        _-> .._check_borrower_has_class
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_borrower;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_borrower_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._borrower;;
+
+            _=> nrel_then:: .._print_that_borrower_was_added;;
+            _=> nrel_else:: .._link_borrower_to_class;;
+        *);;
+
+        _-> .._link_borrower_to_class
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_borrower;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_borrower_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._borrower;;
+
             _=> nrel_goto:: .._print_that_borrower_was_added;;
         *);;
 

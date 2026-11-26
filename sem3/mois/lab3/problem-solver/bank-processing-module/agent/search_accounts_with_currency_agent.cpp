@@ -55,6 +55,20 @@ ScResult SearchAccountsWithCurrencyAgent::DoProgram(ScAction &action)
         if (!result.Has(accountAddr, ScType::ConstPermPosArc))
         {
             result << accountAddr;
+
+            // Привязать счёт к его классу (аналогично тому, как это
+            // сделано в онтологии), чтобы элемент отображался в UI.
+            if (!m_context.CheckConnector(
+                    BankKeynodes::concept_bank_account,
+                    accountAddr,
+                    ScType::ConstPermPosArc))
+            {
+                m_context.GenerateConnector(
+                    ScType::ConstPermPosArc,
+                    BankKeynodes::concept_bank_account,
+                    accountAddr);
+            }
+
             ++foundCount;
         }
     }

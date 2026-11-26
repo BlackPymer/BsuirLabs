@@ -137,6 +137,30 @@ program_for_searching_accounts_with_currency = [*
             _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_result_set_to_account;;
             _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._account;;
 
+            _=> nrel_goto:: .._check_account_has_class;;
+        *);;
+
+        //счету нужна дуга от класса, иначе он не отобразится в UI
+        _-> .._check_account_has_class
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_bank_account;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_account_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._account;;
+
+            _=> nrel_then:: .._get_next_account;;
+            _=> nrel_else:: .._link_account_to_class;;
+        *);;
+
+        _-> .._link_account_to_class
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_bank_account;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_account_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._account;;
+
             _=> nrel_goto:: .._get_next_account;;
         *);;
 

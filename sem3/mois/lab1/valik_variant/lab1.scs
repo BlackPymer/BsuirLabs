@@ -1,0 +1,20 @@
+concept_staff_employee
+<- sc_node_class;
+=> nrel_main_idtf:
+    [штатный сотрудник]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [staff employee]
+    (* <- lang_en;; *);
+=> nrel_definition:
+    [Штатный сотрудник — это сотрудник, для которого работа в данной организации является основной, который подчиняется правилам внутреннего трудового распорядка и имеет заключённый трудовой договор.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A staff employee is an employee for whom work in the organization is the primary job, who follows the internal labour regulations and has a concluded employment contract.]
+    (* <- lang_en;; *);
+<= nrel_inclusion:
+    concept_employee;
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+-> rrel_example:
+    employee_petrova;;
