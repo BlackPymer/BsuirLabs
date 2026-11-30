@@ -1,0 +1,178 @@
+{
+  "url": "ws://localhost:8090/ws",
+  "scp": [
+    {
+      "id": "SCP-1",
+      "description": "IT + ML-разработчик: непустой результат",
+      "program": "test_program_for_searching_it_ml_executors",
+      "action": "ScAddr(524289)",
+      "status": "action_finished_successfully",
+      "result": "ScAddr(655467)",
+      "members": [
+        {
+          "addr": "ScAddr(157288)",
+          "idtf": "сотрудник"
+        },
+        {
+          "addr": "ScAddr(211789)",
+          "idtf": "Сидоров Пётр Алексеевич"
+        },
+        {
+          "addr": "ScAddr(211814)",
+          "idtf": "Петрова Анна Сергеевна"
+        },
+        {
+          "addr": "ScAddr(211872)",
+          "idtf": "Фёдоров Никита Владимирович"
+        }
+      ]
+    },
+    {
+      "id": "SCP-2",
+      "description": "IT + QA-инженер: кандидат исключён по руководителю",
+      "program": "test_program_for_searching_it_qa_executors",
+      "action": "ScAddr(524419)",
+      "status": "action_finished_successfully",
+      "result": "ScAddr(721152)",
+      "members": [
+        {
+          "addr": "ScAddr(157288)",
+          "idtf": "сотрудник"
+        },
+        {
+          "addr": "ScAddr(211789)",
+          "idtf": "Сидоров Пётр Алексеевич"
+        }
+      ]
+    },
+    {
+      "id": "SCP-3",
+      "description": "Некорректный аргумент: организация вместо подразделения",
+      "program": "test_program_for_searching_with_incorrect_argument",
+      "action": "ScAddr(524549)",
+      "status": "action_finished_successfully",
+      "result": null,
+      "members": []
+    }
+  ],
+  "agent": [
+    {
+      "id": "SCP-AGENT-1",
+      "description": "IT + ML-разработчик",
+      "department": "department_it",
+      "position": "position_ml_developer",
+      "action": "ScAddr(524679)",
+      "status": "action_finished_successfully",
+      "members": [
+        {
+          "addr": "ScAddr(157288)",
+          "idtf": "сотрудник"
+        },
+        {
+          "addr": "ScAddr(211789)",
+          "idtf": "Сидоров Пётр Алексеевич"
+        },
+        {
+          "addr": "ScAddr(211814)",
+          "idtf": "Петрова Анна Сергеевна"
+        },
+        {
+          "addr": "ScAddr(211872)",
+          "idtf": "Фёдоров Никита Владимирович"
+        }
+      ]
+    },
+    {
+      "id": "SCP-AGENT-2",
+      "description": "IT + QA-инженер: пустой результат после доп. условия",
+      "department": "department_it",
+      "position": "position_qa",
+      "action": "ScAddr(524703)",
+      "status": "action_finished_successfully",
+      "members": [
+        {
+          "addr": "ScAddr(157288)",
+          "idtf": "сотрудник"
+        },
+        {
+          "addr": "ScAddr(211789)",
+          "idtf": "Сидоров Пётр Алексеевич"
+        }
+      ]
+    },
+    {
+      "id": "SCP-AGENT-3",
+      "description": "Некорректный класс подразделения",
+      "department": "organization_it_soft",
+      "position": "position_ml_developer",
+      "action": "ScAddr(524727)",
+      "status": "action_finished_unsuccessfully",
+      "members": []
+    },
+    {
+      "id": "SCP-AGENT-4",
+      "description": "Отсутствует обязательный аргумент position",
+      "department": "department_it",
+      "position": null,
+      "action": "ScAddr(524751)",
+      "status": "action_finished_unsuccessfully",
+      "members": []
+    },
+    {
+      "id": "SCP-AGENT-5",
+      "description": "Корректные аргументы, подходящих сотрудников нет",
+      "department": "department_hr",
+      "position": "position_qa",
+      "action": "ScAddr(524773)",
+      "status": "action_finished_successfully",
+      "members": [
+        {
+          "addr": "ScAddr(157288)",
+          "idtf": "сотрудник"
+        },
+        {
+          "addr": "ScAddr(211760)",
+          "idtf": "Иванов Иван Иванович"
+        }
+      ]
+    },
+    {
+      "id": "SCP-AGENT-6",
+      "description": "Повторный запрос с теми же аргументами",
+      "runs": [
+        {
+          "action": "ScAddr(658894)",
+          "status": "action_finished_successfully",
+          "members": [
+            "Петрова Анна Сергеевна",
+            "Сидоров Пётр Алексеевич",
+            "Фёдоров Никита Владимирович",
+            "сотрудник"
+          ]
+        },
+        {
+          "action": "ScAddr(658918)",
+          "status": "action_finished_successfully",
+          "members": [
+            "Петрова Анна Сергеевна",
+            "Сидоров Пётр Алексеевич",
+            "Фёдоров Никита Владимирович",
+            "сотрудник"
+          ]
+        }
+      ],
+      "same_result": true
+    }
+  ],
+  "template_search": {
+    "department": "department_it",
+    "position": "position_ml_developer",
+    "employees": [
+      "Петрова Анна Сергеевна",
+      "Фёдоров Никита Владимирович"
+    ],
+    "heads": [
+      "Сидоров Пётр Алексеевич"
+    ]
+  }
+}

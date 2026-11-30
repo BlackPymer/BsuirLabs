@@ -1,0 +1,252 @@
+program_for_searching_department_executors
+=> nrel_main_idtf:
+    [Программа подбора исполнителей в подразделении на заданной должности]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_main_idtf:
+    [Program for searching department executors for specified position]
+    (*
+        <- lang_en;;
+    *);
+<- scp_program;
+-> rrel_key_sc_element:
+    .._process;;
+
+program_for_searching_department_executors = [*
+    .._process
+    <-_ scp_process;
+
+    _-> rrel_1:: rrel_in:: .._department;
+    _-> rrel_2:: rrel_in:: .._position;
+    _-> rrel_3:: rrel_out:: .._result;
+
+    <=_ nrel_decomposition_of_action:: _...
+    (*
+        // Проверка, что первый аргумент является подразделением.
+        _-> rrel_1:: .._check_department
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_department;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_department_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._department;;
+
+            _=> nrel_then:: .._check_position;;
+            _=> nrel_else:: .._print_that_department_is_incorrect;;
+        *);;
+
+        // Проверка, что второй аргумент является должностью.
+        _-> .._check_position
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_position;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_position_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._position;;
+
+            _=> nrel_then:: .._search_department_head;;
+            _=> nrel_else:: .._print_that_position_is_incorrect;;
+        *);;
+
+        // Поиск руководителя подразделения (sc-шаблон 3: руководитель + должность).
+        _-> .._search_department_head
+        (*
+            <-_ searchSetStr5;;
+
+            _-> rrel_1:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: .._head;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_common_arc:: .._arc_head_department;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._department;;
+            _-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_head_relation;;
+            _-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_is_head_of;;
+
+            _-> rrel_set_1:: rrel_assign:: rrel_scp_var:: .._heads;;
+
+            _=> nrel_then:: .._get_head_from_set;;
+            _=> nrel_else:: .._generate_result_structure_without_head;;
+        *);;
+
+        _-> .._get_head_from_set
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._heads;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_heads_to_head;;
+            _-> rrel_3:: rrel_assign:: rrel_scp_var:: .._head;;
+
+            _=> nrel_then:: .._pop_head_from_set;;
+            _=> nrel_else:: .._generate_result_structure_without_head;;
+        *);;
+
+        _-> .._pop_head_from_set
+        (*
+            <-_ eraseEl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: rrel_erase:: .._arc_from_heads_to_head;;
+
+            _=> nrel_goto:: .._generate_result_structure;;
+        *);;
+
+        // Непустая структура результата: класс «сотрудник» + руководитель.
+        _-> .._generate_result_structure
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: rrel_structure:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: concept_employee;;
+
+            _=> nrel_goto:: .._add_head_to_result;;
+        *);;
+
+        _-> .._add_head_to_result
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_head;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._head;;
+
+            _=> nrel_goto:: .._search_department_employees;;
+        *);;
+
+        // Пустая структура результата, если руководитель не задан.
+        _-> .._generate_result_structure_without_head
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: rrel_structure:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_class_no_head;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: concept_employee;;
+
+            _=> nrel_goto:: .._print_that_department_has_no_head;;
+        *);;
+
+        // Поиск всех сотрудников подразделения (sc-шаблон 2).
+        _-> .._search_department_employees
+        (*
+            <-_ searchSetStr5;;
+
+            _-> rrel_1:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: .._employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_common_arc:: .._arc_employee_department;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._department;;
+            _-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_works_in_relation;;
+            _-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_works_in;;
+
+            _-> rrel_set_1:: rrel_assign:: rrel_scp_var:: .._employees;;
+
+            _=> nrel_then:: .._get_next_employee;;
+            _=> nrel_else:: .._return;;
+        *);;
+
+        // Перебор найденных сотрудников до исчерпания множества.
+        _-> .._get_next_employee
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._employees;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_employees_to_employee;;
+            _-> rrel_3:: rrel_assign:: rrel_scp_var:: .._employee;;
+
+            _=> nrel_then:: .._pop_employee_from_set;;
+            _=> nrel_else:: .._return;;
+        *);;
+
+        _-> .._pop_employee_from_set
+        (*
+            <-_ eraseEl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: rrel_erase:: .._arc_from_employees_to_employee;;
+
+            _=> nrel_goto:: .._check_employee_is_staff;;
+        *);;
+
+        // Дополнительное условие 1: только штатные сотрудники.
+        _-> .._check_employee_is_staff
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_staff_employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_employee_staff_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._employee;;
+
+            _=> nrel_then:: .._check_employee_position;;
+            _=> nrel_else:: .._get_next_employee;;
+        *);;
+
+        // Дополнительное условие 2: сотрудник занимает заданную должность.
+        _-> .._check_employee_position
+        (*
+            <-_ searchElStr5;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_common_arc:: .._arc_employee_position;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._position;;
+            _-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_holds_position_relation;;
+            _-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_holds_position;;
+
+            _=> nrel_then:: .._check_employee_supervisor;;
+            _=> nrel_else:: .._get_next_employee;;
+        *);;
+
+        // Дополнительное условие 3: руководитель сотрудника — руководитель
+        // подразделения. Это же условие исключает самого руководителя.
+        _-> .._check_employee_supervisor
+        (*
+            <-_ searchElStr5;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_common_arc:: .._arc_employee_supervisor;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._head;;
+            _-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_has_supervisor_relation;;
+            _-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_has_supervisor;;
+
+            _=> nrel_then:: .._add_employee_to_result;;
+            _=> nrel_else:: .._get_next_employee;;
+        *);;
+
+        _-> .._add_employee_to_result
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_employee;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._employee;;
+
+            _=> nrel_goto:: .._get_next_employee;;
+        *);;
+
+        // Ошибочные аргументы: результат не формируется.
+        _-> .._print_that_department_is_incorrect
+        (*
+            <-_ printNl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is not department];;
+
+            _=> nrel_goto:: .._return;;
+        *);;
+
+        _-> .._print_that_position_is_incorrect
+        (*
+            <-_ printNl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is not position];;
+
+            _=> nrel_goto:: .._return;;
+        *);;
+
+        _-> .._print_that_department_has_no_head
+        (*
+            <-_ printNl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified department has no head — result is empty];;
+
+            _=> nrel_goto:: .._return;;
+        *);;
+
+        _-> .._return
+        (*
+            <-_ return;;
+        *);;
+    *);;
+*];;

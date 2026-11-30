@@ -1,0 +1,123 @@
+RDF triples: 381
+
+=== department_it + position_ml_developer ===
+{
+  "status": "ok",
+  "message": "Найдено сотрудников: 2",
+  "request": {
+    "department": "department_it",
+    "position": "position_ml_developer"
+  },
+  "head": {
+    "uri": "employee_sidorov",
+    "name": "Сидоров Пётр Алексеевич",
+    "position": "Руководитель отдела разработки"
+  },
+  "employees": [
+    {
+      "uri": "employee_petrova",
+      "name": "Петрова Анна Сергеевна",
+      "position": "ML-разработчик",
+      "supervisor": "employee_sidorov"
+    },
+    {
+      "uri": "employee_fedorov",
+      "name": "Фёдоров Никита Владимирович",
+      "position": "ML-разработчик",
+      "supervisor": "employee_sidorov"
+    }
+  ],
+  "excluded": []
+}
+
+=== department_hr + position_qa ===
+{
+  "status": "empty",
+  "message": "Подходящих сотрудников нет (пустой результат)",
+  "request": {
+    "department": "department_hr",
+    "position": "position_qa"
+  },
+  "head": {
+    "uri": "employee_ivanov",
+    "name": "Иванов Иван Иванович",
+    "position": "Менеджер по персоналу"
+  },
+  "employees": [],
+  "excluded": []
+}
+
+=== department_it + position_qa ===
+{
+  "status": "empty",
+  "message": "Подходящих сотрудников нет (пустой результат)",
+  "request": {
+    "department": "department_it",
+    "position": "position_qa"
+  },
+  "head": {
+    "uri": "employee_sidorov",
+    "name": "Сидоров Пётр Алексеевич",
+    "position": "Руководитель отдела разработки"
+  },
+  "employees": [],
+  "excluded": [
+    {
+      "uri": "employee_morozov",
+      "name": "Морозов Артём Сергеевич",
+      "position": "QA-инженер",
+      "reason": "supervisor_mismatch",
+      "supervisor": "employee_petrova"
+    }
+  ]
+}
+
+=== department_hr + position_hr_manager ===
+{
+  "status": "empty",
+  "message": "Подходящих сотрудников нет (пустой результат)",
+  "request": {
+    "department": "department_hr",
+    "position": "position_hr_manager"
+  },
+  "head": {
+    "uri": "employee_ivanov",
+    "name": "Иванов Иван Иванович",
+    "position": "Менеджер по персоналу"
+  },
+  "employees": [],
+  "excluded": [
+    {
+      "uri": "employee_ivanov",
+      "name": "Иванов Иван Иванович",
+      "position": "Менеджер по персоналу",
+      "reason": "is_department_head"
+    }
+  ]
+}
+
+=== organization_it_soft + position_ml_developer ===
+{
+  "status": "refused",
+  "message": "Аргумент не является подразделением: organization_it_soft",
+  "request": {
+    "department": "organization_it_soft",
+    "position": "position_ml_developer"
+  },
+  "head": null,
+  "employees": [],
+  "excluded": []
+}
+
+=== department_it + position_ceo ===
+{
+  "status": "refused",
+  "message": "Должность не найдена: position_ceo",
+  "request": {
+    "department": "department_it",
+    "position": "position_ceo"
+  },
+  "head": null,
+  "employees": [],
+  "excluded": []
+}

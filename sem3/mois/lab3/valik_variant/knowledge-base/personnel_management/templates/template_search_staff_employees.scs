@@ -1,0 +1,18 @@
+@search_staff_employees_template = {
+    rrel_init_template: {
+        rrel_template: [*
+            @output_param1 = (.._employee <-_ concept_staff_employee);;
+        *];
+        rrel_template_output_params: {
+            @output_param1
+        }
+    } (* <- nrel_search_set_template;; *)
+};;
+
+@search_staff_employees_template
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска всех штатных сотрудников]
+    (*
+        <- lang_ru;;
+    *);;

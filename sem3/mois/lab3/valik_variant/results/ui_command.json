@@ -1,0 +1,96 @@
+{
+  "commands": [
+    {
+      "info": {
+        "command_idtf": "ui_menu_for_searching_department_executors",
+        "command": "Подобрать исполнителей в подразделении на должности",
+        "is_atom_command": true,
+        "is_view_kb_command": true
+      },
+      "template_members": [
+        "действие. подбор исполнителей в подразделении на заданной должности",
+        "1'",
+        "ScAddr(115191)",
+        "2'",
+        "ScAddr(226012)",
+        "ScAddr(122342)",
+        "ScAddr(226013)",
+        "действие",
+        "ScAddr(226014)",
+        "ScAddr(226015)",
+        "ScAddr(226016)",
+        "ScAddr(226017)",
+        "ScAddr(226018)"
+      ]
+    },
+    {
+      "info": {
+        "command_idtf": "ui_menu_for_searching_department_executors_cpp",
+        "command": "Подобрать исполнителей в подразделении (C++)",
+        "is_atom_command": true,
+        "is_view_kb_command": true
+      },
+      "template_members": [
+        "действие. подбор исполнителей в подразделении (реализация на C++)",
+        "1'",
+        "ScAddr(115191)",
+        "2'",
+        "ScAddr(200234)",
+        "ScAddr(122342)",
+        "ScAddr(200235)",
+        "действие",
+        "ScAddr(200236)",
+        "ScAddr(200237)",
+        "ScAddr(200238)",
+        "ScAddr(200239)",
+        "ScAddr(200240)"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "action_class": "action_search_department_executors",
+      "department": "department_it",
+      "position": "position_ml_developer",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник",
+        "Сидоров Пётр Алексеевич",
+        "Петрова Анна Сергеевна",
+        "Фёдоров Никита Владимирович"
+      ]
+    },
+    {
+      "action_class": "action_search_department_executors",
+      "department": "department_it",
+      "position": "position_qa",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник",
+        "Сидоров Пётр Алексеевич"
+      ]
+    },
+    {
+      "action_class": "action_search_department_executors_cpp",
+      "department": "department_it",
+      "position": "position_ml_developer",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник",
+        "Сидоров Пётр Алексеевич",
+        "Фёдоров Никита Владимирович",
+        "Петрова Анна Сергеевна"
+      ]
+    },
+    {
+      "action_class": "action_search_department_executors_cpp",
+      "department": "department_it",
+      "position": "position_qa",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник",
+        "Сидоров Пётр Алексеевич"
+      ]
+    }
+  ]
+}

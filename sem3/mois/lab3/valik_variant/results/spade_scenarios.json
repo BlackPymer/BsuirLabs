@@ -1,0 +1,363 @@
+{
+  "generated_at": "2026-11-30T18:53:50.326850+00:00",
+  "server_jid": "knowledge-server@localhost",
+  "ontology": "personnel/1",
+  "protocol": "semantic-query/1",
+  "scenarios": [
+    {
+      "id": "S1",
+      "description": "Корректные аргументы, несколько подходящих сотрудников",
+      "department": "department_it",
+      "position": "position_ml_developer",
+      "thread": "scenario-s1-1796064830326",
+      "elapsed_s": 0.286,
+      "thread_ok": true,
+      "sender_ok": true,
+      "response": {
+        "performative": "inform",
+        "thread": "scenario-s1-1796064830326",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "ok",
+          "message": "Найдено сотрудников: 2",
+          "request": {
+            "department": "department_it",
+            "position": "position_ml_developer"
+          },
+          "head": {
+            "uri": "employee_sidorov",
+            "name": "Сидоров Пётр Алексеевич",
+            "position": "Руководитель отдела разработки"
+          },
+          "employees": [
+            {
+              "uri": "employee_petrova",
+              "name": "Петрова Анна Сергеевна",
+              "position": "ML-разработчик",
+              "supervisor": "employee_sidorov"
+            },
+            {
+              "uri": "employee_fedorov",
+              "name": "Фёдоров Никита Владимирович",
+              "position": "ML-разработчик",
+              "supervisor": "employee_sidorov"
+            }
+          ],
+          "excluded": []
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "description": "Корректные аргументы, подходящих сотрудников нет",
+      "department": "department_hr",
+      "position": "position_qa",
+      "thread": "scenario-s2-1796064830613",
+      "elapsed_s": 0.061,
+      "thread_ok": true,
+      "sender_ok": true,
+      "response": {
+        "performative": "inform",
+        "thread": "scenario-s2-1796064830613",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "empty",
+          "message": "Подходящих сотрудников нет (пустой результат)",
+          "request": {
+            "department": "department_hr",
+            "position": "position_qa"
+          },
+          "head": {
+            "uri": "employee_ivanov",
+            "name": "Иванов Иван Иванович",
+            "position": "Менеджер по персоналу"
+          },
+          "employees": [],
+          "excluded": []
+        }
+      }
+    },
+    {
+      "id": "S3",
+      "description": "Кандидат есть, но исключён дополнительным условием",
+      "department": "department_it",
+      "position": "position_qa",
+      "thread": "scenario-s3-1796064830674",
+      "elapsed_s": 0.064,
+      "thread_ok": true,
+      "sender_ok": true,
+      "response": {
+        "performative": "inform",
+        "thread": "scenario-s3-1796064830674",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "empty",
+          "message": "Подходящих сотрудников нет (пустой результат)",
+          "request": {
+            "department": "department_it",
+            "position": "position_qa"
+          },
+          "head": {
+            "uri": "employee_sidorov",
+            "name": "Сидоров Пётр Алексеевич",
+            "position": "Руководитель отдела разработки"
+          },
+          "employees": [],
+          "excluded": [
+            {
+              "uri": "employee_morozov",
+              "name": "Морозов Артём Сергеевич",
+              "position": "QA-инженер",
+              "reason": "supervisor_mismatch",
+              "supervisor": "employee_petrova"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "S4",
+      "description": "Отсутствует обязательный аргумент position",
+      "department": "department_it",
+      "position": null,
+      "thread": "scenario-s4-1796064830738",
+      "elapsed_s": 0.001,
+      "thread_ok": true,
+      "sender_ok": true,
+      "response": {
+        "performative": "refuse",
+        "thread": "scenario-s4-1796064830738",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "refused",
+          "message": "Не заданы обязательные параметры: position",
+          "request": {
+            "department": "department_it",
+            "position": ""
+          },
+          "head": null,
+          "employees": [],
+          "excluded": []
+        }
+      }
+    },
+    {
+      "id": "S5",
+      "description": "Недопустимый класс аргумента department (организация)",
+      "department": "organization_it_soft",
+      "position": "position_ml_developer",
+      "thread": "scenario-s5-1796064830740",
+      "elapsed_s": 0.007,
+      "thread_ok": true,
+      "sender_ok": true,
+      "response": {
+        "performative": "refuse",
+        "thread": "scenario-s5-1796064830740",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "refused",
+          "message": "Аргумент не является подразделением: organization_it_soft",
+          "request": {
+            "department": "organization_it_soft",
+            "position": "position_ml_developer"
+          },
+          "head": null,
+          "employees": [],
+          "excluded": []
+        }
+      }
+    },
+    {
+      "id": "S6",
+      "description": "Повторный запрос с теми же аргументами",
+      "department": "department_it",
+      "position": "position_ml_developer",
+      "thread": "scenario-s6-1796064830748",
+      "elapsed_s": 0.063,
+      "thread_ok": true,
+      "sender_ok": true,
+      "response": {
+        "performative": "inform",
+        "thread": "scenario-s6-1796064830748",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "ok",
+          "message": "Найдено сотрудников: 2",
+          "request": {
+            "department": "department_it",
+            "position": "position_ml_developer"
+          },
+          "head": {
+            "uri": "employee_sidorov",
+            "name": "Сидоров Пётр Алексеевич",
+            "position": "Руководитель отдела разработки"
+          },
+          "employees": [
+            {
+              "uri": "employee_petrova",
+              "name": "Петрова Анна Сергеевна",
+              "position": "ML-разработчик",
+              "supervisor": "employee_sidorov"
+            },
+            {
+              "uri": "employee_fedorov",
+              "name": "Фёдоров Никита Владимирович",
+              "position": "ML-разработчик",
+              "supervisor": "employee_sidorov"
+            }
+          ],
+          "excluded": []
+        }
+      }
+    },
+    {
+      "id": "S7",
+      "description": "Несуществующая должность",
+      "department": "department_it",
+      "position": "position_ceo",
+      "thread": "scenario-s7-1796064830812",
+      "elapsed_s": 0.007,
+      "thread_ok": true,
+      "sender_ok": true,
+      "response": {
+        "performative": "refuse",
+        "thread": "scenario-s7-1796064830812",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "refused",
+          "message": "Должность не найдена: position_ceo",
+          "request": {
+            "department": "department_it",
+            "position": "position_ceo"
+          },
+          "head": null,
+          "employees": [],
+          "excluded": []
+        }
+      }
+    }
+  ],
+  "timeout_scenario": {
+    "thread": "scenario-timeout-1796064830819",
+    "timeout_s": 2.5,
+    "timed_out": true,
+    "elapsed_s": 2.5,
+    "response": {
+      "status": "timeout",
+      "message": "Ответ не получен за отведённое время"
+    }
+  },
+  "parallel_scenario": {
+    "requests": [
+      {
+        "thread": "parallel-1796064833320-1",
+        "department": "department_it",
+        "position": "position_ml_developer"
+      },
+      {
+        "thread": "parallel-1796064833320-2",
+        "department": "department_it",
+        "position": "position_qa"
+      },
+      {
+        "thread": "parallel-1796064833320-3",
+        "department": "department_hr",
+        "position": "position_qa"
+      }
+    ],
+    "received": 3,
+    "missing_threads": [],
+    "all_threads_matched": true,
+    "replies": {
+      "parallel-1796064833320-1": {
+        "performative": "inform",
+        "thread": "parallel-1796064833320-1",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "ok",
+          "message": "Найдено сотрудников: 2",
+          "request": {
+            "department": "department_it",
+            "position": "position_ml_developer"
+          },
+          "head": {
+            "uri": "employee_sidorov",
+            "name": "Сидоров Пётр Алексеевич",
+            "position": "Руководитель отдела разработки"
+          },
+          "employees": [
+            {
+              "uri": "employee_petrova",
+              "name": "Петрова Анна Сергеевна",
+              "position": "ML-разработчик",
+              "supervisor": "employee_sidorov"
+            },
+            {
+              "uri": "employee_fedorov",
+              "name": "Фёдоров Никита Владимирович",
+              "position": "ML-разработчик",
+              "supervisor": "employee_sidorov"
+            }
+          ],
+          "excluded": []
+        }
+      },
+      "parallel-1796064833320-2": {
+        "performative": "inform",
+        "thread": "parallel-1796064833320-2",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "empty",
+          "message": "Подходящих сотрудников нет (пустой результат)",
+          "request": {
+            "department": "department_it",
+            "position": "position_qa"
+          },
+          "head": {
+            "uri": "employee_sidorov",
+            "name": "Сидоров Пётр Алексеевич",
+            "position": "Руководитель отдела разработки"
+          },
+          "employees": [],
+          "excluded": [
+            {
+              "uri": "employee_morozov",
+              "name": "Морозов Артём Сергеевич",
+              "position": "QA-инженер",
+              "reason": "supervisor_mismatch",
+              "supervisor": "employee_petrova"
+            }
+          ]
+        }
+      },
+      "parallel-1796064833320-3": {
+        "performative": "inform",
+        "thread": "parallel-1796064833320-3",
+        "sender": "knowledge-server@localhost",
+        "body": {
+          "status": "empty",
+          "message": "Подходящих сотрудников нет (пустой результат)",
+          "request": {
+            "department": "department_hr",
+            "position": "position_qa"
+          },
+          "head": {
+            "uri": "employee_ivanov",
+            "name": "Иванов Иван Иванович",
+            "position": "Менеджер по персоналу"
+          },
+          "employees": [],
+          "excluded": []
+        }
+      }
+    }
+  },
+  "summary": {
+    "total": 7,
+    "ok": 2,
+    "empty": 2,
+    "refused": 3,
+    "timeout_ok": true,
+    "parallel_threads_ok": true
+  }
+}

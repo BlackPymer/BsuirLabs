@@ -1,0 +1,132 @@
+================================================================================
+ЛАБОРАТОРНАЯ РАБОТА №3
+SPARQL-ЗАПРОСЫ ОБЩЕЙ ЗАДАЧИ (ВАРИАНТ 26, «УПРАВЛЕНИЕ ПЕРСОНАЛОМ»)
+================================================================================
+
+Задача: для заданного подразделения D и должности P подобрать штатных
+сотрудников, которых можно назначить исполнителями, и вернуть руководителя
+подразделения для согласования.
+
+Дополнительное условие: непосредственный руководитель сотрудника должен
+быть руководителем подразделения D; сам руководитель D из выборки
+исключается.
+
+Параметры передаются через initBindings (rdflib), без конкатенации строк:
+  ?department — URI подразделения (например, pm:department_it);
+  ?position   — URI должности   (например, pm:position_ml_developer).
+
+Пространство имён:
+  http://mois.bguir.by/ontology/personnel-management#
+
+--------------------------------------------------------------------------------
+ЗАПРОС Q1. КАНДИДАТЫ В ИСПОЛНИТЕЛИ
+--------------------------------------------------------------------------------
+Назначение: найти штатных сотрудников подразделения ?department, занимающих
+должность ?position, вместе с их непосредственным руководителем (если он
+задан).
+
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX pm:   <http://mois.bguir.by/ontology/personnel-management#>
+
+SELECT ?employee ?employeeName ?positionName ?supervisor
+WHERE {
+  ?employee rdf:type/rdfs:subClassOf* pm:StaffEmployee ;
+            pm:fullName ?employeeName ;
+            pm:worksIn ?department ;
+            pm:holdsPosition ?position .
+  ?position rdfs:label ?positionName .
+  FILTER(LANG(?positionName) = "ru")
+  OPTIONAL { ?employee pm:hasSupervisor ?supervisor . }
+}
+ORDER BY ?employeeName
+
+Результат для D=department_it, P=position_ml_developer:
+  employee_petrova   | Петрова Анна Сергеевна      | ML-разработчик | employee_sidorov
+  employee_fedorov   | Фёдоров Никита Владимирович | ML-разработчик | employee_sidorov
+
+Результат для D=department_it, P=position_qa:
+  employee_morozov   | Морозов Артём Сергеевич     | QA-инженер     | employee_petrova
+
+Результат для D=department_hr, P=position_qa:
+  пусто.
+
+--------------------------------------------------------------------------------
+ЗАПРОС Q2. РУКОВОДИТЕЛЬ ПОДРАЗДЕЛЕНИЯ
+--------------------------------------------------------------------------------
+Назначение: найти руководителя подразделения ?department и его должность.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX pm:   <http://mois.bguir.by/ontology/personnel-management#>
+
+SELECT ?head ?headName ?headPositionName
+WHERE {
+  ?head pm:isHeadOf ?department ;
+        pm:fullName ?headName ;
+        pm:holdsPosition ?headPosition .
+  ?headPosition rdfs:label ?headPositionName .
+  FILTER(LANG(?headPositionName) = "ru")
+}
+ORDER BY ?headName
+
+Результат для D=department_it:
+  employee_sidorov | Сидоров Пётр Алексеевич | Руководитель отдела разработки
+
+Результат для D=department_hr:
+  employee_ivanov  | Иванов Иван Иванович    | Менеджер по персоналу
+
+--------------------------------------------------------------------------------
+ОБЪЕДИНЕНИЕ РЕЗУЛЬТАТОВ И ДОПОЛНИТЕЛЬНОЕ УСЛОВИЕ
+--------------------------------------------------------------------------------
+Алгоритм агента обработки знаний:
+  1. Проверить, что D — экземпляр Department, P — экземпляр Position
+     (при необходимости — через rdf:type/rdfs:subClassOf*).
+  2. Выполнить Q2; если руководитель не найден — вернуть пустой результат
+     (согласование невозможно).
+  3. Выполнить Q1.
+  4. Для каждой строки Q1:
+       - если employee == head            -> исключить (is_department_head);
+       - если supervisor != head         -> исключить (supervisor_mismatch);
+       - иначе добавить в итоговый список.
+  5. Если итоговый список пуст — статус empty, иначе — статус ok.
+
+Итоговые результаты:
+  D=department_it, P=position_ml_developer:
+    head = employee_sidorov;
+    employees = employee_petrova, employee_fedorov;       статус ok.
+  D=department_it, P=position_qa:
+    head = employee_sidorov;
+    employee_morozov исключён (supervisor_mismatch);      статус empty.
+  D=department_hr, P=position_qa:
+    head = employee_ivanov; employees = [];               статус empty.
+  D=organization_it_soft, P=position_ml_developer:
+    D не является Department;                             статус refused.
+
+--------------------------------------------------------------------------------
+СООТВЕТСТВИЕ ЗАПРОСАМ И ШАБЛОНАМ ЛР2
+--------------------------------------------------------------------------------
+Q1 основан на запросе 1 ЛР2 (сотрудники с подразделением, должностью и
+договором) и запросе 3 ЛР2 (необязательный руководитель через OPTIONAL).
+Q2 основан на запросе 1 ЛР2 (подразделение, руководитель, должность).
+
+Q1 соответствует sc-шаблонам:
+  @search_department_employees_template
+  @search_staff_employee_by_department_and_position_template
+Q2 соответствует sc-шаблону:
+  @search_department_head_with_position_template
+
+Соответствие переменных:
+  ?department  <-> .._department   (nrel_works_in / nrel_is_head_of)
+  ?position    <-> .._position     (nrel_holds_position)
+  ?employee    <-> .._employee     (concept_staff_employee)
+  ?head        <-> .._head         (nrel_is_head_of)
+  ?supervisor  <-> nrel_has_supervisor
+
+Изменения по сравнению с ЛР2:
+  - Q1 параметризован: подразделение и должность передаются через
+    initBindings, а не задаются константами;
+  - в Q1 добавлен OPTIONAL для руководителя, чтобы дополнительное условие
+    проверялось в одном запросе;
+  - Q2 выделен в отдельный запрос, чтобы результат «руководитель» можно было
+    использовать и в SPADE, и в OSTIS.
+================================================================================

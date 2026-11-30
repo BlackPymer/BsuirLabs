@@ -1,0 +1,16 @@
+concept_organization
+<- sc_node_class;
+=> nrel_main_idtf:
+    [организация]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [organization]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Организация — организационная единица, обладающая собственной структурой и выступающая работодателем по отношению к сотрудникам.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [An organization is an organizational unit that has its own structure and acts as an employer with respect to employees.]
+    (* <- lang_en;; *);;

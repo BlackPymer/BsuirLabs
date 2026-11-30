@@ -1,0 +1,11 @@
+# Генерируемые артефакты
+ostis/kb.bin/
+ostis/logs/
+problem-solver/build/
+problem-solver/personnel-processing-module/test/repo/
+spade/.venv/
+spade/__pycache__/
+__pycache__/
+*.pyc
+# Пароль хранится в .env (не коммитить в публичный репозиторий)
+spade/.env

@@ -1,0 +1,20 @@
+nrel_is_head_of
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [возглавляет*]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [is head of*]
+    (* <- lang_en;; *);
+<- rrel_explored_relation:
+    subject_domain_of_personnel_management;
+=> nrel_first_domain:
+    concept_employee;
+=> nrel_second_domain:
+    concept_department;
+=> nrel_definition:
+    [Отношение между сотрудником и подразделением, руководство которым на него возложено.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A relation between an employee and the department whose management is assigned to him.]
+    (* <- lang_en;; *);;

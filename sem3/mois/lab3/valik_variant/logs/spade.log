@@ -1,0 +1,88 @@
+2026-11-30 21:23:09 INFO    Загружена RDF-онтология /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/rdf/personnel_management.rdf (381 троек)
+2026-11-30 21:23:09 INFO    Сервер knowledge-server@localhost запущен
+2026-11-30 21:23:10 INFO    Получен запрос thread=scenario-s1-1796062990089 from=scenario-client@localhost
+2026-11-30 21:23:10 INFO    Ответ thread=scenario-s1-1796062990089 status=ok employees=2 excluded=0
+2026-11-30 21:23:10 INFO    Сценарий S1: status=ok, thread_ok=True, elapsed=0.184s
+2026-11-30 21:23:10 INFO    Получен запрос thread=scenario-s2-1796062990273 from=scenario-client@localhost
+2026-11-30 21:23:10 INFO    Ответ thread=scenario-s2-1796062990273 status=empty employees=0 excluded=0
+2026-11-30 21:23:10 INFO    Сценарий S2: status=empty, thread_ok=True, elapsed=0.040s
+2026-11-30 21:23:10 INFO    Получен запрос thread=scenario-s3-1796062990313 from=scenario-client@localhost
+2026-11-30 21:23:10 INFO    Ответ thread=scenario-s3-1796062990313 status=empty employees=0 excluded=1
+2026-11-30 21:23:10 INFO    Сценарий S3: status=empty, thread_ok=True, elapsed=0.041s
+2026-11-30 21:23:10 INFO    Получен запрос thread=scenario-s4-1796062990355 from=scenario-client@localhost
+2026-11-30 21:23:10 INFO    Ответ thread=scenario-s4-1796062990355 status=refused employees=0 excluded=0
+2026-11-30 21:23:10 INFO    Сценарий S4: status=refused, thread_ok=True, elapsed=0.001s
+2026-11-30 21:23:10 INFO    Получен запрос thread=scenario-s5-1796062990356 from=scenario-client@localhost
+2026-11-30 21:23:10 INFO    Ответ thread=scenario-s5-1796062990356 status=refused employees=0 excluded=0
+2026-11-30 21:23:10 INFO    Сценарий S5: status=refused, thread_ok=True, elapsed=0.005s
+2026-11-30 21:23:10 INFO    Получен запрос thread=scenario-s6-1796062990361 from=scenario-client@localhost
+2026-11-30 21:23:10 INFO    Ответ thread=scenario-s6-1796062990361 status=ok employees=2 excluded=0
+2026-11-30 21:23:10 INFO    Сценарий S6: status=ok, thread_ok=True, elapsed=0.040s
+2026-11-30 21:23:10 INFO    Получен запрос thread=scenario-s7-1796062990402 from=scenario-client@localhost
+2026-11-30 21:23:10 INFO    Ответ thread=scenario-s7-1796062990402 status=refused employees=0 excluded=0
+2026-11-30 21:23:10 INFO    Сценарий S7: status=refused, thread_ok=True, elapsed=0.005s
+2026-11-30 21:23:12 INFO    Сценарий timeout: timed_out=True, elapsed=2.501s
+2026-11-30 21:23:12 INFO    Получен запрос thread=parallel-1796062992908-1 from=scenario-client@localhost
+2026-11-30 21:23:12 INFO    Ответ thread=parallel-1796062992908-1 status=ok employees=2 excluded=0
+2026-11-30 21:23:12 INFO    Получен запрос thread=parallel-1796062992908-2 from=scenario-client@localhost
+2026-11-30 21:23:13 INFO    Ответ thread=parallel-1796062992908-2 status=empty employees=0 excluded=1
+2026-11-30 21:23:13 INFO    Получен запрос thread=parallel-1796062992908-3 from=scenario-client@localhost
+2026-11-30 21:23:13 INFO    Ответ thread=parallel-1796062992908-3 status=empty employees=0 excluded=0
+2026-11-30 21:23:13 INFO    Параллельные запросы: получено 3 из 3, threads_ok=True
+2026-11-30 21:23:13 INFO    Результаты сценариев сохранены в /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/results
+2026-11-30 21:23:13 INFO    Сценарный клиент завершён
+2026-11-30 21:23:13 INFO    Сервер остановлен
+2026-11-30 21:23:23 INFO    Загружена RDF-онтология /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/rdf/personnel_management.rdf (381 троек)
+2026-11-30 21:23:23 INFO    Сервер knowledge-server@localhost запущен
+2026-11-30 21:23:23 INFO    Получен запрос thread=cli-1796063003316 from=hr-client@localhost
+2026-11-30 21:23:23 INFO    Ответ thread=cli-1796063003316 status=empty employees=0 excluded=1
+2026-11-30 21:23:23 INFO    Интерактивный клиент завершён
+2026-11-30 21:23:23 INFO    Сервер остановлен
+2026-11-30 21:52:26 INFO    Загружена RDF-онтология /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/rdf/personnel_management.rdf (381 троек)
+2026-11-30 21:52:26 INFO    Сервер knowledge-server@localhost запущен
+2026-11-30 21:52:26 INFO    Получен запрос thread=cli-1796064746376 from=hr-client@localhost
+2026-11-30 21:52:26 INFO    Ответ thread=cli-1796064746376 status=ok employees=2 excluded=0
+2026-11-30 21:52:26 INFO    Интерактивный клиент завершён
+2026-11-30 21:52:26 INFO    Сервер остановлен
+2026-11-30 21:52:33 INFO    Загружена RDF-онтология /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/rdf/personnel_management.rdf (381 троек)
+2026-11-30 21:52:33 INFO    Сервер knowledge-server@localhost запущен
+2026-11-30 21:52:33 INFO    Получен запрос thread=cli-1796064753368 from=hr-client@localhost
+2026-11-30 21:52:33 INFO    Ответ thread=cli-1796064753368 status=ok employees=2 excluded=0
+2026-11-30 21:52:33 INFO    Получен запрос thread=cli-1796064753653 from=hr-client@localhost
+2026-11-30 21:52:33 INFO    Ответ thread=cli-1796064753653 status=empty employees=0 excluded=1
+2026-11-30 21:52:33 INFO    Интерактивный клиент завершён
+2026-11-30 21:52:33 INFO    Сервер остановлен
+2026-11-30 21:53:50 INFO    Загружена RDF-онтология /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/rdf/personnel_management.rdf (381 троек)
+2026-11-30 21:53:50 INFO    Сервер knowledge-server@localhost запущен
+2026-11-30 21:53:50 INFO    Получен запрос thread=scenario-s1-1796064830326 from=scenario-client@localhost
+2026-11-30 21:53:50 INFO    Ответ thread=scenario-s1-1796064830326 status=ok employees=2 excluded=0
+2026-11-30 21:53:50 INFO    Сценарий S1: status=ok, thread_ok=True, elapsed=0.286s
+2026-11-30 21:53:50 INFO    Получен запрос thread=scenario-s2-1796064830613 from=scenario-client@localhost
+2026-11-30 21:53:50 INFO    Ответ thread=scenario-s2-1796064830613 status=empty employees=0 excluded=0
+2026-11-30 21:53:50 INFO    Сценарий S2: status=empty, thread_ok=True, elapsed=0.061s
+2026-11-30 21:53:50 INFO    Получен запрос thread=scenario-s3-1796064830674 from=scenario-client@localhost
+2026-11-30 21:53:50 INFO    Ответ thread=scenario-s3-1796064830674 status=empty employees=0 excluded=1
+2026-11-30 21:53:50 INFO    Сценарий S3: status=empty, thread_ok=True, elapsed=0.064s
+2026-11-30 21:53:50 INFO    Получен запрос thread=scenario-s4-1796064830738 from=scenario-client@localhost
+2026-11-30 21:53:50 INFO    Ответ thread=scenario-s4-1796064830738 status=refused employees=0 excluded=0
+2026-11-30 21:53:50 INFO    Сценарий S4: status=refused, thread_ok=True, elapsed=0.001s
+2026-11-30 21:53:50 INFO    Получен запрос thread=scenario-s5-1796064830740 from=scenario-client@localhost
+2026-11-30 21:53:50 INFO    Ответ thread=scenario-s5-1796064830740 status=refused employees=0 excluded=0
+2026-11-30 21:53:50 INFO    Сценарий S5: status=refused, thread_ok=True, elapsed=0.007s
+2026-11-30 21:53:50 INFO    Получен запрос thread=scenario-s6-1796064830748 from=scenario-client@localhost
+2026-11-30 21:53:50 INFO    Ответ thread=scenario-s6-1796064830748 status=ok employees=2 excluded=0
+2026-11-30 21:53:50 INFO    Сценарий S6: status=ok, thread_ok=True, elapsed=0.063s
+2026-11-30 21:53:50 INFO    Получен запрос thread=scenario-s7-1796064830812 from=scenario-client@localhost
+2026-11-30 21:53:50 INFO    Ответ thread=scenario-s7-1796064830812 status=refused employees=0 excluded=0
+2026-11-30 21:53:50 INFO    Сценарий S7: status=refused, thread_ok=True, elapsed=0.007s
+2026-11-30 21:53:53 INFO    Сценарий timeout: timed_out=True, elapsed=2.500s
+2026-11-30 21:53:53 INFO    Получен запрос thread=parallel-1796064833320-1 from=scenario-client@localhost
+2026-11-30 21:53:53 INFO    Ответ thread=parallel-1796064833320-1 status=ok employees=2 excluded=0
+2026-11-30 21:53:53 INFO    Получен запрос thread=parallel-1796064833320-2 from=scenario-client@localhost
+2026-11-30 21:53:53 INFO    Ответ thread=parallel-1796064833320-2 status=empty employees=0 excluded=1
+2026-11-30 21:53:53 INFO    Получен запрос thread=parallel-1796064833320-3 from=scenario-client@localhost
+2026-11-30 21:53:53 INFO    Ответ thread=parallel-1796064833320-3 status=empty employees=0 excluded=0
+2026-11-30 21:53:53 INFO    Параллельные запросы: получено 3 из 3, threads_ok=True
+2026-11-30 21:53:53 INFO    Результаты сценариев сохранены в /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/results
+2026-11-30 21:53:53 INFO    Сценарный клиент завершён
+2026-11-30 21:53:53 INFO    Сервер остановлен

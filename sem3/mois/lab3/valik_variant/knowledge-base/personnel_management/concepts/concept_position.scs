@@ -1,0 +1,16 @@
+concept_position
+<- sc_node_class;
+=> nrel_main_idtf:
+    [должность]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [position]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Должность — штатная единица, определяющая трудовую функцию, права и обязанности сотрудника, занимающего её.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A position is a staff unit that determines the labour function, rights and duties of the employee who holds it.]
+    (* <- lang_en;; *);;

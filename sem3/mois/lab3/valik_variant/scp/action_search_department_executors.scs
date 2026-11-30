@@ -1,0 +1,13 @@
+action_search_department_executors
+<- sc_node_class;
+=> nrel_main_idtf:
+    [действие. подбор исполнителей в подразделении на заданной должности]
+    (*
+        <- lang_ru;;
+    *);
+    [action. search department executors for specified position]
+    (*
+        <- lang_en;;
+    *);
+<= nrel_inclusion:
+    information_action;;

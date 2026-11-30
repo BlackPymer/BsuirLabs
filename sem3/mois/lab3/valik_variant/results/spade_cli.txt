@@ -1,0 +1,26 @@
+2026-11-30 21:52:33 INFO    Загружена RDF-онтология /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/rdf/personnel_management.rdf (381 троек)
+2026-11-30 21:52:33 INFO    Сервер knowledge-server@localhost запущен
+Подразделение [department_it]: Должность [position_ml_developer]: 2026-11-30 21:52:33 INFO    Получен запрос thread=cli-1796064753368 from=hr-client@localhost
+2026-11-30 21:52:33 INFO    Ответ thread=cli-1796064753368 status=ok employees=2 excluded=0
+
+performative: inform
+status: ok  (0.282 с)
+message: Найдено сотрудников: 2
+руководитель: Сидоров Пётр Алексеевич — Руководитель отдела разработки
+исполнители (2):
+  - Петрова Анна Сергеевна — ML-разработчик (руководитель: employee_sidorov)
+  - Фёдоров Никита Владимирович — ML-разработчик (руководитель: employee_sidorov)
+
+Подразделение [department_it]: Должность [position_ml_developer]: 2026-11-30 21:52:33 INFO    Получен запрос thread=cli-1796064753653 from=hr-client@localhost
+2026-11-30 21:52:33 INFO    Ответ thread=cli-1796064753653 status=empty employees=0 excluded=1
+
+performative: inform
+status: empty  (0.053 с)
+message: Подходящих сотрудников нет (пустой результат)
+руководитель: Сидоров Пётр Алексеевич — Руководитель отдела разработки
+исполнители (0):
+исключены:
+  - Морозов Артём Сергеевич: supervisor_mismatch employee_petrova
+
+Подразделение [department_it]: 2026-11-30 21:52:33 INFO    Интерактивный клиент завершён
+2026-11-30 21:52:33 INFO    Сервер остановлен

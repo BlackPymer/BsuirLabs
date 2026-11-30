@@ -1,0 +1,38 @@
+@search_department_head_with_position_template = {
+    rrel_init_template: {
+        rrel_template: [*
+            @input_param1 = (.._department <-_ concept_department);;
+            nrel_is_head_of _-> (.._head _=> .._department);;
+            @output_param1 = (.._head <-_ concept_employee);;
+        *];
+        rrel_template_input_params: {
+            @input_param1
+        };
+        rrel_template_output_params: {
+            @output_param1
+        }
+    } (* <- nrel_search_set_template;; *);
+    rrel_next_template: {
+        rrel_init_template: {
+            rrel_template: [*
+                @input_param1 = (.._head <-_ concept_employee);;
+                nrel_holds_position _-> (.._head _=> .._position);;
+                @output_param1 = (.._position <-_ concept_position);;
+            *];
+            rrel_template_input_params: {
+                @input_param1
+            };
+            rrel_template_output_params: {
+                @output_param1
+            }
+        } (* <- nrel_search_set_template;; *)
+    } (* <- nrel_fixed_search_strategy_template;; *)
+};;
+
+@search_department_head_with_position_template
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска руководителя подразделения и его должности]
+    (*
+        <- lang_ru;;
+    *);;

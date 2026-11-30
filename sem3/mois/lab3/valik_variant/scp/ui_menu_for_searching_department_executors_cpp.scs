@@ -1,0 +1,30 @@
+ui_menu_for_searching_department_executors_cpp
+<- ui_user_command_class_atom;
+<- ui_user_command_class_view_kb;
+=> nrel_main_idtf:
+    [Подобрать исполнителей в подразделении (C++)]
+    (*
+        <- lang_ru;;
+    *);
+    [Search department executors (C++ implementation)]
+    (*
+        <- lang_en;;
+    *);
+=> ui_nrel_command_template:
+    [*
+        action_search_department_executors_cpp _-> .._action
+        (*
+            _-> rrel_1:: ui_arg_1;;
+            _-> rrel_2:: ui_arg_2;;
+        *);;
+        .._action <-_ action;;
+    *];
+=> ui_nrel_command_lang_template:
+    [Подобрать исполнителей (C++) в подразделении $ui_arg_1 на должности $ui_arg_2]
+    (*
+        <- lang_ru;;
+    *);
+    [Search executors (C++) in department $ui_arg_1 for position $ui_arg_2]
+    (*
+        <- lang_en;;
+    *);;

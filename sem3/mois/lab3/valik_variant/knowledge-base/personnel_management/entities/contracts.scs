@@ -1,0 +1,57 @@
+subject_domain_of_personnel_management = [*
+
+contract_ivanov
+<- concept_employment_contract;
+=> nrel_main_idtf:
+    [Трудовой договор № C-001]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Employment contract No. C-001]
+    (* <- lang_en;; *);;
+
+contract_sidorov
+<- concept_employment_contract;
+=> nrel_main_idtf:
+    [Трудовой договор № C-002]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Employment contract No. C-002]
+    (* <- lang_en;; *);;
+
+contract_petrova
+<- concept_employment_contract;
+=> nrel_main_idtf:
+    [Трудовой договор № C-003]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Employment contract No. C-003]
+    (* <- lang_en;; *);;
+
+contract_kuznetsov
+<- concept_employment_contract;
+=> nrel_main_idtf:
+    [Трудовой договор № C-004]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Employment contract No. C-004]
+    (* <- lang_en;; *);;
+
+contract_fedorov
+<- concept_employment_contract;
+=> nrel_main_idtf:
+    [Трудовой договор № C-005]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Employment contract No. C-005]
+    (* <- lang_en;; *);;
+
+contract_morozov
+<- concept_employment_contract;
+=> nrel_main_idtf:
+    [Трудовой договор № C-006]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Employment contract No. C-006]
+    (* <- lang_en;; *);;
+
+*];;

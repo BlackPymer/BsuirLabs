@@ -1,0 +1,48 @@
+sc_agent_for_searching_department_executors
+=> nrel_main_idtf:
+    [sc-агент подбора исполнителей в подразделении]
+    (*
+        <- lang_ru;;
+    *);
+    [sc-agent for searching department executors]
+    (*
+        <- lang_en;;
+    *);
+<- abstract_sc_agent;
+=> nrel_primary_initiation_condition:
+    (sc_event_after_generate_outgoing_arc => action_initiated);
+=> nrel_initiation_condition_and_result:
+    (..sc_agent_for_searching_department_executors_condition => ..sc_agent_for_searching_department_executors_result);
+=> nrel_sc_agent_action_class:
+    action_search_department_executors;
+<= nrel_sc_agent_key_sc_elements:
+{
+    action_initiated;
+    action_search_department_executors
+};
+=> nrel_inclusion:
+    .platform_independent_implementation_of_sc_agent_for_searching_department_executors
+    (*
+        <- platform_independent_abstract_sc_agent;;
+        <= nrel_sc_agent_program:
+        {
+            agent_program_for_searching_department_executors;
+            program_for_searching_department_executors
+        };;
+
+        -> scp_agent_for_searching_department_executors
+        (*
+            <- active_sc_agent;;
+        *);;
+    *);;
+
+..sc_agent_for_searching_department_executors_condition
+= [*
+    action_search_department_executors _-> .._action;;
+    action_initiated _-> .._action;;
+*];;
+
+..sc_agent_for_searching_department_executors_result
+= [*
+    concept_employee _-> .._employee;;
+*];;

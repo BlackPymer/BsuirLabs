@@ -1,0 +1,30 @@
+structural_specification_of_personnel_management = [*
+<- concept_structural_specification_of_subject_domain;;
+subject_domain_of_personnel_management = [*
+-> rrel_maximum_studied_object_class:
+    concept_agent;
+    concept_organizational_unit;
+    concept_position;
+    concept_vacancy;
+    concept_employment_contract;
+    concept_bonus;
+-> rrel_not_maximum_studied_object_class:
+    concept_employee;
+    concept_staff_employee;
+    concept_external_part_time;
+    concept_candidate;
+    concept_organization;
+    concept_department;
+-> rrel_explored_relation:
+    nrel_has_department;
+    nrel_works_in;
+    nrel_holds_position;
+    nrel_is_head_of;
+    nrel_has_supervisor;
+    nrel_has_contract;
+    nrel_has_vacancy;
+    nrel_applies_for;
+    nrel_receives_bonus;
+    nrel_replaces;;
+*];;
+*];;

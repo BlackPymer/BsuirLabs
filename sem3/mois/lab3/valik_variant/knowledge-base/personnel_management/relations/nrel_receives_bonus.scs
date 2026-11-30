@@ -1,0 +1,20 @@
+nrel_receives_bonus
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [получает премию*]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [receives bonus*]
+    (* <- lang_en;; *);
+<- rrel_explored_relation:
+    subject_domain_of_personnel_management;
+=> nrel_first_domain:
+    concept_employee;
+=> nrel_second_domain:
+    concept_bonus;
+=> nrel_definition:
+    [Отношение между сотрудником и назначенной ему премией.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A relation between an employee and the bonus assigned to him.]
+    (* <- lang_en;; *);;

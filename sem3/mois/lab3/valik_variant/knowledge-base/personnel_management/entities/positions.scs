@@ -1,0 +1,39 @@
+subject_domain_of_personnel_management = [*
+
+position_hr_manager
+<- concept_position;
+=> nrel_main_idtf:
+    [Менеджер по персоналу]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [HR manager]
+    (* <- lang_en;; *);;
+
+position_it_head
+<- concept_position;
+=> nrel_main_idtf:
+    [Руководитель отдела разработки]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Head of development department]
+    (* <- lang_en;; *);;
+
+position_ml_developer
+<- concept_position;
+=> nrel_main_idtf:
+    [ML-разработчик]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [ML developer]
+    (* <- lang_en;; *);;
+
+position_qa
+<- concept_position;
+=> nrel_main_idtf:
+    [QA-инженер]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [QA engineer]
+    (* <- lang_en;; *);;
+
+*];;

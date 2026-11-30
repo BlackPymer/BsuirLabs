@@ -1,0 +1,21 @@
+Test project /home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/problem-solver/build/Release
+    Start 1: DepartmentExecutorsAgentTest.ReturnsMatchingStaffEmployees
+1/8 Test #1: DepartmentExecutorsAgentTest.ReturnsMatchingStaffEmployees ............   Passed    0.04 sec
+    Start 2: DepartmentExecutorsAgentTest.ReturnsEmptyResultWithoutEmployees
+2/8 Test #2: DepartmentExecutorsAgentTest.ReturnsEmptyResultWithoutEmployees .......   Passed    0.04 sec
+    Start 3: DepartmentExecutorsAgentTest.ExcludesCandidateByAdditionalCondition
+3/8 Test #3: DepartmentExecutorsAgentTest.ExcludesCandidateByAdditionalCondition ...   Passed    0.03 sec
+    Start 4: DepartmentExecutorsAgentTest.ReturnsEmptyResultWithoutHead
+4/8 Test #4: DepartmentExecutorsAgentTest.ReturnsEmptyResultWithoutHead ............   Passed    0.04 sec
+    Start 5: DepartmentExecutorsAgentTest.FailsWithoutArguments
+5/8 Test #5: DepartmentExecutorsAgentTest.FailsWithoutArguments ....................   Passed    0.05 sec
+    Start 6: DepartmentExecutorsAgentTest.FailsForInvalidDepartmentClass
+6/8 Test #6: DepartmentExecutorsAgentTest.FailsForInvalidDepartmentClass ...........   Passed    0.06 sec
+    Start 7: DepartmentExecutorsAgentTest.FailsForInvalidPositionClass
+7/8 Test #7: DepartmentExecutorsAgentTest.FailsForInvalidPositionClass .............   Passed    0.05 sec
+    Start 8: DepartmentExecutorsAgentTest.RepeatedRequestReturnsSameResult
+8/8 Test #8: DepartmentExecutorsAgentTest.RepeatedRequestReturnsSameResult .........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.37 sec

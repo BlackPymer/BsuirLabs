@@ -1,0 +1,53 @@
+sc_agent_for_searching_department_executors_cpp
+=> nrel_main_idtf:
+    [sc-агент подбора исполнителей в подразделении (реализация на C++)]
+    (*
+        <- lang_ru;;
+    *);
+    [sc-agent for searching department executors (C++ implementation)]
+    (*
+        <- lang_en;;
+    *);
+<- abstract_sc_agent;
+=> nrel_primary_initiation_condition:
+    (sc_event_after_generate_outgoing_arc => action_initiated);
+=> nrel_initiation_condition_and_result:
+    (..sc_agent_for_searching_department_executors_cpp_condition => ..sc_agent_for_searching_department_executors_cpp_result);
+=> nrel_sc_agent_action_class:
+    action_search_department_executors_cpp;
+<= nrel_sc_agent_key_sc_elements:
+{
+    action_initiated;
+    action_search_department_executors_cpp
+};
+=> nrel_inclusion:
+    .c_realization_of_sc_agent_for_searching_department_executors
+    (*
+        <- platform_dependent_abstract_sc_agent;;
+        <= nrel_sc_agent_program:
+        {
+            [repo=valik_variant; path=problem-solver/personnel-processing-module/agent/search_department_executors_agent.cpp; syntax=cpp]
+            (* => nrel_format: format_github_source_link;; *);
+            [repo=valik_variant; path=problem-solver/personnel-processing-module/agent/search_department_executors_agent.hpp; syntax=cpp]
+            (* => nrel_format: format_github_source_link;; *)
+        };;
+
+        -> search_department_executors_cpp_agent
+        (*
+            <|- active_sc_agent;;
+        *);;
+    *);;
+
+..sc_agent_for_searching_department_executors_cpp_condition
+= [*
+    action_search_department_executors_cpp _-> .._action;;
+    action_initiated _-> .._action;;
+*];;
+
+..sc_agent_for_searching_department_executors_cpp_result
+= [*
+    action_search_department_executors_cpp _-> .._action;;
+    action_finished _-> .._action;;
+    .._action _=> nrel_result:: .._answer;;
+    concept_employee _-> .._employee;;
+*];;

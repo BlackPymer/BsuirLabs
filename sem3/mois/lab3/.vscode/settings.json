@@ -8,5 +8,6 @@
     ],
     "C_Cpp.default.compilerPath": "/usr/bin/g++",
     "C_Cpp.default.cppStandard": "c++17",
-    "C_Cpp.default.intelliSenseMode": "linux-gcc-x64"
+    "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+    "cmake.sourceDirectory": "/home/maksim/Documents/labs/sem3/mois/lab3/problem-solver"
 }

@@ -1,0 +1,20 @@
+nrel_has_vacancy
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [имеет вакансию*]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [has vacancy*]
+    (* <- lang_en;; *);
+<- rrel_explored_relation:
+    subject_domain_of_personnel_management;
+=> nrel_first_domain:
+    concept_department;
+=> nrel_second_domain:
+    concept_vacancy;
+=> nrel_definition:
+    [Отношение между подразделением и открытой в нём вакансией.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A relation between a department and a vacancy opened in it.]
+    (* <- lang_en;; *);;

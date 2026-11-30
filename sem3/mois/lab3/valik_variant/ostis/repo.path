@@ -1,0 +1,7 @@
+# База знаний ЛР3, вариант 26 «Управление персоналом».
+# Пути абсолютные, чтобы файл можно было запускать из любого каталога.
+
+/home/maksim/Documents/labs/tools/ostis-example-app/knowledge-base/
+!/home/maksim/Documents/labs/tools/ostis-example-app/knowledge-base/ims.ostis.kb/ui/menu/ui_main_menu.scs
+/home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/knowledge-base/personnel_management/
+/home/maksim/Documents/labs/sem3/mois/lab3/valik_variant/scp/
