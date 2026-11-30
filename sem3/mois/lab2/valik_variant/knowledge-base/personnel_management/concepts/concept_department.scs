@@ -1,0 +1,16 @@
+concept_department
+<- sc_node_class;
+=> nrel_main_idtf:
+    [подразделение]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [department]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Подразделение — организационная единица, входящая в состав организации и объединяющая сотрудников по направлению деятельности.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A department is an organizational unit that is part of an organization and unites employees according to an area of activity.]
+    (* <- lang_en;; *);;

@@ -1,0 +1,16 @@
+concept_organizational_unit
+<- sc_node_class;
+=> nrel_main_idtf:
+    [организационная единица]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [organizational unit]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Организационная единица — структурный элемент организации, выделяемый для упорядочения её состава, распределения функций и управления.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [An organizational unit is a structural element of an organization distinguished to order its composition, distribute functions and support management.]
+    (* <- lang_en;; *);;

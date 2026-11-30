@@ -25,7 +25,7 @@ ScResult SearchAccountsWithCurrencyAgent::DoProgram(ScAction &action)
         return action.FinishWithError();
     }
 
-    m_logger.Debug("Searching accounts of the bank in the specified currency");
+    m_logger.Debug("Searching accounts of the bank with currency");
 
     ScStructure result = m_context.GenerateStructure();
     result << BankKeynodes::concept_bank_account;
@@ -36,7 +36,6 @@ ScResult SearchAccountsWithCurrencyAgent::DoProgram(ScAction &action)
         bankAddr,
         ScType::ConstPermPosArc,
         BankKeynodes::nrel_belongs_to_bank);
-
     size_t foundCount = 0;
     while (accountsIt->Next())
     {
@@ -56,8 +55,6 @@ ScResult SearchAccountsWithCurrencyAgent::DoProgram(ScAction &action)
         {
             result << accountAddr;
 
-            // Привязать счёт к его классу (аналогично тому, как это
-            // сделано в онтологии), чтобы элемент отображался в UI.
             if (!m_context.CheckConnector(
                     BankKeynodes::concept_bank_account,
                     accountAddr,

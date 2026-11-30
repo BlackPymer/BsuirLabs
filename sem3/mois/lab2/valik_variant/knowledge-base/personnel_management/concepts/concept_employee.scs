@@ -1,0 +1,16 @@
+concept_employee
+<- sc_node_class;
+=> nrel_main_idtf:
+    [сотрудник]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [employee]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Сотрудник — субъект, состоящий в трудовых отношениях с организацией и выполняющий в ней определённую трудовую функцию в соответствии с трудовым договором.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [An employee is an agent who is in an employment relationship with an organization and performs a certain labour function in it under an employment contract.]
+    (* <- lang_en;; *);;

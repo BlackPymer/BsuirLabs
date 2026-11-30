@@ -1,0 +1,20 @@
+nrel_applies_for
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [претендует на*]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [applies for*]
+    (* <- lang_en;; *);
+<- rrel_explored_relation:
+    subject_domain_of_personnel_management;
+=> nrel_first_domain:
+    concept_candidate;
+=> nrel_second_domain:
+    concept_vacancy;
+=> nrel_definition:
+    [Отношение между кандидатом и вакансией, на замещение которой он подал заявку.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A relation between a candidate and the vacancy for which he has applied.]
+    (* <- lang_en;; *);;

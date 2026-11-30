@@ -163,7 +163,6 @@ program_for_searching_bank_borrowers = [*
             _=> nrel_goto:: .._check_borrower_has_class;;
         *);;
 
-        //заемщику нужна дуга от класса, иначе он не отобразится в UI
         _-> .._check_borrower_has_class
         (*
             <-_ searchElStr3;;

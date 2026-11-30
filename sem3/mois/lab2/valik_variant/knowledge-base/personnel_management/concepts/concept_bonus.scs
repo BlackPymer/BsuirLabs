@@ -1,0 +1,16 @@
+concept_bonus
+<- sc_node_class;
+=> nrel_main_idtf:
+    [премия]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [bonus]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Премия — дополнительное вознаграждение сотрудника сверх оклада за достижение установленных показателей или выполнение особых задач.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A bonus is additional remuneration of an employee above the salary for achieving set targets or performing special tasks.]
+    (* <- lang_en;; *);;

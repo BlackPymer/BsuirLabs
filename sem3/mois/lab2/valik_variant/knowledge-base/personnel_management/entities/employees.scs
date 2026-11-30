@@ -1,0 +1,83 @@
+subject_domain_of_personnel_management = [*
+
+employee_ivanov
+<- concept_staff_employee;
+<- concept_employee;
+<- concept_agent;
+=> nrel_main_idtf:
+    [Иванов Иван Иванович]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Ivanov Ivan Ivanovich]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    department_hr;
+=> nrel_holds_position:
+    position_hr_manager;
+=> nrel_is_head_of:
+    department_hr;
+=> nrel_has_contract:
+    contract_ivanov;;
+
+employee_sidorov
+<- concept_staff_employee;
+<- concept_employee;
+<- concept_agent;
+=> nrel_main_idtf:
+    [Сидоров Пётр Алексеевич]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Sidorov Petr Alekseevich]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    department_it;
+=> nrel_holds_position:
+    position_it_head;
+=> nrel_is_head_of:
+    department_it;
+=> nrel_has_contract:
+    contract_sidorov;;
+
+employee_petrova
+<- concept_staff_employee;
+<- concept_employee;
+<- concept_agent;
+=> nrel_main_idtf:
+    [Петрова Анна Сергеевна]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Petrova Anna Sergeevna]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    department_it;
+=> nrel_holds_position:
+    position_ml_developer;
+=> nrel_has_supervisor:
+    employee_sidorov;
+=> nrel_has_contract:
+    contract_petrova;
+=> nrel_receives_bonus:
+    bonus_petrova;;
+
+employee_kuznetsov
+<- concept_external_part_time;
+<- concept_employee;
+<- concept_agent;
+=> nrel_main_idtf:
+    [Кузнецов Дмитрий Олегович]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Kuznetsov Dmitry Olegovich]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    department_it;
+=> nrel_holds_position:
+    position_qa;
+=> nrel_has_supervisor:
+    employee_sidorov;
+=> nrel_has_contract:
+    contract_kuznetsov;
+=> nrel_replaces:
+    employee_petrova;;
+
+*];;

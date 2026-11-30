@@ -1,0 +1,46 @@
+set_theoretic_ontology_of_personnel_management = [*
+<- concept_set_theoretic_ontology_of_subject_domain;;
+
+concept_agent
+=> nrel_subdividing: {
+    concept_employee;
+    concept_candidate
+};;
+
+concept_employee
+=> nrel_subdividing: {
+    concept_staff_employee;
+    concept_external_part_time
+};;
+
+concept_organizational_unit
+=> nrel_subdividing: {
+    concept_organization;
+    concept_department
+};;
+
+concept_staff_employee
+<= nrel_inclusion:
+    concept_employee;;
+
+concept_external_part_time
+<= nrel_inclusion:
+    concept_employee;;
+
+concept_employee
+<= nrel_inclusion:
+    concept_agent;;
+
+concept_candidate
+<= nrel_inclusion:
+    concept_agent;;
+
+concept_organization
+<= nrel_inclusion:
+    concept_organizational_unit;;
+
+concept_department
+<= nrel_inclusion:
+    concept_organizational_unit;;
+
+*];;

@@ -51,8 +51,6 @@ ScResult SearchBankBorrowersAgent::DoProgram(ScAction &action)
 
             result << borrowerAddr;
 
-            // Привязать заёмщика к его классу, иначе элемент «висит» в
-            // результате без типа и не отображается в интерфейсе.
             if (!m_context.CheckConnector(
                     BankKeynodes::concept_borrower,
                     borrowerAddr,

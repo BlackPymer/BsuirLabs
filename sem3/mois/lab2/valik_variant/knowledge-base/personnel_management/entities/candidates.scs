@@ -1,0 +1,27 @@
+subject_domain_of_personnel_management = [*
+
+candidate_smirnov
+<- concept_candidate;
+<- concept_agent;
+=> nrel_main_idtf:
+    [Смирнов Алексей Игоревич]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Smirnov Alexey Igorevich]
+    (* <- lang_en;; *);
+=> nrel_applies_for:
+    vacancy_ml_developer;;
+
+candidate_volkova
+<- concept_candidate;
+<- concept_agent;
+=> nrel_main_idtf:
+    [Волкова Мария Дмитриевна]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Volkova Maria Dmitrievna]
+    (* <- lang_en;; *);
+=> nrel_applies_for:
+    vacancy_qa;;
+
+*];;

@@ -1,0 +1,20 @@
+nrel_has_supervisor
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [имеет непосредственного руководителя*]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [has supervisor*]
+    (* <- lang_en;; *);
+<- rrel_explored_relation:
+    subject_domain_of_personnel_management;
+=> nrel_first_domain:
+    concept_employee;
+=> nrel_second_domain:
+    concept_employee;
+=> nrel_definition:
+    [Отношение между сотрудником и сотрудником, которому он подчинён по служебной иерархии.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A relation between an employee and the employee to whom he is subordinate in the official hierarchy.]
+    (* <- lang_en;; *);;

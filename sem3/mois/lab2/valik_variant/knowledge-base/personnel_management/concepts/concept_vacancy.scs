@@ -1,0 +1,16 @@
+concept_vacancy
+<- sc_node_class;
+=> nrel_main_idtf:
+    [вакансия]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [vacancy]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Вакансия — незамещённая должность в подразделении организации, на которую ведётся подбор кандидата.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A vacancy is an unoccupied position in an organizational department for which a candidate is being recruited.]
+    (* <- lang_en;; *);;

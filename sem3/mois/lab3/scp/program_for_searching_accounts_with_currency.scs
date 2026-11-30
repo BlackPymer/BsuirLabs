@@ -140,7 +140,6 @@ program_for_searching_accounts_with_currency = [*
             _=> nrel_goto:: .._check_account_has_class;;
         *);;
 
-        //счету нужна дуга от класса, иначе он не отобразится в UI
         _-> .._check_account_has_class
         (*
             <-_ searchElStr3;;

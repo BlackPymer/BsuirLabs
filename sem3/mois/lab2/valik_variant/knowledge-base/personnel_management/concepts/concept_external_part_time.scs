@@ -1,0 +1,16 @@
+concept_external_part_time
+<- sc_node_class;
+=> nrel_main_idtf:
+    [внешний совместитель]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [external part-time employee]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_personnel_management;
+=> nrel_definition:
+    [Внешний совместитель — сотрудник, для которого работа в данной организации не является основной и который выполняет её по совместительству наряду с другой работой.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [An external part-time employee is an employee for whom work in the organization is not the primary job and who performs it part-time alongside another job.]
+    (* <- lang_en;; *);;
