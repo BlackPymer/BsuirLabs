@@ -1,64 +1,26 @@
-{
-  "type": "select",
-  "rows": [
-    {
-      "clientName": "Иван Иванов",
-      "accountNumber": "BY1234567890"
-    },
-    {
-      "clientName": "Пётр Петров",
-      "accountNumber": "BY0987654321"
-    },
-    {
-      "clientName": "Сидор Сидоров",
-      "accountNumber": "BY1112223334"
-    }
-  ]
-}
+# Контрольные ответы агентной системы
 
-{
-  "type": "select",
-  "rows": [
-    {
-      "debtorName": "Petrov",
-      "debtAmount": 120000.0
-    }
-  ]
-}
+# python semantic_spade_agents.py BYN 1000
+inform
+{"currency": "BYN", "min_balance": 1000.0, "clients": [
+  {"client": "http://www.bank_system/ontologies/bank#Petrov", "name": "Пётр Петров", "account": "http://www.bank_system/ontologies/bank#Account_40817_2", "account_number": "BY0987654321", "balance": 5000.0, "status": "Active"},
+  {"client": "http://www.bank_system/ontologies/bank#Ivanov", "name": "Иван Иванов", "account": "http://www.bank_system/ontologies/bank#Account_40817_1", "account_number": "BY1234567890", "balance": 1500.05, "status": "Active"}
+]}
 
-{
-  "type": "select",
-  "rows": [
-    {
-      "employeeName": "Kozlov",
-      "salary": 1500.0
-    },
-    {
-      "employeeName": "Smirnov",
-      "salary": 2500.0
-    }
-  ]
-}
+# python semantic_spade_agents.py BYN 10000
+inform
+{"currency": "BYN", "min_balance": 10000.0, "clients": []}
 
-{
-  "type": "select",
-  "rows": [
-    {
-      "clientName": "Иван Иванов",
-      "accountCount": 1.0
-    },
-    {
-      "clientName": "Пётр Петров",
-      "accountCount": 1.0
-    },
-    {
-      "clientName": "Сидор Сидоров",
-      "accountCount": 1.0
-    }
-  ]
-}
+# python semantic_spade_agents.py USD 100
+# Счёт Sidorov подходит по остатку (250.75), но исключён дополнительным
+# условием: статус счёта Frozen.
+inform
+{"currency": "USD", "min_balance": 100.0, "clients": []}
 
-{
-  "type": "ask",
-  "boolean": true
-}
+# python semantic_spade_agents.py EUR 1000
+refuse
+{"error": "currency должна быть BYN или USD"}
+
+# python semantic_spade_agents.py BYN -5
+refuse
+{"error": "min_balance не может быть отрицательным"}

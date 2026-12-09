@@ -7,5 +7,3 @@ spade/.venv/
 spade/__pycache__/
 __pycache__/
 *.pyc
-# Пароль хранится в .env (не коммитить в публичный репозиторий)
-spade/.env

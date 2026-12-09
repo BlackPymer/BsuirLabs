@@ -1,0 +1,126 @@
+2026-12-03 19:29:23,471 INFO SPADE XMPP server running on localhost:5222
+2026-12-03 19:29:23,877 INFO JID set to: knowledge-server@localhost/5c6eddc5-eeab-4e53-9b09-2cc9329b8630
+2026-12-03 19:29:23,883 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-03 19:29:24,013 INFO RDF loaded: 381 triples
+2026-12-03 19:29:24,195 INFO JID set to: hr-client@localhost/0c27329c-0945-4ca7-b8ef-4a7cc5c80db1
+2026-12-03 19:29:24,196 INFO Agent hr-client@localhost connected and authenticated.
+2026-12-03 19:29:24,197 INFO send thread=personnel-query-department_it-position_ml_developer body={"department": "department_it", "position": "position_ml_developer"}
+2026-12-03 19:29:24,446 INFO query thread=personnel-query-department_it-position_ml_developer status=ok employees=2
+2026-12-03 19:29:24,446 INFO answer thread=personnel-query-department_it-position_ml_developer performative=inform body={"status": "ok", "message": "Найдено сотрудников: 2", "request": {"department": "department_it", "position": "position_ml_developer"}, "head": {"uri": "employee_sidorov", "name": "Сидоров Пётр Алексеевич", "position": "Руководитель отдела разработки"}, "employees": [{"uri": "employee_petrova", "name": "Петрова Анна Сергеевна", "position": "ML-разработчик", "supervisor": "employee_sidorov"}, {"uri": "employee_fedorov", "name": "Фёдоров Никита Владимирович", "position": "ML-разработчик", "supervisor": "employee_sidorov"}], "excluded": []}
+2026-12-03 19:29:24,447 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:24,449 INFO connection_lost: (None,)
+2026-12-03 19:29:24,450 INFO Client disconnected.
+2026-12-03 19:29:24,450 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:24,450 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:24,451 INFO connection_lost: (None,)
+2026-12-03 19:29:24,452 INFO Client disconnected.
+2026-12-03 19:29:24,452 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:24,455 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:30,390 INFO SPADE XMPP server running on localhost:5222
+2026-12-03 19:29:30,803 INFO JID set to: knowledge-server@localhost/066a8f31-d7db-43db-8f59-8aad0e2d358e
+2026-12-03 19:29:30,807 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-03 19:29:30,910 INFO RDF loaded: 381 triples
+2026-12-03 19:29:31,096 INFO JID set to: hr-client@localhost/54e6aa70-4c77-4730-aa30-28a87cd89201
+2026-12-03 19:29:31,097 INFO Agent hr-client@localhost connected and authenticated.
+2026-12-03 19:29:31,097 INFO send thread=personnel-query-department_hr-position_qa body={"department": "department_hr", "position": "position_qa"}
+2026-12-03 19:29:31,278 INFO query thread=personnel-query-department_hr-position_qa status=empty employees=0
+2026-12-03 19:29:31,278 INFO answer thread=personnel-query-department_hr-position_qa performative=inform body={"status": "empty", "message": "Подходящих сотрудников нет (пустой результат)", "request": {"department": "department_hr", "position": "position_qa"}, "head": {"uri": "employee_ivanov", "name": "Иванов Иван Иванович", "position": "Менеджер по персоналу"}, "employees": [], "excluded": []}
+2026-12-03 19:29:31,279 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:31,280 INFO connection_lost: (None,)
+2026-12-03 19:29:31,281 INFO Client disconnected.
+2026-12-03 19:29:31,281 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:31,281 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:31,282 INFO connection_lost: (None,)
+2026-12-03 19:29:31,282 INFO Client disconnected.
+2026-12-03 19:29:31,282 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:31,284 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:33,243 INFO SPADE XMPP server running on localhost:5222
+2026-12-03 19:29:33,672 INFO JID set to: knowledge-server@localhost/d89b9e2d-2d8e-419b-8724-aa733533158f
+2026-12-03 19:29:33,678 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-03 19:29:33,822 INFO RDF loaded: 381 triples
+2026-12-03 19:29:34,075 INFO JID set to: hr-client@localhost/fc31a383-d050-41d3-8944-707cf519da84
+2026-12-03 19:29:34,076 INFO Agent hr-client@localhost connected and authenticated.
+2026-12-03 19:29:34,077 INFO send thread=personnel-query-department_it-position_qa body={"department": "department_it", "position": "position_qa"}
+2026-12-03 19:29:34,361 INFO query thread=personnel-query-department_it-position_qa status=empty employees=0
+2026-12-03 19:29:34,362 INFO answer thread=personnel-query-department_it-position_qa performative=inform body={"status": "empty", "message": "Подходящих сотрудников нет (пустой результат)", "request": {"department": "department_it", "position": "position_qa"}, "head": {"uri": "employee_sidorov", "name": "Сидоров Пётр Алексеевич", "position": "Руководитель отдела разработки"}, "employees": [], "excluded": [{"uri": "employee_morozov", "name": "Морозов Артём Сергеевич", "position": "QA-инженер", "reason": "supervisor_mismatch", "supervisor": "employee_petrova"}]}
+2026-12-03 19:29:34,362 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:34,364 INFO connection_lost: (None,)
+2026-12-03 19:29:34,365 INFO Client disconnected.
+2026-12-03 19:29:34,365 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:34,367 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:34,368 INFO connection_lost: (None,)
+2026-12-03 19:29:34,369 INFO Client disconnected.
+2026-12-03 19:29:34,370 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:34,372 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:36,328 INFO SPADE XMPP server running on localhost:5222
+2026-12-03 19:29:36,668 INFO JID set to: knowledge-server@localhost/c4ab63ed-ac0c-456a-b2ad-ca4bed2f1863
+2026-12-03 19:29:36,672 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-03 19:29:36,776 INFO RDF loaded: 381 triples
+2026-12-03 19:29:36,954 INFO JID set to: hr-client@localhost/bbe2534d-523a-4a48-b6d0-ade66834dfde
+2026-12-03 19:29:36,956 INFO Agent hr-client@localhost connected and authenticated.
+2026-12-03 19:29:36,956 INFO send thread=personnel-query-department_it- body={"department": "department_it", "position": ""}
+2026-12-03 19:29:37,089 INFO query thread=personnel-query-department_it- status=refused employees=0
+2026-12-03 19:29:37,090 INFO answer thread=personnel-query-department_it- performative=refuse body={"status": "refused", "message": "Должность не найдена: ", "request": {"department": "department_it", "position": ""}, "head": null, "employees": [], "excluded": []}
+2026-12-03 19:29:37,090 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:37,091 INFO connection_lost: (None,)
+2026-12-03 19:29:37,092 INFO Client disconnected.
+2026-12-03 19:29:37,092 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:29:37,092 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:37,093 INFO connection_lost: (None,)
+2026-12-03 19:29:37,094 INFO Client disconnected.
+2026-12-03 19:29:37,094 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:29:37,590 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:30:16,256 INFO SPADE XMPP server running on localhost:5222
+2026-12-03 19:30:16,649 INFO JID set to: knowledge-server@localhost/c4a1dc5e-07ed-4024-b8c5-cfd2ee096f64
+2026-12-03 19:30:16,655 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-03 19:30:16,804 INFO RDF loaded: 381 triples
+2026-12-03 19:30:17,028 INFO JID set to: hr-client@localhost/8bcb0e2a-6132-4278-84fb-274d6a82c487
+2026-12-03 19:30:17,030 INFO Agent hr-client@localhost connected and authenticated.
+2026-12-03 19:30:17,030 INFO send thread=personnel-query-organization_it_soft-position_ml_developer body={"department": "organization_it_soft", "position": "position_ml_developer"}
+2026-12-03 19:30:17,258 INFO query thread=personnel-query-organization_it_soft-position_ml_developer status=refused employees=0
+2026-12-03 19:30:17,259 INFO answer thread=personnel-query-organization_it_soft-position_ml_developer performative=refuse body={"status": "refused", "message": "Аргумент не является подразделением: organization_it_soft", "request": {"department": "organization_it_soft", "position": "position_ml_developer"}, "head": null, "employees": [], "excluded": []}
+2026-12-03 19:30:17,259 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:30:17,260 INFO connection_lost: (None,)
+2026-12-03 19:30:17,261 INFO Client disconnected.
+2026-12-03 19:30:17,261 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:30:17,261 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:30:17,262 INFO connection_lost: (None,)
+2026-12-03 19:30:17,262 INFO Client disconnected.
+2026-12-03 19:30:17,263 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:30:17,265 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:30:18,816 INFO SPADE XMPP server running on localhost:5222
+2026-12-03 19:30:19,154 INFO JID set to: knowledge-server@localhost/e265d54a-3f87-4355-8534-bedd4846fa25
+2026-12-03 19:30:19,160 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-03 19:30:19,305 INFO RDF loaded: 381 triples
+2026-12-03 19:30:19,532 INFO JID set to: hr-client@localhost/1858720a-6c02-45d2-87b4-3d0b0c15bc9d
+2026-12-03 19:30:19,534 INFO Agent hr-client@localhost connected and authenticated.
+2026-12-03 19:30:19,534 INFO send thread=personnel-query-department_it-position_ceo body={"department": "department_it", "position": "position_ceo"}
+2026-12-03 19:30:19,759 INFO query thread=personnel-query-department_it-position_ceo status=refused employees=0
+2026-12-03 19:30:19,759 INFO answer thread=personnel-query-department_it-position_ceo performative=refuse body={"status": "refused", "message": "Должность не найдена: position_ceo", "request": {"department": "department_it", "position": "position_ceo"}, "head": null, "employees": [], "excluded": []}
+2026-12-03 19:30:19,760 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:30:19,761 INFO connection_lost: (None,)
+2026-12-03 19:30:19,763 INFO Client disconnected.
+2026-12-03 19:30:19,763 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:30:19,763 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:30:19,765 INFO connection_lost: (None,)
+2026-12-03 19:30:19,765 INFO Client disconnected.
+2026-12-03 19:30:19,766 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:30:19,768 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:31:19,003 INFO SPADE XMPP server running on localhost:5222
+2026-12-03 19:31:19,423 INFO JID set to: knowledge-server@localhost/032ad0f3-21c5-49ae-9d98-f9c8872c8334
+2026-12-03 19:31:19,430 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-03 19:31:19,574 INFO RDF loaded: 381 triples
+2026-12-03 19:31:19,818 INFO JID set to: hr-client@localhost/adba2ce1-0627-46fb-a648-4d2944121342
+2026-12-03 19:31:19,820 INFO Agent hr-client@localhost connected and authenticated.
+2026-12-03 19:31:19,821 INFO send thread=personnel-query-department_it-position_ml_developer body={"department": "department_it", "position": "position_ml_developer"}
+2026-12-03 19:31:20,109 INFO query thread=personnel-query-department_it-position_ml_developer status=ok employees=2
+2026-12-03 19:31:20,110 INFO answer thread=personnel-query-department_it-position_ml_developer performative=inform body={"status": "ok", "message": "Найдено сотрудников: 2", "request": {"department": "department_it", "position": "position_ml_developer"}, "head": {"uri": "employee_sidorov", "name": "Сидоров Пётр Алексеевич", "position": "Руководитель отдела разработки"}, "employees": [{"uri": "employee_petrova", "name": "Петрова Анна Сергеевна", "position": "ML-разработчик", "supervisor": "employee_sidorov"}, {"uri": "employee_fedorov", "name": "Фёдоров Никита Владимирович", "position": "ML-разработчик", "supervisor": "employee_sidorov"}], "excluded": []}
+2026-12-03 19:31:20,110 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:31:20,112 INFO connection_lost: (None,)
+2026-12-03 19:31:20,113 INFO Client disconnected.
+2026-12-03 19:31:20,114 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-03 19:31:20,115 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:31:20,116 INFO connection_lost: (None,)
+2026-12-03 19:31:20,117 INFO Client disconnected.
+2026-12-03 19:31:20,118 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-03 19:31:20,120 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None

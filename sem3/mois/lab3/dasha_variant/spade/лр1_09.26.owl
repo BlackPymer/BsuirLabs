@@ -1,0 +1,604 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3/"
+     xml:base="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:untitled-ontology-3="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3">
+        <rdfs:comment>Онтология системы управления закупками</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#approvedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#approvedBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#approves"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#approves -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#approves"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#belongsToCategory -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#belongsToCategory">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Category"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#belongsToDepartment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#belongsToDepartment">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#createsRequest -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#createsRequest">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isCreatedBy"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasContract -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasContract">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isContractOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasDelivery -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasDelivery">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isDeliveryOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasInvoice -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasInvoice">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isInvoiceOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasPayment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasPayment">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isPaymentOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasSupplier -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasSupplier">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isSupplierOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isContractOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isContractOf"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isCreatedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isCreatedBy"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isDeliveryOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isDeliveryOf"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isInvoiceOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isInvoiceOf"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isPaymentOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isPaymentOf"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isSupplierOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#isSupplierOf"/>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#suppliesProduct -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#suppliesProduct">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#amount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#amount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#contractNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#contractNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#deliveryDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#deliveryDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#quantity -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#quantity">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#requestDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#requestDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#ApprovedRequest -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#ApprovedRequest">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#approvedBy"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Category -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Category">
+        <rdfs:label xml:lang="ru">Категория</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasInvoice"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Договор</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery">
+        <rdfs:label xml:lang="ru">Поставка</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department">
+        <rdfs:label xml:lang="ru">Подразделение</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee">
+        <rdfs:label xml:lang="ru">Сотрудник</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#ForeignSupplier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#ForeignSupplier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#LocalSupplier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#FrameworkContract -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#FrameworkContract">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice">
+        <rdfs:label xml:lang="ru">Счет</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#LocalSupplier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#LocalSupplier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#OneTimeContract -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#OneTimeContract">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PaidInvoice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PaidInvoice">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#hasPayment"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#UnpaidInvoice"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment">
+        <rdfs:label xml:lang="ru">Платеж</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PendingRequest -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PendingRequest">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product">
+        <rdfs:label xml:lang="ru">Товар</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#createsRequest"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Заявка на покупку</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#RejectedRequest -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#RejectedRequest">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier">
+        <rdfs:label xml:lang="ru">Поставщик</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#UnpaidInvoice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#UnpaidInvoice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Category_IT_Equipment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Category_IT_Equipment">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Category"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract_C_2024_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract_C_2024_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract"/>
+        <untitled-ontology-3:hasDelivery rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery_DEL_2024_001"/>
+        <untitled-ontology-3:hasInvoice rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice_INV_2024_001"/>
+        <untitled-ontology-3:contractNumber>C-2024-001</untitled-ontology-3:contractNumber>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery_DEL_2024_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery_DEL_2024_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Delivery"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_IT -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_IT">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_Logistics -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_Logistics">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee_Ivanov -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee_Ivanov">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee_Petrova -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee_Petrova">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee"/>
+        <untitled-ontology-3:belongsToDepartment rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_Logistics"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice_INV_2024_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice_INV_2024_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Invoice"/>
+        <untitled-ontology-3:hasPayment rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment_PAY_2024_001"/>
+        <untitled-ontology-3:amount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15000.00</untitled-ontology-3:amount>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment_PAY_2024_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment_PAY_2024_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Payment"/>
+        <untitled-ontology-3:belongsToDepartment rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_IT"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product_Laptop_Lenovo -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product_Laptop_Lenovo">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product"/>
+        <untitled-ontology-3:belongsToCategory rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Category_IT_Equipment"/>
+        <untitled-ontology-3:hasSupplier rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_OJSC_TechnoPark"/>
+        <untitled-ontology-3:quantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</untitled-ontology-3:quantity>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product_Printer_HP -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product_Printer_HP">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Product"/>
+        <untitled-ontology-3:hasSupplier rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_LLC_LogisticPlus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Request_REQ_2024_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Request_REQ_2024_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+        <untitled-ontology-3:createsRequest rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Employee_Ivanov"/>
+        <untitled-ontology-3:hasContract rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Contract_C_2024_001"/>
+        <untitled-ontology-3:deliveryDate>01.04.2024</untitled-ontology-3:deliveryDate>
+        <untitled-ontology-3:requestDate>15.03.2024</untitled-ontology-3:requestDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Request_REQ_2024_002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Request_REQ_2024_002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#PurchaseRequest"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_Foreign_GlobalTech -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_Foreign_GlobalTech">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#ForeignSupplier"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_LLC_LogisticPlus -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_LLC_LogisticPlus">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#LocalSupplier"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_OJSC_TechnoPark -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Supplier_OJSC_TechnoPark">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#LocalSupplier"/>
+        <untitled-ontology-3:belongsToDepartment rdf:resource="http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_IT"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

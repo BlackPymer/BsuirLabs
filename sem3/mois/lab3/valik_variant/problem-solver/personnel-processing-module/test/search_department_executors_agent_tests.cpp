@@ -188,7 +188,8 @@ TEST_F(DepartmentExecutorsAgentTest, ReturnsEmptyResultWithoutEmployees)
     ScStructure const result = action.GetResult();
     EXPECT_TRUE(result.Has(PersonnelKeynodes::concept_employee));
     EXPECT_TRUE(result.Has(head));
-    EXPECT_EQ(result.GetPower(), 2u);
+    // класс сотрудника, руководитель и дуга concept_employee -> руководитель
+    EXPECT_EQ(result.GetPower(), 3u);
 }
 
 TEST_F(DepartmentExecutorsAgentTest, ExcludesCandidateByAdditionalCondition)
@@ -212,7 +213,8 @@ TEST_F(DepartmentExecutorsAgentTest, ExcludesCandidateByAdditionalCondition)
     EXPECT_TRUE(result.Has(PersonnelKeynodes::concept_employee));
     EXPECT_TRUE(result.Has(head));
     EXPECT_FALSE(result.Has(employee));
-    EXPECT_EQ(result.GetPower(), 2u);
+    // класс сотрудника, руководитель и дуга concept_employee -> руководитель
+    EXPECT_EQ(result.GetPower(), 3u);
 }
 
 TEST_F(DepartmentExecutorsAgentTest, ReturnsEmptyResultWithoutHead)

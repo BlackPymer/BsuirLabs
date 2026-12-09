@@ -1,60 +1,30 @@
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX : <http://www.bank_system/ontologies/bank#>
-
-SELECT ?clientName ?accountNumber
+# Параметризованные SPARQL-запросы, используемые агентами SPADE
+#
+# Q1. Клиенты и их счета в заданной валюте.
+# Параметр: currency (URI валюты, например ex:BYN).
+PREFIX ex: <http://www.bank_system/ontologies/bank#>
+SELECT ?client ?clientName ?account ?accountNumber
 WHERE {
-  ?client rdf:type :BankClient .
-  ?client :hasName ?clientName .
-  ?client :ownsAccount ?account .
-  ?account :hasAccountNumber ?accountNumber .
+  ?client a ex:BankClient ;
+          ex:hasName ?clientName ;
+          ex:ownsAccount ?account .
+  ?account ex:hasCurrency ?currency ;
+           ex:hasAccountNumber ?accountNumber .
 }
-\
 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX : <http://www.bank_system/ontologies/bank#>
-
-SELECT ?debtorName ?debtAmount
+# Q2. Счета с остатком не ниже заданного порога.
+# Параметр: min_balance (xsd:decimal).
+PREFIX ex: <http://www.bank_system/ontologies/bank#>
+SELECT ?account ?balance ?status
 WHERE {
-  ?debtor rdf:type :Debtor .
-  ?debtor :hasName ?debtorName .
-  ?debtor :hasDebtAmount ?debtAmount .
-  FILTER(?debtAmount > 100000)
+  ?account a ex:BankAccount ;
+           ex:hasBalance ?balance ;
+           ex:hasAccountStatus ?status .
+  FILTER(?balance >= ?min_balance)
 }
-\
 
-
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX : <http://www.bank_system/ontologies/bank#>
-
-SELECT ?employeeName ?salary
-WHERE {
-  ?employee rdf:type :BankEmployee .
-  ?employee :hasName ?employeeName .
-  OPTIONAL { 
-    ?employee :hasSalary ?salary . 
-  }
-}
-\
-
-
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX : <http://www.bank_system/ontologies/bank#>
-
-SELECT ?clientName (COUNT(?account) AS ?accountCount)
-WHERE {
-  ?client rdf:type :BankClient .
-  ?client :hasName ?clientName .
-  ?client :ownsAccount ?account .
-}
-GROUP BY ?clientName
-ORDER BY DESC(?accountCount)
-\
-
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX : <http://www.bank_system/ontologies/bank#>
-
-ASK {
-  ?person rdf:type :Debtor .
-  ?person :hasName ?name .
-  FILTER(REGEX(?name, "Ivanov", "i"))
-}
+# Общий алгоритм:
+#   1) Q1 находит клиентов и счета в заданной валюте;
+#   2) Q2 находит счета с остатком >= min_balance;
+#   3) результаты соединяются по URI счёта;
+#   4) дополнительное условие: статус счёта должен быть Active.

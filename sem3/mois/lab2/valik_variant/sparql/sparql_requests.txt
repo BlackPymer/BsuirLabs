@@ -466,7 +466,8 @@ SC-шаблоны находятся в ../knowledge-base/personnel_management/t
 |               |                                                   | FILTER/REGEX требуют агентской обработки |
 | Q3            | @search_department_head_with_position_template    | OPTIONAL не имеет прямого аналога; два необязательных блока |
 |               |                                                   | заменяются двумя отдельными шаблонами |
-| Q4            | @search_staff_employees_template + два шаблона    | UNION моделируется двумя шаблонами или общим надклассом |
+| Q4            | @search_department_head_with_position_template,   | UNION моделируется двумя шаблонами или общим надклассом |
+|               | @search_staff_employees_with_positions_template   | (руководители / штатные сотрудники) |
 | Q5            | аналога нет                                      | агрегаты COUNT/SUM/AVG/MIN/MAX и GROUP BY/HAVING |
 |               |                                                   | в sc-шаблонах не выражаются, нужен агент/программа |
 | Q6            | отдельного шаблона нет                            | ASK моделируется проверкой непустоты результата |
@@ -474,7 +475,7 @@ SC-шаблоны находятся в ../knowledge-base/personnel_management/t
 |               |                                                   | нужен дополнительный шаблон (в набор из 5 не включён) |
 | Q7            | @search_employee_neighborhood_template,           | ?employee ↔ .._head; ?department ↔ .._department; |
 |               | @search_department_employees_template             | ?organization ↔ .._organization; worksIn ↔ nrel_works_in; departmentOf ↔ nrel_has_department |
-| Q8            | @search_staff_employees_template                  | StaffEmployee/ExternalPartTime ↔ классы SCs; иерархия ↔ nrel_inclusion |
+| Q8            | @search_organization_staff_employees_template     | StaffEmployee/ExternalPartTime ↔ классы SCs; иерархия ↔ nrel_inclusion |
 
 Сравнение полноты и формы результатов для трёх запросов:
 

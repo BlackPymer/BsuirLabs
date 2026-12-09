@@ -5,24 +5,24 @@
       "id": "SCP-1",
       "description": "IT + ML-разработчик: непустой результат",
       "program": "test_program_for_searching_it_ml_executors",
-      "action": "ScAddr(524289)",
+      "action": "ScAddr(657034)",
       "status": "action_finished_successfully",
-      "result": "ScAddr(655467)",
+      "result": "ScAddr(525412)",
       "members": [
         {
-          "addr": "ScAddr(157288)",
+          "addr": "ScAddr(145775)",
           "idtf": "сотрудник"
         },
         {
-          "addr": "ScAddr(211789)",
+          "addr": "ScAddr(196113)",
           "idtf": "Сидоров Пётр Алексеевич"
         },
         {
-          "addr": "ScAddr(211814)",
+          "addr": "ScAddr(196146)",
           "idtf": "Петрова Анна Сергеевна"
         },
         {
-          "addr": "ScAddr(211872)",
+          "addr": "ScAddr(196216)",
           "idtf": "Фёдоров Никита Владимирович"
         }
       ]
@@ -31,16 +31,16 @@
       "id": "SCP-2",
       "description": "IT + QA-инженер: кандидат исключён по руководителю",
       "program": "test_program_for_searching_it_qa_executors",
-      "action": "ScAddr(524419)",
+      "action": "ScAddr(657164)",
       "status": "action_finished_successfully",
-      "result": "ScAddr(721152)",
+      "result": "ScAddr(921085)",
       "members": [
         {
-          "addr": "ScAddr(157288)",
+          "addr": "ScAddr(145775)",
           "idtf": "сотрудник"
         },
         {
-          "addr": "ScAddr(211789)",
+          "addr": "ScAddr(196113)",
           "idtf": "Сидоров Пётр Алексеевич"
         }
       ]
@@ -49,7 +49,7 @@
       "id": "SCP-3",
       "description": "Некорректный аргумент: организация вместо подразделения",
       "program": "test_program_for_searching_with_incorrect_argument",
-      "action": "ScAddr(524549)",
+      "action": "ScAddr(657294)",
       "status": "action_finished_successfully",
       "result": null,
       "members": []
@@ -61,23 +61,23 @@
       "description": "IT + ML-разработчик",
       "department": "department_it",
       "position": "position_ml_developer",
-      "action": "ScAddr(524679)",
+      "action": "ScAddr(657424)",
       "status": "action_finished_successfully",
       "members": [
         {
-          "addr": "ScAddr(157288)",
+          "addr": "ScAddr(145775)",
           "idtf": "сотрудник"
         },
         {
-          "addr": "ScAddr(211789)",
+          "addr": "ScAddr(196113)",
           "idtf": "Сидоров Пётр Алексеевич"
         },
         {
-          "addr": "ScAddr(211814)",
+          "addr": "ScAddr(196146)",
           "idtf": "Петрова Анна Сергеевна"
         },
         {
-          "addr": "ScAddr(211872)",
+          "addr": "ScAddr(196216)",
           "idtf": "Фёдоров Никита Владимирович"
         }
       ]
@@ -87,15 +87,15 @@
       "description": "IT + QA-инженер: пустой результат после доп. условия",
       "department": "department_it",
       "position": "position_qa",
-      "action": "ScAddr(524703)",
+      "action": "ScAddr(657448)",
       "status": "action_finished_successfully",
       "members": [
         {
-          "addr": "ScAddr(157288)",
+          "addr": "ScAddr(145775)",
           "idtf": "сотрудник"
         },
         {
-          "addr": "ScAddr(211789)",
+          "addr": "ScAddr(196113)",
           "idtf": "Сидоров Пётр Алексеевич"
         }
       ]
@@ -105,7 +105,7 @@
       "description": "Некорректный класс подразделения",
       "department": "organization_it_soft",
       "position": "position_ml_developer",
-      "action": "ScAddr(524727)",
+      "action": "ScAddr(790461)",
       "status": "action_finished_unsuccessfully",
       "members": []
     },
@@ -114,7 +114,7 @@
       "description": "Отсутствует обязательный аргумент position",
       "department": "department_it",
       "position": null,
-      "action": "ScAddr(524751)",
+      "action": "ScAddr(790485)",
       "status": "action_finished_unsuccessfully",
       "members": []
     },
@@ -123,15 +123,15 @@
       "description": "Корректные аргументы, подходящих сотрудников нет",
       "department": "department_hr",
       "position": "position_qa",
-      "action": "ScAddr(524773)",
+      "action": "ScAddr(595217)",
       "status": "action_finished_successfully",
       "members": [
         {
-          "addr": "ScAddr(157288)",
+          "addr": "ScAddr(145775)",
           "idtf": "сотрудник"
         },
         {
-          "addr": "ScAddr(211760)",
+          "addr": "ScAddr(196080)",
           "idtf": "Иванов Иван Иванович"
         }
       ]
@@ -141,7 +141,7 @@
       "description": "Повторный запрос с теми же аргументами",
       "runs": [
         {
-          "action": "ScAddr(658894)",
+          "action": "ScAddr(595241)",
           "status": "action_finished_successfully",
           "members": [
             "Петрова Анна Сергеевна",
@@ -151,7 +151,7 @@
           ]
         },
         {
-          "action": "ScAddr(658918)",
+          "action": "ScAddr(595265)",
           "status": "action_finished_successfully",
           "members": [
             "Петрова Анна Сергеевна",

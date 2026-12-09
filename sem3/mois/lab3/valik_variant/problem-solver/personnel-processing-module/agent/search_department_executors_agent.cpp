@@ -30,6 +30,18 @@ bool HasRelation(
     return iterator->Next();
 }
 
+void AddClassMembership(
+    ScMemoryContext & context,
+    ScStructure & structure,
+    ScAddr const & classAddr,
+    ScAddr const & instanceAddr)
+{
+    ScIterator3Ptr const iterator = context.CreateIterator3(
+        classAddr, ScType::ConstPermPosArc, instanceAddr);
+    if (iterator->Next())
+        structure << iterator->Get(1);
+}
+
 }  // namespace
 
 ScAddr SearchDepartmentExecutorsAgent::GetActionClass() const
@@ -86,6 +98,8 @@ ScResult SearchDepartmentExecutorsAgent::DoProgram(ScAction & action)
 
     ScAddr const &headAddr = headsIt->Get(0);
     result << headAddr;
+    AddClassMembership(
+        m_context, result, PersonnelKeynodes::concept_employee, headAddr);
 
     ScIterator5Ptr const employeesIt = m_context.CreateIterator5(
         ScType::Unknown,
@@ -128,6 +142,8 @@ ScResult SearchDepartmentExecutorsAgent::DoProgram(ScAction & action)
             continue;
 
         result << employeeAddr;
+        AddClassMembership(
+            m_context, result, PersonnelKeynodes::concept_employee, employeeAddr);
         ++foundCount;
     }
 

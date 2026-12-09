@@ -1,0 +1,300 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pm: <http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3> a owl:Ontology ;
+    rdfs:comment "Онтология системы управления закупками" .
+
+pm:ApprovedRequest a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( pm:PurchaseRequest [ a owl:Restriction ;
+                        owl:onProperty pm:approvedBy ;
+                        owl:someValuesFrom pm:Employee ] ) ] .
+
+pm:Department_HR a pm:Department ;
+    rdfs:label "Отдел кадров"@ru .
+
+pm:FrameworkContract a owl:Class ;
+    rdfs:subClassOf pm:Contract .
+
+pm:OneTimeContract a owl:Class ;
+    rdfs:subClassOf pm:Contract .
+
+pm:PaidInvoice a owl:Class ;
+    owl:disjointWith pm:UnpaidInvoice ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( pm:Invoice [ a owl:Restriction ;
+                        owl:onProperty pm:hasPayment ;
+                        owl:someValuesFrom pm:Payment ] ) ] .
+
+pm:PendingRequest a owl:Class ;
+    rdfs:subClassOf pm:PurchaseRequest .
+
+pm:Product_Laptop_Lenovo a pm:Product,
+        owl:NamedIndividual ;
+    rdfs:label "Ноутбук Lenovo ThinkPad"@ru ;
+    pm:belongsToCategory pm:Category_IT_Equipment ;
+    pm:hasSupplier pm:Supplier_OJSC_TechnoPark ;
+    pm:quantity 10 .
+
+pm:Product_Paper_A4 a pm:Product ;
+    rdfs:label "Бумага А4, 500 листов"@ru ;
+    pm:belongsToCategory pm:Category_Office_Supplies ;
+    pm:hasSupplier pm:Supplier_LLC_OfficeWorld ;
+    pm:quantity 0 .
+
+pm:Product_Pen_Blue a pm:Product ;
+    rdfs:label "Ручка шариковая синяя"@ru ;
+    pm:belongsToCategory pm:Category_Office_Supplies ;
+    pm:hasSupplier pm:Supplier_LLC_OfficePro ;
+    pm:quantity 100 .
+
+pm:Product_Printer_HP a pm:Product,
+        owl:NamedIndividual ;
+    rdfs:label "Принтер HP LaserJet"@ru ;
+    pm:belongsToCategory pm:Category_IT_Equipment ;
+    pm:hasSupplier pm:Supplier_LLC_LogisticPlus ;
+    pm:quantity 5 .
+
+pm:Product_Server_Dell a pm:Product ;
+    rdfs:label "Сервер Dell PowerEdge"@ru ;
+    pm:belongsToCategory pm:Category_IT_Equipment ;
+    pm:hasSupplier pm:Supplier_Foreign_GlobalTech ;
+    pm:quantity 3 .
+
+pm:Product_Switch_Cisco a pm:Product ;
+    rdfs:label "Коммутатор Cisco Catalyst"@ru ;
+    pm:belongsToCategory pm:Category_Network_Equipment ;
+    pm:hasSupplier pm:Supplier_Foreign_GlobalTech ;
+    pm:quantity 7 .
+
+pm:RejectedRequest a owl:Class ;
+    rdfs:subClassOf pm:PurchaseRequest .
+
+pm:Request_REQ_2024_001 a pm:PurchaseRequest,
+        owl:NamedIndividual ;
+    pm:approvedBy pm:Employee_Sidorov ;
+    pm:createsRequest pm:Employee_Ivanov ;
+    pm:deliveryDate "01.04.2024" ;
+    pm:hasContract pm:Contract_C_2024_001 ;
+    pm:requestDate "15.03.2024" .
+
+pm:Request_REQ_2024_002 a pm:PurchaseRequest,
+        owl:NamedIndividual ;
+    pm:approvedBy pm:Employee_Petrova ;
+    pm:createsRequest pm:Employee_Volkov .
+
+pm:amount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain pm:Invoice ;
+    rdfs:range xsd:decimal .
+
+pm:belongsToCategory a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pm:Product ;
+    rdfs:range pm:Category .
+
+pm:belongsToDepartment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pm:Employee ;
+    rdfs:range pm:Department .
+
+pm:contractNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain pm:Contract ;
+    rdfs:range xsd:string .
+
+pm:deliveryDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain pm:Delivery ;
+    rdfs:range xsd:date .
+
+pm:hasContract a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pm:PurchaseRequest ;
+    rdfs:range pm:Contract ;
+    owl:inverseOf pm:isContractOf .
+
+pm:hasDelivery a owl:ObjectProperty ;
+    rdfs:domain pm:Contract ;
+    rdfs:range pm:Delivery ;
+    owl:inverseOf pm:isDeliveryOf .
+
+pm:hasSupplier a owl:ObjectProperty ;
+    rdfs:domain pm:Product ;
+    rdfs:range pm:Supplier ;
+    owl:inverseOf pm:isSupplierOf .
+
+pm:quantity a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain pm:Product ;
+    rdfs:range xsd:integer .
+
+pm:requestDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain pm:PurchaseRequest ;
+    rdfs:range xsd:date .
+
+pm:suppliesProduct a owl:ObjectProperty ;
+    rdfs:domain pm:Supplier ;
+    rdfs:range pm:Product .
+
+pm:Category_Network_Equipment a pm:Category ;
+    rdfs:label "Сетевое оборудование"@ru .
+
+pm:Contract_C_2024_001 a pm:Contract,
+        owl:NamedIndividual ;
+    pm:contractNumber "C-2024-001" ;
+    pm:hasDelivery pm:Delivery_DEL_2024_001 ;
+    pm:hasInvoice pm:Invoice_INV_2024_001 .
+
+pm:Delivery_DEL_2024_001 a pm:Delivery,
+        owl:NamedIndividual .
+
+pm:Employee_Ivanov a pm:Employee,
+        owl:NamedIndividual ;
+    rdfs:label "Иванов Иван Иванович"@ru .
+
+pm:Employee_Petrova a pm:Employee,
+        owl:NamedIndividual ;
+    rdfs:label "Петрова Анна Викторовна"@ru ;
+    pm:belongsToDepartment pm:Department_Logistics .
+
+pm:Employee_Sidorov a pm:Employee ;
+    rdfs:label "Сидоров Сергей Петрович"@ru ;
+    pm:belongsToDepartment pm:Department_IT .
+
+pm:Employee_Volkov a pm:Employee ;
+    rdfs:label "Волков Дмитрий Олегович"@ru ;
+    pm:belongsToDepartment pm:Department_Logistics .
+
+pm:ForeignSupplier a owl:Class ;
+    rdfs:subClassOf pm:Supplier ;
+    owl:disjointWith pm:LocalSupplier .
+
+pm:Invoice_INV_2024_001 a pm:Invoice,
+        owl:NamedIndividual ;
+    pm:amount 15000.00 ;
+    pm:hasPayment pm:Payment_PAY_2024_001 .
+
+pm:Payment_PAY_2024_001 a pm:Payment,
+        owl:NamedIndividual ;
+    pm:belongsToDepartment pm:Department_IT .
+
+pm:Supplier_LLC_LogisticPlus a pm:LocalSupplier,
+        owl:NamedIndividual ;
+    rdfs:label "ООО «ЛогистикПлюс»"@ru .
+
+pm:Supplier_LLC_OfficePro a pm:LocalSupplier ;
+    rdfs:label "ООО «ОфисПро»"@ru .
+
+pm:Supplier_LLC_OfficeWorld a pm:LocalSupplier ;
+    rdfs:label "ООО «Офисный мир»"@ru .
+
+pm:Supplier_OJSC_TechnoPark a pm:LocalSupplier,
+        owl:NamedIndividual ;
+    rdfs:label "ОАО «Технопарк»"@ru ;
+    pm:belongsToDepartment pm:Department_IT .
+
+pm:UnpaidInvoice a owl:Class ;
+    rdfs:subClassOf pm:Invoice .
+
+pm:approvedBy a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pm:PurchaseRequest ;
+    rdfs:range pm:Employee ;
+    owl:inverseOf pm:approves .
+
+pm:approves a owl:ObjectProperty .
+
+pm:createsRequest a owl:ObjectProperty ;
+    rdfs:domain pm:Employee ;
+    rdfs:range pm:PurchaseRequest ;
+    owl:inverseOf pm:isCreatedBy .
+
+pm:hasInvoice a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pm:Contract ;
+    rdfs:range pm:Invoice ;
+    owl:inverseOf pm:isInvoiceOf .
+
+pm:hasPayment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pm:Invoice ;
+    rdfs:range pm:Payment ;
+    owl:inverseOf pm:isPaymentOf .
+
+pm:isContractOf a owl:ObjectProperty .
+
+pm:isCreatedBy a owl:ObjectProperty .
+
+pm:isDeliveryOf a owl:ObjectProperty .
+
+pm:isInvoiceOf a owl:ObjectProperty .
+
+pm:isPaymentOf a owl:ObjectProperty .
+
+pm:isSupplierOf a owl:ObjectProperty .
+
+pm:Category_Office_Supplies a pm:Category ;
+    rdfs:label "Канцелярские товары"@ru .
+
+pm:Department_Logistics a pm:Department,
+        owl:NamedIndividual ;
+    rdfs:label "Отдел логистики"@ru .
+
+pm:Supplier_Foreign_GlobalTech a pm:ForeignSupplier,
+        owl:NamedIndividual ;
+    rdfs:label "GlobalTech GmbH"@ru .
+
+xsd:date a rdfs:Datatype .
+
+pm:Category_IT_Equipment a pm:Category,
+        owl:NamedIndividual ;
+    rdfs:label "ИТ-оборудование"@ru .
+
+pm:Delivery a owl:Class ;
+    rdfs:label "Поставка"@ru .
+
+pm:Department_IT a pm:Department,
+        owl:NamedIndividual ;
+    rdfs:label "Отдел информационных технологий"@ru .
+
+pm:Payment a owl:Class ;
+    rdfs:label "Платеж"@ru .
+
+pm:Category a owl:Class ;
+    rdfs:label "Категория"@ru .
+
+pm:Department a owl:Class ;
+    rdfs:label "Подразделение"@ru .
+
+pm:Supplier a owl:Class ;
+    rdfs:label "Поставщик"@ru .
+
+pm:LocalSupplier a owl:Class ;
+    rdfs:subClassOf pm:Supplier .
+
+pm:Contract a owl:Class ;
+    rdfs:label "Договор"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty pm:hasInvoice ;
+            owl:someValuesFrom pm:Invoice ] .
+
+pm:Invoice a owl:Class ;
+    rdfs:label "Счет"@ru .
+
+pm:Employee a owl:Class ;
+    rdfs:label "Сотрудник"@ru .
+
+pm:PurchaseRequest a owl:Class ;
+    rdfs:label "Заявка на покупку"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty pm:createsRequest ;
+            owl:someValuesFrom pm:Employee ] .
+
+pm:Product a owl:Class ;
+    rdfs:label "Товар"@ru .
+

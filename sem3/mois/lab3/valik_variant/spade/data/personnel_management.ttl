@@ -1,0 +1,437 @@
+@prefix : <http://mois.bguir.by/ontology/personnel-management#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://mois.bguir.by/ontology/personnel-management> a owl:Ontology ;
+    rdfs:label "Онтология предметной области «Управление персоналом»"@ru ;
+    owl:versionInfo "1.0" .
+
+:candidate_smirnov a :Candidate,
+        owl:NamedIndividual ;
+    rdfs:label "Смирнов Алексей Игоревич"@ru ;
+    :appliesFor :vacancy_ml_developer ;
+    :fullName "Смирнов Алексей Игоревич" .
+
+:candidate_volkova a :Candidate,
+        owl:NamedIndividual ;
+    rdfs:label "Волкова Мария Дмитриевна"@ru ;
+    :appliesFor :vacancy_qa ;
+    :fullName "Волкова Мария Дмитриевна" .
+
+:contractOf a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "является договором сотрудника"@ru ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range :Employee ;
+    owl:inverseOf :hasContract .
+
+:contractStartDate a owl:DatatypeProperty ;
+    rdfs:label "дата начала договора"@ru ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range xsd:date .
+
+:email a owl:DatatypeProperty ;
+    rdfs:label "адрес электронной почты"@ru ;
+    rdfs:domain :Agent ;
+    rdfs:range xsd:string .
+
+:hasSupervisor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "имеет непосредственного руководителя"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :Employee .
+
+:hasVacancy a owl:ObjectProperty ;
+    rdfs:label "имеет вакансию"@ru ;
+    rdfs:domain :Department ;
+    rdfs:range :Vacancy .
+
+:hireDate a owl:DatatypeProperty ;
+    rdfs:label "дата приёма на работу"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:date .
+
+:organizationName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "название организации"@ru ;
+    rdfs:domain :Organization ;
+    rdfs:range xsd:string .
+
+:personnelNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "табельный номер"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string .
+
+:phone a owl:DatatypeProperty ;
+    rdfs:label "телефон"@ru ;
+    rdfs:domain :Agent ;
+    rdfs:range xsd:string .
+
+:receivesBonus a owl:ObjectProperty ;
+    rdfs:label "получает премию"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :Bonus .
+
+:replaces a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "замещает"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :Employee .
+
+:salary a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "оклад"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:decimal .
+
+:vacancyTitle a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "наименование вакансии"@ru ;
+    rdfs:domain :Vacancy ;
+    rdfs:range xsd:string .
+
+:worksInOrganization a owl:ObjectProperty ;
+    rdfs:label "works in organization"@en,
+        "работает в организации"@ru ;
+    rdfs:comment "Derived property: an employee works in an organization if he works in a department that is part of this organization."@en,
+        "Производное свойство: сотрудник работает в организации, если он работает в подразделении, которое является подразделением этой организации."@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :Organization .
+
+:ExternalPartTime a owl:Class ;
+    rdfs:label "external part-time employee"@en,
+        "внешний совместитель"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :worksIn ;
+            owl:someValuesFrom :Department ],
+        [ a owl:Restriction ;
+            owl:onProperty :holdsPosition ;
+            owl:someValuesFrom :Position ],
+        :Employee ;
+    owl:disjointWith :StaffEmployee .
+
+:appliesFor a owl:ObjectProperty ;
+    rdfs:label "претендует на"@ru ;
+    rdfs:domain :Candidate ;
+    rdfs:range :Vacancy .
+
+:bonusAmount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "размер премии"@ru ;
+    rdfs:domain :Bonus ;
+    rdfs:range xsd:decimal .
+
+:bonus_petrova a :Bonus,
+        owl:NamedIndividual ;
+    rdfs:label "Премия Петровой А. С."@ru ;
+    :bonusAmount 1500.00 .
+
+:contractNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "номер трудового договора"@ru ;
+    rdfs:domain :EmploymentContract ;
+    rdfs:range xsd:string .
+
+:contract_fedorov a :EmploymentContract,
+        owl:NamedIndividual ;
+    rdfs:label "Трудовой договор № C-005"@ru ;
+    :contractNumber "C-005" ;
+    :contractOf :employee_fedorov ;
+    :contractStartDate "2022-11-14"^^xsd:date .
+
+:contract_ivanov a :EmploymentContract,
+        owl:NamedIndividual ;
+    rdfs:label "Трудовой договор № C-001"@ru ;
+    :contractNumber "C-001" ;
+    :contractOf :employee_ivanov ;
+    :contractStartDate "2018-06-15"^^xsd:date .
+
+:contract_kuznetsov a :EmploymentContract,
+        owl:NamedIndividual ;
+    rdfs:label "Трудовой договор № C-004"@ru ;
+    :contractNumber "C-004" ;
+    :contractOf :employee_kuznetsov ;
+    :contractStartDate "2025-09-01"^^xsd:date .
+
+:contract_morozov a :EmploymentContract,
+        owl:NamedIndividual ;
+    rdfs:label "Трудовой договор № C-006"@ru ;
+    :contractNumber "C-006" ;
+    :contractOf :employee_morozov ;
+    :contractStartDate "2023-04-03"^^xsd:date .
+
+:contract_petrova a :EmploymentContract,
+        owl:NamedIndividual ;
+    rdfs:label "Трудовой договор № C-003"@ru ;
+    :contractNumber "C-003" ;
+    :contractOf :employee_petrova ;
+    :contractStartDate "2021-02-08"^^xsd:date .
+
+:contract_sidorov a :EmploymentContract,
+        owl:NamedIndividual ;
+    rdfs:label "Трудовой договор № C-002"@ru ;
+    :contractNumber "C-002" ;
+    :contractOf :employee_sidorov ;
+    :contractStartDate "2017-09-01"^^xsd:date .
+
+:departmentOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "является подразделением"@ru ;
+    rdfs:domain :Department ;
+    rdfs:range :Organization ;
+    owl:inverseOf :hasDepartment .
+
+:employee_fedorov a :StaffEmployee,
+        owl:NamedIndividual ;
+    rdfs:label "Фёдоров Никита Владимирович"@ru ;
+    :fullName "Фёдоров Никита Владимирович" ;
+    :hasContract :contract_fedorov ;
+    :hasSupervisor :employee_sidorov ;
+    :hireDate "2022-11-14"^^xsd:date ;
+    :holdsPosition :position_ml_developer ;
+    :personnelNumber "P-0005" ;
+    :salary 2300.00 ;
+    :worksIn :department_it .
+
+:employee_kuznetsov a :ExternalPartTime,
+        owl:NamedIndividual ;
+    rdfs:label "Кузнецов Дмитрий Олегович"@ru ;
+    :fullName "Кузнецов Дмитрий Олегович" ;
+    :hasContract :contract_kuznetsov ;
+    :hasSupervisor :employee_sidorov ;
+    :hireDate "2025-09-01"^^xsd:date ;
+    :holdsPosition :position_qa ;
+    :personnelNumber "P-0004" ;
+    :replaces :employee_petrova ;
+    :salary 1200.00 ;
+    :worksIn :department_it .
+
+:employee_morozov a :StaffEmployee,
+        owl:NamedIndividual ;
+    rdfs:label "Морозов Артём Сергеевич"@ru ;
+    :fullName "Морозов Артём Сергеевич" ;
+    :hasContract :contract_morozov ;
+    :hasSupervisor :employee_petrova ;
+    :hireDate "2023-04-03"^^xsd:date ;
+    :holdsPosition :position_qa ;
+    :personnelNumber "P-0006" ;
+    :salary 2100.00 ;
+    :worksIn :department_it .
+
+:fullName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "полное имя"@ru ;
+    rdfs:domain :Agent ;
+    rdfs:range xsd:string .
+
+:hasHead a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "имеет руководителя"@ru ;
+    rdfs:domain :Department ;
+    rdfs:range :Employee ;
+    owl:inverseOf :isHeadOf .
+
+:isHeadOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "возглавляет"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :Department .
+
+:position_hr_manager a :Position,
+        owl:NamedIndividual ;
+    rdfs:label "Менеджер по персоналу"@ru .
+
+:position_it_head a :Position,
+        owl:NamedIndividual ;
+    rdfs:label "Руководитель отдела разработки"@ru .
+
+:OrganizationalUnit a owl:Class ;
+    rdfs:label "organizational unit"@en,
+        "организационная единица"@ru .
+
+:employee_ivanov a :StaffEmployee,
+        owl:NamedIndividual ;
+    rdfs:label "Иванов Иван Иванович"@ru ;
+    :fullName "Иванов Иван Иванович" ;
+    :hasContract :contract_ivanov ;
+    :hireDate "2018-06-15"^^xsd:date ;
+    :holdsPosition :position_hr_manager ;
+    :isHeadOf :department_hr ;
+    :personnelNumber "P-0001" ;
+    :salary 2600.00 ;
+    :worksIn :department_hr .
+
+:hasContract a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "имеет трудовой договор"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :EmploymentContract .
+
+:hasDepartment a owl:ObjectProperty ;
+    rdfs:label "имеет подразделение"@ru ;
+    rdfs:domain :Organization ;
+    rdfs:range :Department .
+
+:holdsPosition a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "занимает должность"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :Position .
+
+:organization_it_soft a :Organization,
+        owl:NamedIndividual ;
+    rdfs:label "ООО «АйТиСофт»"@ru ;
+    :hasDepartment :department_hr,
+        :department_it ;
+    :organizationName "ООО «АйТиСофт»" .
+
+:position_ml_developer a :Position,
+        owl:NamedIndividual ;
+    rdfs:label "ML-разработчик"@ru .
+
+:position_qa a :Position,
+        owl:NamedIndividual ;
+    rdfs:label "QA-инженер"@ru .
+
+:vacancy_ml_developer a :Vacancy,
+        owl:NamedIndividual ;
+    rdfs:label "Вакансия «ML-разработчик»"@ru ;
+    :vacancyTitle "ML-разработчик" .
+
+:vacancy_qa a :Vacancy,
+        owl:NamedIndividual ;
+    rdfs:label "Вакансия «QA-инженер»"@ru ;
+    :vacancyTitle "QA-инженер" .
+
+:worksIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "работает в"@ru ;
+    rdfs:domain :Employee ;
+    rdfs:range :Department .
+
+xsd:date a rdfs:Datatype .
+
+:Bonus a owl:Class ;
+    rdfs:label "bonus"@en,
+        "премия"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onDataRange xsd:decimal ;
+            owl:onProperty :bonusAmount ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+:Candidate a owl:Class ;
+    rdfs:label "candidate"@en,
+        "кандидат"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :appliesFor ;
+            owl:someValuesFrom :Vacancy ],
+        :Agent ;
+    owl:disjointWith :Employee .
+
+:department_hr a :Department,
+        owl:NamedIndividual ;
+    rdfs:label "Отдел кадров"@ru ;
+    :departmentOf :organization_it_soft ;
+    :hasHead :employee_ivanov .
+
+:employee_petrova a :StaffEmployee,
+        owl:NamedIndividual ;
+    rdfs:label "Петрова Анна Сергеевна"@ru ;
+    :fullName "Петрова Анна Сергеевна" ;
+    :hasContract :contract_petrova ;
+    :hasSupervisor :employee_sidorov ;
+    :hireDate "2021-02-08"^^xsd:date ;
+    :holdsPosition :position_ml_developer ;
+    :personnelNumber "P-0003" ;
+    :receivesBonus :bonus_petrova ;
+    :salary 2400.00 ;
+    :worksIn :department_it .
+
+:Agent a owl:Class ;
+    rdfs:label "agent"@en,
+        "субъект"@ru .
+
+:employee_sidorov a :StaffEmployee,
+        owl:NamedIndividual ;
+    rdfs:label "Сидоров Пётр Алексеевич"@ru ;
+    :fullName "Сидоров Пётр Алексеевич" ;
+    :hasContract :contract_sidorov ;
+    :hireDate "2017-09-01"^^xsd:date ;
+    :holdsPosition :position_it_head ;
+    :isHeadOf :department_it ;
+    :personnelNumber "P-0002" ;
+    :salary 3100.00 ;
+    :worksIn :department_it .
+
+:StaffEmployee a owl:Class ;
+    rdfs:label "staff employee"@en,
+        "штатный сотрудник"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :holdsPosition ;
+            owl:someValuesFrom :Position ],
+        [ a owl:Restriction ;
+            owl:onProperty :worksIn ;
+            owl:someValuesFrom :Department ],
+        :Employee .
+
+:Vacancy a owl:Class ;
+    rdfs:label "vacancy"@en,
+        "вакансия"@ru .
+
+:Organization a owl:Class ;
+    rdfs:label "organization"@en,
+        "организация"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :hasDepartment ;
+            owl:someValuesFrom :Department ],
+        :OrganizationalUnit .
+
+:Position a owl:Class ;
+    rdfs:label "position"@en,
+        "должность"@ru .
+
+:department_it a :Department,
+        owl:NamedIndividual ;
+    rdfs:label "Отдел разработки"@ru ;
+    :departmentOf :organization_it_soft ;
+    :hasHead :employee_sidorov ;
+    :hasVacancy :vacancy_ml_developer,
+        :vacancy_qa .
+
+:Department a owl:Class ;
+    rdfs:label "department"@en,
+        "подразделение"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :Employee ;
+            owl:onProperty :hasHead ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :Organization ;
+            owl:onProperty :departmentOf ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        :OrganizationalUnit ;
+    owl:disjointWith :Organization .
+
+:EmploymentContract a owl:Class ;
+    rdfs:label "employment contract"@en,
+        "трудовой договор"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onDataRange xsd:string ;
+            owl:onProperty :contractNumber ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+:Employee a owl:Class ;
+    rdfs:label "employee"@en,
+        "сотрудник"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :EmploymentContract ;
+            owl:onProperty :hasContract ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:string ;
+            owl:onProperty :fullName ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        :Agent .
+

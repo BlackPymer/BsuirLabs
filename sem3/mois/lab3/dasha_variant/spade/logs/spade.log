@@ -1,0 +1,237 @@
+2026-12-08 14:37:26,364 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:37:26,559 INFO JID set to: knowledge-server@localhost/21a54841-ffb9-48e4-8078-e2e8a4ce043e
+2026-12-08 14:37:26,561 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:37:26,627 INFO RDF loaded: 238 triples
+2026-12-08 14:37:26,724 INFO JID set to: procurement-client@localhost/3adf2007-58e2-4042-a135-796ff7b45a2b
+2026-12-08 14:37:26,725 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:37:26,726 INFO send thread=procurement-query-department_it-category_it_equipment body={"department": "department_it", "category": "category_it_equipment"}
+2026-12-08 14:37:26,726 INFO query thread=procurement-query-department_it-category_it_equipment status=refused suppliers=0
+2026-12-08 14:37:26,726 INFO answer thread=procurement-query-department_it-category_it_equipment performative=refuse body={"status": "refused", "message": "Подразделение не найдено: department_it", "request": {"department": "department_it", "category": "category_it_equipment"}, "approver": null, "suppliers": [], "excluded": []}
+2026-12-08 14:37:26,726 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:26,727 INFO connection_lost: (None,)
+2026-12-08 14:37:26,727 INFO Client disconnected.
+2026-12-08 14:37:26,727 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:26,728 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:26,729 INFO connection_lost: (None,)
+2026-12-08 14:37:26,729 INFO Client disconnected.
+2026-12-08 14:37:26,730 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:26,731 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:34,470 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:37:34,632 INFO JID set to: knowledge-server@localhost/6d48afdc-d41c-446d-ab13-99b8b1e36fae
+2026-12-08 14:37:34,634 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:37:34,701 INFO RDF loaded: 238 triples
+2026-12-08 14:37:34,796 INFO JID set to: procurement-client@localhost/f3525c60-1497-4b4b-a22e-3852ea487fed
+2026-12-08 14:37:34,798 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:37:34,798 INFO send thread=procurement-query-Department_IT-Category_IT_Equipment body={"department": "Department_IT", "category": "Category_IT_Equipment"}
+2026-12-08 14:37:34,920 INFO query thread=procurement-query-Department_IT-Category_IT_Equipment status=ok suppliers=2
+2026-12-08 14:37:34,920 INFO answer thread=procurement-query-Department_IT-Category_IT_Equipment performative=inform body={"status": "ok", "message": "Найдено поставщиков: 2", "request": {"department": "Department_IT", "category": "Category_IT_Equipment"}, "approver": {"uri": "Employee_Sidorov", "name": "Сидоров Сергей Петрович"}, "suppliers": [{"uri": "Supplier_OJSC_TechnoPark", "name": "ОАО «Технопарк»", "products": [{"uri": "Product_Laptop_Lenovo", "name": "Ноутбук Lenovo ThinkPad", "quantity": 10}]}, {"uri": "Supplier_LLC_LogisticPlus", "name": "ООО «ЛогистикПлюс»", "products": [{"uri": "Product_Printer_HP", "name": "Принтер HP LaserJet", "quantity": 5}]}], "excluded": [{"uri": "Supplier_Foreign_GlobalTech", "name": "GlobalTech GmbH", "products": [{"uri": "Product_Server_Dell", "name": "Сервер Dell PowerEdge", "quantity": 3}], "reason": "foreign_supplier"}]}
+2026-12-08 14:37:34,921 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:34,921 INFO connection_lost: (None,)
+2026-12-08 14:37:34,922 INFO Client disconnected.
+2026-12-08 14:37:34,922 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:34,922 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:34,923 INFO connection_lost: (None,)
+2026-12-08 14:37:34,923 INFO Client disconnected.
+2026-12-08 14:37:34,923 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:34,925 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:40,836 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:37:41,000 INFO JID set to: knowledge-server@localhost/f3618093-6afd-49b2-aef9-7ea937fc0aa2
+2026-12-08 14:37:41,002 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:37:41,069 INFO RDF loaded: 238 triples
+2026-12-08 14:37:41,159 INFO JID set to: procurement-client@localhost/ae213901-f8ef-425e-90a7-eeee53e90d23
+2026-12-08 14:37:41,159 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:37:41,160 INFO send thread=procurement-query-Department_Logistics Category_Office_Supplies-Category_IT_Equipment body={"department": "Department_Logistics Category_Office_Supplies", "category": "Category_IT_Equipment"}
+2026-12-08 14:37:41,160 WARNING http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_Logistics Category_Office_Supplies does not look like a valid URI, trying to serialize this will break.
+2026-12-08 14:37:41,160 INFO query thread=procurement-query-Department_Logistics Category_Office_Supplies-Category_IT_Equipment status=refused suppliers=0
+2026-12-08 14:37:41,160 INFO answer thread=procurement-query-Department_Logistics Category_Office_Supplies-Category_IT_Equipment performative=refuse body={"status": "refused", "message": "Подразделение не найдено: Department_Logistics Category_Office_Supplies", "request": {"department": "Department_Logistics Category_Office_Supplies", "category": "Category_IT_Equipment"}, "approver": null, "suppliers": [], "excluded": []}
+2026-12-08 14:37:41,160 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:41,161 INFO connection_lost: (None,)
+2026-12-08 14:37:41,162 INFO Client disconnected.
+2026-12-08 14:37:41,162 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:41,163 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:41,163 INFO connection_lost: (None,)
+2026-12-08 14:37:41,164 INFO Client disconnected.
+2026-12-08 14:37:41,164 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:41,165 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:44,030 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:37:44,198 INFO JID set to: knowledge-server@localhost/b015c423-b3b1-4b54-88cd-736130e1b77a
+2026-12-08 14:37:44,200 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:37:44,267 INFO RDF loaded: 238 triples
+2026-12-08 14:37:44,355 INFO JID set to: procurement-client@localhost/bf6742e0-6354-4bfc-afc8-8298f62e86eb
+2026-12-08 14:37:44,356 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:37:44,356 INFO send thread=procurement-query-Department_IT Category_Network_Equipment-Category_IT_Equipment body={"department": "Department_IT Category_Network_Equipment", "category": "Category_IT_Equipment"}
+2026-12-08 14:37:44,356 WARNING http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_IT Category_Network_Equipment does not look like a valid URI, trying to serialize this will break.
+2026-12-08 14:37:44,357 INFO query thread=procurement-query-Department_IT Category_Network_Equipment-Category_IT_Equipment status=refused suppliers=0
+2026-12-08 14:37:44,357 INFO answer thread=procurement-query-Department_IT Category_Network_Equipment-Category_IT_Equipment performative=refuse body={"status": "refused", "message": "Подразделение не найдено: Department_IT Category_Network_Equipment", "request": {"department": "Department_IT Category_Network_Equipment", "category": "Category_IT_Equipment"}, "approver": null, "suppliers": [], "excluded": []}
+2026-12-08 14:37:44,357 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:44,357 INFO connection_lost: (None,)
+2026-12-08 14:37:44,358 INFO Client disconnected.
+2026-12-08 14:37:44,358 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:37:44,358 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:44,359 INFO connection_lost: (None,)
+2026-12-08 14:37:44,359 INFO Client disconnected.
+2026-12-08 14:37:44,359 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:37:44,858 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:46,291 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:38:46,453 INFO JID set to: knowledge-server@localhost/114ef6f2-9c69-49fc-b28e-998ca8c94bbf
+2026-12-08 14:38:46,455 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:38:46,518 INFO RDF loaded: 238 triples
+2026-12-08 14:38:46,605 INFO JID set to: procurement-client@localhost/f8631d62-d52f-45db-91c7-c6f0bebf7cfd
+2026-12-08 14:38:46,606 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:38:46,607 INFO send thread=procurement-query-Department_HR Category_IT_Equipment-Category_IT_Equipment body={"department": "Department_HR Category_IT_Equipment", "category": "Category_IT_Equipment"}
+2026-12-08 14:38:46,607 WARNING http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#Department_HR Category_IT_Equipment does not look like a valid URI, trying to serialize this will break.
+2026-12-08 14:38:46,607 INFO query thread=procurement-query-Department_HR Category_IT_Equipment-Category_IT_Equipment status=refused suppliers=0
+2026-12-08 14:38:46,607 INFO answer thread=procurement-query-Department_HR Category_IT_Equipment-Category_IT_Equipment performative=refuse body={"status": "refused", "message": "Подразделение не найдено: Department_HR Category_IT_Equipment", "request": {"department": "Department_HR Category_IT_Equipment", "category": "Category_IT_Equipment"}, "approver": null, "suppliers": [], "excluded": []}
+2026-12-08 14:38:46,607 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:38:46,608 INFO connection_lost: (None,)
+2026-12-08 14:38:46,609 INFO Client disconnected.
+2026-12-08 14:38:46,609 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:38:46,610 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:46,611 INFO connection_lost: (None,)
+2026-12-08 14:38:46,611 INFO Client disconnected.
+2026-12-08 14:38:46,611 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:46,613 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:52,827 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:38:52,986 INFO JID set to: knowledge-server@localhost/e4058ea3-7522-4f52-b413-21848e6aafb9
+2026-12-08 14:38:52,989 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:38:53,056 INFO RDF loaded: 238 triples
+2026-12-08 14:38:53,142 INFO JID set to: procurement-client@localhost/ad3faed5-491b-49cd-8126-8096bf313d02
+2026-12-08 14:38:53,143 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:38:53,143 INFO send thread=procurement-query-Department_Logistics-Category_Office_Supplies body={"department": "Department_Logistics", "category": "Category_Office_Supplies"}
+2026-12-08 14:38:53,242 INFO query thread=procurement-query-Department_Logistics-Category_Office_Supplies status=ok suppliers=1
+2026-12-08 14:38:53,243 INFO answer thread=procurement-query-Department_Logistics-Category_Office_Supplies performative=inform body={"status": "ok", "message": "Найдено поставщиков: 1", "request": {"department": "Department_Logistics", "category": "Category_Office_Supplies"}, "approver": {"uri": "Employee_Petrova", "name": "Петрова Анна Викторовна"}, "suppliers": [{"uri": "Supplier_LLC_OfficePro", "name": "ООО «ОфисПро»", "products": [{"uri": "Product_Pen_Blue", "name": "Ручка шариковая синяя", "quantity": 100}]}], "excluded": [{"uri": "Supplier_LLC_OfficeWorld", "name": "ООО «Офисный мир»", "products": [{"uri": "Product_Paper_A4", "name": "Бумага А4, 500 листов", "quantity": 0}], "reason": "out_of_stock"}]}
+2026-12-08 14:38:53,243 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:38:53,244 INFO connection_lost: (None,)
+2026-12-08 14:38:53,244 INFO Client disconnected.
+2026-12-08 14:38:53,244 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:38:53,246 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:53,246 INFO connection_lost: (None,)
+2026-12-08 14:38:53,246 INFO Client disconnected.
+2026-12-08 14:38:53,246 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:53,248 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:57,218 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:38:57,382 INFO JID set to: knowledge-server@localhost/fa4c185f-a4f0-4342-8d0c-390bdf708aed
+2026-12-08 14:38:57,384 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:38:57,449 INFO RDF loaded: 238 triples
+2026-12-08 14:38:57,539 INFO JID set to: procurement-client@localhost/b763d348-4d1c-49ec-a9a7-212455fb8525
+2026-12-08 14:38:57,540 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:38:57,540 INFO send thread=procurement-query-Department_IT-Category_Network_Equipment body={"department": "Department_IT", "category": "Category_Network_Equipment"}
+2026-12-08 14:38:57,639 INFO query thread=procurement-query-Department_IT-Category_Network_Equipment status=empty suppliers=0
+2026-12-08 14:38:57,640 INFO answer thread=procurement-query-Department_IT-Category_Network_Equipment performative=inform body={"status": "empty", "message": "Подходящих поставщиков нет (пустой результат)", "request": {"department": "Department_IT", "category": "Category_Network_Equipment"}, "approver": {"uri": "Employee_Sidorov", "name": "Сидоров Сергей Петрович"}, "suppliers": [], "excluded": [{"uri": "Supplier_Foreign_GlobalTech", "name": "GlobalTech GmbH", "products": [{"uri": "Product_Switch_Cisco", "name": "Коммутатор Cisco Catalyst", "quantity": 7}], "reason": "foreign_supplier"}]}
+2026-12-08 14:38:57,640 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:38:57,640 INFO connection_lost: (None,)
+2026-12-08 14:38:57,641 INFO Client disconnected.
+2026-12-08 14:38:57,641 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:38:57,641 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:57,642 INFO connection_lost: (None,)
+2026-12-08 14:38:57,643 INFO Client disconnected.
+2026-12-08 14:38:57,643 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:38:57,645 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:00,170 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:39:00,356 INFO JID set to: knowledge-server@localhost/f975265d-097c-4123-abfd-013f9cda2866
+2026-12-08 14:39:00,358 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:39:00,425 INFO RDF loaded: 238 triples
+2026-12-08 14:39:00,516 INFO JID set to: procurement-client@localhost/cdce9d00-ee05-4f26-867b-238def99d97d
+2026-12-08 14:39:00,517 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:39:00,517 INFO send thread=procurement-query-Department_HR-Category_IT_Equipment body={"department": "Department_HR", "category": "Category_IT_Equipment"}
+2026-12-08 14:39:00,617 INFO query thread=procurement-query-Department_HR-Category_IT_Equipment status=empty suppliers=0
+2026-12-08 14:39:00,618 INFO answer thread=procurement-query-Department_HR-Category_IT_Equipment performative=inform body={"status": "empty", "message": "У подразделения нет ответственного за согласование", "request": {"department": "Department_HR", "category": "Category_IT_Equipment"}, "approver": null, "suppliers": [], "excluded": [{"uri": "Supplier_Foreign_GlobalTech", "name": "GlobalTech GmbH", "products": [{"uri": "Product_Server_Dell", "name": "Сервер Dell PowerEdge", "quantity": 3}], "reason": "department_has_no_approver"}, {"uri": "Supplier_OJSC_TechnoPark", "name": "ОАО «Технопарк»", "products": [{"uri": "Product_Laptop_Lenovo", "name": "Ноутбук Lenovo ThinkPad", "quantity": 10}], "reason": "department_has_no_approver"}, {"uri": "Supplier_LLC_LogisticPlus", "name": "ООО «ЛогистикПлюс»", "products": [{"uri": "Product_Printer_HP", "name": "Принтер HP LaserJet", "quantity": 5}], "reason": "department_has_no_approver"}]}
+2026-12-08 14:39:00,618 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:00,619 INFO connection_lost: (None,)
+2026-12-08 14:39:00,619 INFO Client disconnected.
+2026-12-08 14:39:00,619 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:00,620 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:00,621 INFO connection_lost: (None,)
+2026-12-08 14:39:00,621 INFO Client disconnected.
+2026-12-08 14:39:00,621 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:00,622 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:04,786 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:39:04,944 INFO JID set to: knowledge-server@localhost/253bf360-a1b2-46cb-bb00-5861ffea70ab
+2026-12-08 14:39:04,946 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:39:05,015 INFO RDF loaded: 238 triples
+2026-12-08 14:39:05,105 INFO JID set to: procurement-client@localhost/5ce8fc14-83e4-428d-ac9b-84a7a4499382
+2026-12-08 14:39:05,106 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:39:05,106 INFO send thread=procurement-query-Department_IT-Category_Unknown body={"department": "Department_IT", "category": "Category_Unknown"}
+2026-12-08 14:39:05,186 INFO query thread=procurement-query-Department_IT-Category_Unknown status=refused suppliers=0
+2026-12-08 14:39:05,186 INFO answer thread=procurement-query-Department_IT-Category_Unknown performative=refuse body={"status": "refused", "message": "Категория не найдена: Category_Unknown", "request": {"department": "Department_IT", "category": "Category_Unknown"}, "approver": null, "suppliers": [], "excluded": []}
+2026-12-08 14:39:05,186 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:05,187 INFO connection_lost: (None,)
+2026-12-08 14:39:05,188 INFO Client disconnected.
+2026-12-08 14:39:05,188 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:05,188 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:05,189 INFO connection_lost: (None,)
+2026-12-08 14:39:05,189 INFO Client disconnected.
+2026-12-08 14:39:05,189 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:05,190 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:07,843 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:39:08,002 INFO JID set to: knowledge-server@localhost/589ef83d-a0f5-4995-8338-8e438d42e9f9
+2026-12-08 14:39:08,004 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:39:08,070 INFO RDF loaded: 238 triples
+2026-12-08 14:39:08,170 INFO JID set to: procurement-client@localhost/6105ffa0-fc32-4459-a551-36c5390bf253
+2026-12-08 14:39:08,171 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:39:08,171 INFO send thread=procurement-query-Employee_Ivanov-Category_IT_Equipment body={"department": "Employee_Ivanov", "category": "Category_IT_Equipment"}
+2026-12-08 14:39:08,246 INFO query thread=procurement-query-Employee_Ivanov-Category_IT_Equipment status=refused suppliers=0
+2026-12-08 14:39:08,247 INFO answer thread=procurement-query-Employee_Ivanov-Category_IT_Equipment performative=refuse body={"status": "refused", "message": "Аргумент не является подразделением: Employee_Ivanov", "request": {"department": "Employee_Ivanov", "category": "Category_IT_Equipment"}, "approver": null, "suppliers": [], "excluded": []}
+2026-12-08 14:39:08,247 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:08,248 INFO connection_lost: (None,)
+2026-12-08 14:39:08,249 INFO Client disconnected.
+2026-12-08 14:39:08,249 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:08,250 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:08,251 INFO connection_lost: (None,)
+2026-12-08 14:39:08,251 INFO Client disconnected.
+2026-12-08 14:39:08,251 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:08,253 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:14,779 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:39:14,937 INFO JID set to: knowledge-server@localhost/547e3350-6efe-4237-bf0f-1fd856a41e4b
+2026-12-08 14:39:14,939 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:39:15,006 INFO RDF loaded: 238 triples
+2026-12-08 14:39:15,092 INFO JID set to: procurement-client@localhost/f4056da9-2d5a-4122-a8c4-ded50b010501
+2026-12-08 14:39:15,093 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:39:15,094 INFO send thread=procurement-query-Department_IT- body={"department": "Department_IT", "category": ""}
+2026-12-08 14:39:15,094 INFO query thread=procurement-query-Department_IT- status=refused suppliers=0
+2026-12-08 14:39:15,094 INFO answer thread=procurement-query-Department_IT- performative=refuse body={"status": "refused", "message": "Параметры department и category не должны быть пустыми", "request": {"department": "Department_IT", "category": ""}, "approver": null, "suppliers": [], "excluded": []}
+2026-12-08 14:39:15,094 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:15,095 INFO connection_lost: (None,)
+2026-12-08 14:39:15,095 INFO Client disconnected.
+2026-12-08 14:39:15,095 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:15,097 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:15,098 INFO connection_lost: (None,)
+2026-12-08 14:39:15,098 INFO Client disconnected.
+2026-12-08 14:39:15,098 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:15,099 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:17,723 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:39:17,886 INFO JID set to: knowledge-server@localhost/21ccaaa6-c21d-434d-b8ca-154baaa0eb1e
+2026-12-08 14:39:17,889 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:39:17,957 INFO RDF loaded: 238 triples
+2026-12-08 14:39:18,049 INFO JID set to: procurement-client@localhost/cc3a073d-0a9e-4107-8bc2-fcb243e46857
+2026-12-08 14:39:18,049 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:39:18,050 INFO send thread=procurement-query-Department_IT-Category_IT_Equipment body={"department": "Department_IT", "category": "Category_IT_Equipment"}
+2026-12-08 14:39:18,168 INFO query thread=procurement-query-Department_IT-Category_IT_Equipment status=ok suppliers=2
+2026-12-08 14:39:18,168 INFO answer thread=procurement-query-Department_IT-Category_IT_Equipment performative=inform body={"status": "ok", "message": "Найдено поставщиков: 2", "request": {"department": "Department_IT", "category": "Category_IT_Equipment"}, "approver": {"uri": "Employee_Sidorov", "name": "Сидоров Сергей Петрович"}, "suppliers": [{"uri": "Supplier_OJSC_TechnoPark", "name": "ОАО «Технопарк»", "products": [{"uri": "Product_Laptop_Lenovo", "name": "Ноутбук Lenovo ThinkPad", "quantity": 10}]}, {"uri": "Supplier_LLC_LogisticPlus", "name": "ООО «ЛогистикПлюс»", "products": [{"uri": "Product_Printer_HP", "name": "Принтер HP LaserJet", "quantity": 5}]}], "excluded": [{"uri": "Supplier_Foreign_GlobalTech", "name": "GlobalTech GmbH", "products": [{"uri": "Product_Server_Dell", "name": "Сервер Dell PowerEdge", "quantity": 3}], "reason": "foreign_supplier"}]}
+2026-12-08 14:39:18,168 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:18,169 INFO connection_lost: (None,)
+2026-12-08 14:39:18,170 INFO Client disconnected.
+2026-12-08 14:39:18,170 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:39:18,170 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:18,171 INFO connection_lost: (None,)
+2026-12-08 14:39:18,171 INFO Client disconnected.
+2026-12-08 14:39:18,172 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:39:18,173 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:43:01,870 INFO SPADE XMPP server running on localhost:5222
+2026-12-08 14:43:02,113 INFO JID set to: knowledge-server@localhost/7274fdee-afe0-4ad8-8e66-ffbaed300370
+2026-12-08 14:43:02,115 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-08 14:43:02,125 INFO RDF loaded: 238 triples
+2026-12-08 14:43:02,212 INFO JID set to: procurement-client@localhost/52deef25-0efa-4013-9004-54a7329e15c0
+2026-12-08 14:43:02,213 INFO Agent procurement-client@localhost connected and authenticated.
+2026-12-08 14:43:02,213 INFO send thread=procurement-query-Department_IT-Category_IT_Equipment body={"department": "Department_IT", "category": "Category_IT_Equipment"}
+2026-12-08 14:43:02,315 INFO query thread=procurement-query-Department_IT-Category_IT_Equipment status=ok suppliers=2
+2026-12-08 14:43:02,315 INFO answer thread=procurement-query-Department_IT-Category_IT_Equipment performative=inform body={"status": "ok", "message": "Найдено поставщиков: 2", "request": {"department": "Department_IT", "category": "Category_IT_Equipment"}, "approver": {"uri": "Employee_Sidorov", "name": "Сидоров Сергей Петрович"}, "suppliers": [{"uri": "Supplier_OJSC_TechnoPark", "name": "ОАО «Технопарк»", "products": [{"uri": "Product_Laptop_Lenovo", "name": "Ноутбук Lenovo ThinkPad", "quantity": 10}]}, {"uri": "Supplier_LLC_LogisticPlus", "name": "ООО «ЛогистикПлюс»", "products": [{"uri": "Product_Printer_HP", "name": "Принтер HP LaserJet", "quantity": 5}]}], "excluded": [{"uri": "Supplier_Foreign_GlobalTech", "name": "GlobalTech GmbH", "products": [{"uri": "Product_Server_Dell", "name": "Сервер Dell PowerEdge", "quantity": 3}], "reason": "foreign_supplier"}]}
+2026-12-08 14:43:02,315 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:43:02,316 INFO connection_lost: (None,)
+2026-12-08 14:43:02,317 INFO Client disconnected.
+2026-12-08 14:43:02,317 INFO Killing behavior OneShotBehaviour/RequestBehaviour with exit code: None
+2026-12-08 14:43:02,318 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:43:02,318 INFO connection_lost: (None,)
+2026-12-08 14:43:02,319 INFO Client disconnected.
+2026-12-08 14:43:02,319 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None
+2026-12-08 14:43:02,321 INFO Killing behavior CyclicBehaviour/QueryBehaviour with exit code: None

@@ -151,6 +151,7 @@ def run_ui_action(
         members = [
             idtf(item.get("_member"))
             for item in client.search_by_template(template)
+            if client.get_elements_types(item.get("_member"))[0].is_node()
         ]
 
     return {

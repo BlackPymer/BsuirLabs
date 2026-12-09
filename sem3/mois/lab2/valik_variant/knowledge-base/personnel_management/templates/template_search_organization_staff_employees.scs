@@ -1,0 +1,38 @@
+@search_organization_staff_employees_template = {
+    rrel_init_template: {
+        rrel_template: [*
+            @input_param1 = (.._organization <-_ concept_organization);;
+            nrel_has_department _-> (.._organization _=> .._department);;
+            @output_param1 = (.._department <-_ concept_department);;
+        *];
+        rrel_template_input_params: {
+            @input_param1
+        };
+        rrel_template_output_params: {
+            @output_param1
+        }
+    } (* <- nrel_search_set_template;; *);
+    rrel_next_template: {
+        rrel_init_template: {
+            rrel_template: [*
+                @input_param1 = (.._department <-_ concept_department);;
+                nrel_works_in _-> (.._employee _=> .._department);;
+                @output_param1 = (.._employee <-_ concept_staff_employee);;
+            *];
+            rrel_template_input_params: {
+                @input_param1
+            };
+            rrel_template_output_params: {
+                @output_param1
+            }
+        } (* <- nrel_search_set_template;; *)
+    } (* <- nrel_fixed_search_strategy_template;; *)
+};;
+
+@search_organization_staff_employees_template
+<- nrel_fixed_search_strategy_template;
+=> nrel_main_idtf:
+    [Шаблон поиска штатных сотрудников организации]
+    (*
+        <- lang_ru;;
+    *);;

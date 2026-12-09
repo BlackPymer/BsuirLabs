@@ -62,11 +62,11 @@ ostis-системы: отдельно классы, отношения, экз�
 
 | Файл | Что ищет | Этапы (по 1 дуге) | Вход → выход |
 |---|---|---|---|
-| `template_search_staff_employees.scs` | все экземпляры класса «штатный сотрудник» | 1 | — → `.._employee` |
+| `template_search_organization_staff_employees.scs` | штатные сотрудники организации (экземпляры класса) | 2 | `.._organization` → `.._department`, `.._employee` |
 | `template_search_department_employees.scs` | пары «сотрудник — подразделение» по `nrel_works_in` | 1 | `.._department` → `.._employee` |
 | `template_search_department_head_with_position.scs` | руководитель подразделения и его должность | 2 | `.._department` → `.._head`, `.._position` |
 | `template_search_employee_neighborhood.scs` | семантическая окрестность руководителя из трёх конструкций | 3 | `.._head` → `.._department`, `.._position`, `.._organization` |
-| `template_search_staff_employee_by_department_and_position.scs` | штатный сотрудник подразделения на заданной должности (доп. условие на класс) | 2 | `.._department`, `.._position` → `.._employee` |
+| `template_search_staff_employees_with_positions.scs` | штатные сотрудники подразделения с должностями (доп. условие на класс) | 2 | `.._department` → `.._employee`, `.._position` |
 
 Каждый этап содержит одну связь между сущностями (одну дугу отношения);
 сложные запросы разбиты на подшаблоны через `rrel_next_template`, как в

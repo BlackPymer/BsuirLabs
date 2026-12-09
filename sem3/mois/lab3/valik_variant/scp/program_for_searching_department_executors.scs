@@ -107,6 +107,21 @@ program_for_searching_department_executors = [*
             _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_head;;
             _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._head;;
 
+            _=> nrel_goto:: .._add_head_class_arc_to_result;;
+        *);;
+
+        // Включить в результат дугу concept_employee -> руководитель,
+        // чтобы структура корректно отображалась в sc-web (SCg/SCs).
+        _-> .._add_head_class_arc_to_result
+        (*
+            <-_ searchSetStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_employee_head_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._head;;
+
+            _-> rrel_set_2:: rrel_fixed:: rrel_scp_var:: .._result;;
+
             _=> nrel_goto:: .._search_department_employees;;
         *);;
 
@@ -205,7 +220,22 @@ program_for_searching_department_executors = [*
             _=> nrel_else:: .._get_next_employee;;
         *);;
 
+        // Включить в результат дугу concept_employee -> сотрудник.
         _-> .._add_employee_to_result
+        (*
+            <-_ searchSetStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_employee_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._employee;;
+
+            _-> rrel_set_2:: rrel_fixed:: rrel_scp_var:: .._result;;
+
+            _=> nrel_goto:: .._add_employee_node_to_result;;
+        *);;
+
+        // Добавить самого сотрудника в структуру результата.
+        _-> .._add_employee_node_to_result
         (*
             <-_ genElStr3;;
 

@@ -127,6 +127,19 @@ def clear_marker(marker_addr) -> None:
         client.delete_elements(item.get("_arc"), item.get("_result"))
 
 
+def structure_nodes(result) -> list:
+    """Вернуть только sc-узлы структуры (без дуг и коннекторов)."""
+    template = ScTemplate()
+    template.triple(
+        result, sc_type.VAR_PERM_POS_ARC, (sc_type.UNKNOWN, "_element")
+    )
+    return [
+        item.get("_element")
+        for item in client.search_by_template(template)
+        if client.get_elements_types(item.get("_element"))[0].is_node()
+    ]
+
+
 def get_result_of_action(action_addr):
     template = ScTemplate()
     template.quintuple(
@@ -139,15 +152,7 @@ def get_result_of_action(action_addr):
     found = client.search_by_template(template)
     if not found:
         return []
-    result = found[0].get("_result")
-    template = ScTemplate()
-    template.triple(
-        result, sc_type.VAR_PERM_POS_ARC, (sc_type.UNKNOWN, "_element")
-    )
-    return [
-        item.get("_element")
-        for item in client.search_by_template(template)
-    ]
+    return structure_nodes(found[0].get("_result"))
 
 
 def get_result_of_marker(marker_addr):
@@ -163,14 +168,7 @@ def get_result_of_marker(marker_addr):
     if not found:
         return None, []
     result = found[0].get("_result")
-    template = ScTemplate()
-    template.triple(
-        result, sc_type.VAR_PERM_POS_ARC, (sc_type.UNKNOWN, "_element")
-    )
-    return result, [
-        item.get("_element")
-        for item in client.search_by_template(template)
-    ]
+    return result, structure_nodes(result)
 
 
 def run_scp_tests() -> list[dict]:

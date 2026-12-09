@@ -1,0 +1,40 @@
+# Параметризованные SPARQL-запросы, используемые агентами SPADE
+
+# Q1. Поставщики и их товары в заданной категории.
+# Параметр: category (URI категории, например pm:Category_IT_Equipment).
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX pm:   <http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#>
+SELECT ?supplier ?supplierName ?product ?productName ?quantity
+WHERE {
+  ?product rdf:type/rdfs:subClassOf* pm:Product ;
+           pm:belongsToCategory ?category ;
+           pm:hasSupplier ?supplier .
+  ?supplier rdf:type/rdfs:subClassOf* pm:Supplier .
+  OPTIONAL { ?supplier rdfs:label ?supplierName . }
+  OPTIONAL { ?product rdfs:label ?productName . }
+  OPTIONAL { ?product pm:quantity ?quantity . }
+}
+ORDER BY ?supplierName ?productName
+
+# Q2. Сотрудник подразделения, согласующий заявки на покупку.
+# Параметр: department (URI подразделения, например pm:Department_IT).
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX pm:   <http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#>
+SELECT DISTINCT ?approver ?approverName
+WHERE {
+  ?request rdf:type/rdfs:subClassOf* pm:PurchaseRequest ;
+           pm:approvedBy ?approver .
+  ?approver rdf:type/rdfs:subClassOf* pm:Employee ;
+            pm:belongsToDepartment ?department .
+  OPTIONAL { ?approver rdfs:label ?approverName . }
+}
+ORDER BY ?approverName
+
+# Общий алгоритм:
+#   1) Q1 находит товары заданной категории и их поставщиков;
+#   2) Q2 находит согласующего сотрудника заданного подразделения;
+#   3) кандидаты группируются по поставщику;
+#   4) дополнительное условие: поставщик локальный и остаток товара > 0;
+#   5) при отсутствии согласующего все кандидаты исключаются.

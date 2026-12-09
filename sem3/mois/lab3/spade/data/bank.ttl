@@ -1,0 +1,256 @@
+@prefix bank: <http://www.bank_system/ontologies/bank#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.bank_system/ontologies/bank> a owl:Ontology .
+
+bank:AccountType a owl:Class ;
+    rdfs:subClassOf bank:ReferenceData .
+
+bank:Debtor_Ivanov a bank:Debtor,
+        owl:NamedIndividual ;
+    bank:hasDebtAmount 50000.0 ;
+    bank:hasName "Ivanov" ;
+    bank:hasRepaymentTerm "2027-12-31" .
+
+bank:Debtor_Petrov a bank:Debtor,
+        owl:NamedIndividual ;
+    bank:hasDebtAmount 120000.0 ;
+    bank:hasName "Petrov" ;
+    bank:hasRepaymentTerm "2028-06-30" .
+
+bank:Employee_Kozlov a bank:BankEmployee,
+        owl:NamedIndividual ;
+    bank:hasEmployeePosition "Cashier" ;
+    bank:hasName "Kozlov" ;
+    bank:hasSalary 1500.0 ;
+    bank:worksAt bank:Filial_Gomel .
+
+bank:Employee_Smirnov a bank:BankEmployee,
+        owl:NamedIndividual ;
+    bank:hasEmployeePosition "Manager" ;
+    bank:hasName "Smirnov" ;
+    bank:hasSalary 2500.0 ;
+    bank:worksAt bank:Filial_Main .
+
+bank:belongsToBank a owl:FunctionalProperty,
+        owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain bank:BankFilial ;
+    rdfs:range bank:Bank ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:inverseOf bank:hasFilial .
+
+bank:hasAccountNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankAccount ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasAccountStatus a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankAccount ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasAdress a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankClient ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasBalance a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankAccount ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasCurrency a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain bank:BankAccount ;
+    rdfs:range bank:Currency ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+bank:hasDebtAmount a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:Debtor ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasDebtor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain bank:Loan ;
+    rdfs:range bank:Debtor ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:inverseOf bank:isDebtorOf .
+
+bank:hasEmployeePosition a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankEmployee ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasFilialAddress a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankFilial ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankClient ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasOwner a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain bank:BankAccount ;
+    rdfs:range bank:BankClient ;
+    rdfs:subPropertyOf owl:topObjectProperty ;
+    owl:inverseOf bank:ownsAccount .
+
+bank:hasRepaymentTerm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:Debtor ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:hasSalary a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain bank:BankEmployee ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+bank:worksAt a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain bank:BankEmployee ;
+    rdfs:range bank:BankFilial ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+bank:Account_40817_1 a bank:BankAccount,
+        owl:NamedIndividual ;
+    bank:hasAccountNumber "BY1234567890" ;
+    bank:hasAccountStatus "Active" ;
+    bank:hasBalance 1500.05 ;
+    bank:hasCurrency bank:BYN ;
+    bank:hasOwner bank:Ivanov .
+
+bank:Account_40817_2 a bank:BankAccount,
+        owl:NamedIndividual ;
+    bank:hasAccountNumber "BY0987654321" ;
+    bank:hasAccountStatus "Active" ;
+    bank:hasBalance 5000.0 ;
+    bank:hasCurrency bank:BYN ;
+    bank:hasOwner bank:Petrov .
+
+bank:Account_40817_3 a bank:BankAccount,
+        owl:NamedIndividual ;
+    bank:hasAccountNumber "BY1112223334" ;
+    bank:hasAccountStatus "Frozen" ;
+    bank:hasBalance 250.75 ;
+    bank:hasCurrency bank:USD ;
+    bank:hasOwner bank:Sidorov .
+
+bank:Ivanov a bank:BankClient,
+        owl:NamedIndividual ;
+    bank:hasAdress "Минск, ул. Ленина 10" ;
+    bank:hasName "Иван Иванов" ;
+    bank:ownsAccount bank:Account_40817_1 .
+
+bank:Loan_Credit_01 a bank:Loan,
+        owl:NamedIndividual ;
+    bank:hasDebtor bank:Sidorov .
+
+bank:Petrov a bank:BankClient,
+        owl:NamedIndividual ;
+    bank:hasAdress "Минск, ул. Пушкина 5" ;
+    bank:hasName "Пётр Петров" ;
+    bank:ownsAccount bank:Account_40817_2 .
+
+bank:USD a bank:Currency,
+        owl:NamedIndividual .
+
+bank:hasFilial a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain bank:Bank ;
+    rdfs:range bank:BankFilial ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+bank:isDebtorOf a owl:ObjectProperty ;
+    rdfs:domain bank:Debtor ;
+    rdfs:range bank:Loan ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+bank:ownsAccount a owl:ObjectProperty ;
+    rdfs:domain bank:BankClient ;
+    rdfs:range bank:BankAccount ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+bank:BYN a bank:Currency,
+        owl:NamedIndividual .
+
+bank:Belarusbank a bank:Bank,
+        owl:NamedIndividual ;
+    bank:hasFilial bank:Filial_Gomel,
+        bank:Filial_Main ;
+    bank:hasName "ОАО Беларусбанк" .
+
+bank:Filial_Gomel a bank:BankFilial,
+        owl:NamedIndividual ;
+    bank:belongsToBank bank:Belarusbank ;
+    bank:hasFilialAddress "Гомель, ул. Советская 50" .
+
+bank:Filial_Main a bank:BankFilial,
+        owl:NamedIndividual ;
+    bank:belongsToBank bank:Belarusbank ;
+    bank:hasFilialAddress "Минск, пр. Независимости 1" .
+
+bank:FinancialObject a owl:Class ;
+    rdfs:subClassOf bank:BankingEntity .
+
+bank:Organisation a owl:Class ;
+    rdfs:subClassOf bank:BankingEntity .
+
+bank:Participant a owl:Class ;
+    rdfs:subClassOf bank:BankingEntity .
+
+bank:ReferenceData a owl:Class ;
+    rdfs:subClassOf bank:BankingEntity .
+
+bank:Sidorov a bank:BankClient,
+        owl:NamedIndividual ;
+    bank:hasAdress "Гомель, ул. Советская 17" ;
+    bank:hasName "Сидор Сидоров" ;
+    bank:isDebtorOf bank:Loan_Credit_01 ;
+    bank:ownsAccount bank:Account_40817_3 .
+
+bank:Bank a owl:Class ;
+    rdfs:subClassOf bank:Organisation .
+
+bank:Currency a owl:Class ;
+    rdfs:subClassOf bank:ReferenceData .
+
+bank:BankingEntity a owl:Class .
+
+bank:Loan a owl:Class ;
+    rdfs:subClassOf bank:FinancialObject .
+
+bank:BankEmployee a owl:Class ;
+    rdfs:subClassOf bank:Participant ;
+    owl:disjointWith bank:Debtor .
+
+bank:BankFilial a owl:Class ;
+    rdfs:subClassOf bank:Organisation .
+
+bank:Debtor a owl:Class ;
+    rdfs:subClassOf bank:BankClient .
+
+bank:BankClient a owl:Class ;
+    rdfs:subClassOf bank:Participant ;
+    owl:disjointWith bank:BankEmployee .
+
+bank:BankAccount a owl:Class ;
+    rdfs:subClassOf bank:FinancialObject ;
+    owl:disjointWith bank:Loan .
+

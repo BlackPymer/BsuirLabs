@@ -11,31 +11,33 @@
 (`rrel_init_template`) содержит не более одной связи между сущностями
 (одна дуга отношения), а более сложный поиск разбивается на цепочку
 подшаблонов через `rrel_next_template`. Выходной параметр предыдущего
-этапа становится входным параметром следующего; связывание выполняется по
-общему классу параметра (например, `concept_employee`).
+этапа (или исходный вход, если он нужен на следующем шаге) становится
+входным параметром следующего; связывание выполняется по общему классу
+параметра (например, `concept_employee`).
 
 Переменные sc-элементы имеют системные идентификаторы вида `.._employee`,
 `.._department`, `.._head`, `.._position`, `.._organization`.
 
 ## 1. Поиск экземпляров заданного класса
 
-Файл: `template_search_staff_employees.scs`
-Шаблон: `@search_staff_employees_template`
-Этапов: 1.
+Файл: `template_search_organization_staff_employees.scs`
+Шаблон: `@search_organization_staff_employees_template`
+Этапов: 2, по одной дуге на этап.
 
-| Элемент | Значение |
-|---|---|
-| Входные параметры | нет (возвращаются все экземпляры класса) |
-| Выходные параметры | `.._employee` |
-| Фиксированные элементы | класс `concept_staff_employee`, дуга принадлежности `<-_` |
-| Переменные элементы | `.._employee` |
+| Этап | Вход | Дуга | Выход |
+|---|---|---|---|
+| 1 | `.._organization` (`concept_organization`) | `nrel_has_department` | `.._department` (`concept_department`) |
+| 2 | `.._department` (`concept_department`) | `nrel_works_in` | `.._employee` (`concept_staff_employee`) |
 
-Порядок сопоставления: находятся все sc-узлы, связанные дугой
-принадлежности с классом `concept_staff_employee`; каждый узел становится
-значением `.._employee`.
+Порядок сопоставления: по входной организации находятся её подразделения,
+затем в каждом подразделении — сотрудники, принадлежащие классу
+`concept_staff_employee`. Внешние совместители в результат не попадают.
+Шаблон не возвращает вход организации, а ищет по нему новые сущности.
 
-Положительный пример: без входных данных находятся `employee_ivanov`,
-`employee_sidorov`, `employee_petrova` (3 результата).
+Положительный пример: `organization_it_soft` → `department_hr`,
+`department_it` + `employee_ivanov`, `employee_sidorov`,
+`employee_petrova` (3 штатных сотрудника).
+Отрицательный пример: `department_it` (не организация) → 0.
 
 ## 2. Поиск пар сущностей, связанных бинарным отношением
 
@@ -104,26 +106,27 @@
 
 ## 5. Составная конструкция с дополнительным условием на класс
 
-Файл: `template_search_staff_employee_by_department_and_position.scs`
-Шаблон: `@search_staff_employee_by_department_and_position_template`
+Файл: `template_search_staff_employees_with_positions.scs`
+Шаблон: `@search_staff_employees_with_positions_template`
 Этапов: 2, по одной дуге на этап.
 
 | Этап | Вход | Дуга | Выход |
 |---|---|---|---|
 | 1 | `.._department` (`concept_department`) | `nrel_works_in` | `.._employee` (`concept_staff_employee`) |
-| 2 | `.._employee` (`concept_staff_employee`), `.._position` (`concept_position`) | `nrel_holds_position` | `.._position` (`concept_position`) |
+| 2 | `.._employee` (`concept_staff_employee`) | `nrel_holds_position` | `.._position` (`concept_position`) |
 
 Порядок сопоставления: на первом этапе находятся именно штатные
 сотрудники заданного подразделения — дополнительное условие выражено
 классом выходного параметра `concept_staff_employee` (внешние
-совместители не проходят). На втором этапе для найденного сотрудника
-проверяется заданная должность.
+совместители не проходят). На втором этапе для каждого найденного
+сотрудника ищется его должность. Вход подразделения не возвращается в
+качестве результата: оба выходных параметра — новые найденные сущности.
 
-Положительный пример: `department_it` + `position_ml_developer` →
-`employee_petrova` (1 результат).
-Отрицательный пример: `department_it` + `position_qa` → 0, так как
-`employee_kuznetsov` занимает эту должность, но является
-`concept_external_part_time`, а не `concept_staff_employee`.
+Положительный пример: `department_it` → `employee_sidorov` +
+`position_it_head`, `employee_petrova` + `position_ml_developer`
+(2 результата; `employee_kuznetsov` не проходит по классу, так как он
+`concept_external_part_time`).
+Отрицательный пример: `organization_it_soft` (не подразделение) → 0.
 
 ## Проверка синтаксиса и тестовые запуски
 
@@ -136,11 +139,11 @@
 
 | Шаблон | Положительный пример | Отрицательный пример |
 |---|---|---|
-| 1 | все штатные сотрудники — 3 | — |
+| 1 | `organization_it_soft` — 3 штатных сотрудника | `department_it` — 0 |
 | 2 | `department_it` — 3, `department_hr` — 1 | `organization_it_soft` — 0 |
 | 3 | `department_it` — 1, `department_hr` — 1 | `position_qa` — 0 |
 | 4 | `employee_sidorov` — 1, `employee_ivanov` — 1 | `employee_petrova` — 0 |
-| 5 | `department_it` + `position_ml_developer` — 1 | `department_it` + `position_qa` — 0 |
+| 5 | `department_it` — 2 (сотрудник + должность) | `organization_it_soft` — 0 |
 
 Все положительные примеры дали непустой результат, все отрицательные —
 пустой.

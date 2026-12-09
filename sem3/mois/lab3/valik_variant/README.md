@@ -186,10 +186,10 @@ SCP-программа `program_for_searching_department_executors` выполн
 ### Архитектура
 
 ```
-InteractiveClientAgent / ScenarioClientAgent
+ClientAgent (OneShotBehaviour)
         │  request (JSON, thread)
         ▼
-KnowledgeServerAgent (CyclicBehaviour, Template)
+QueryAgent (CyclicBehaviour, Template)
         │  Q2 → Q1 → дополнительное условие
         ▼
 inform / refuse / failure (JSON, тот же thread)
@@ -197,31 +197,33 @@ inform / refuse / failure (JSON, тот же thread)
 
 | Агент | JID | Поведение | Назначение |
 |---|---|---|---|
-| `KnowledgeServerAgent` | `knowledge-server@localhost` | `CyclicBehaviour` | приём запросов, Q1/Q2, ответ |
-| `InteractiveClientAgent` | `hr-client@localhost` | `CyclicBehaviour` | консольный пользовательский вызов |
-| `ScenarioClientAgent` | `scenario-client@localhost` | `OneShotBehaviour` | автоматические сценарии |
+| `QueryAgent` | `knowledge-server@localhost` | `CyclicBehaviour` | приём запросов, Q1/Q2, ответ |
+| `ClientAgent` | `hr-client@localhost` | `OneShotBehaviour` | один запрос из консольной команды |
 
 Протокол: `performative=request`, `ontology=personnel/1`,
 `protocol=semantic-query/1`, `content-type=application/json`; ответ —
 `inform`/`refuse`/`failure`. Клиент проверяет отправителя и `thread`;
-тайм-аут — 10 с (для теста — 2.5 с). Подробно — `spade/PROTOCOL.md`.
+тайм-аут — 10 с.
 
 ### Запуск
 
 ```sh
 cd valik_variant/spade
-../../spade/.venv/bin/python main.py              # сценарии
-../../spade/.venv/bin/python main.py --mode cli   # консольный вызов
+python semantic_spade_agents.py department_it position_ml_developer
+python semantic_spade_agents.py department_hr position_qa
+python semantic_spade_agents.py department_it position_qa
+python semantic_spade_agents.py organization_it_soft position_ml_developer
 ```
 
-Пароль хранится в `.env` (`SPADE_PASSWORD`), не в коде.
+Пароль берётся из `SPADE_PASSWORD` (по умолчанию `password`), в коде не
+хранится. Встроенный XMPP-сервер поднимается самим скриптом.
 
 ### Результаты SPADE
 
-`results/spade_scenarios.json`, `results/spade_messages.jsonl`,
-`logs/spade.log`. Сводка: 7 сценариев (2 `ok`, 2 `empty`, 3 `refused`),
-тайм-аут зафиксирован, 3 параллельных запроса с разными `thread`
-сопоставлены 3/3. Подробная таблица — `spade/README.md`.
+Журнал работы — `logs/spade.log`; ответ печатается в консоль.
+Результаты предыдущего сценарного прогона сохранены в
+`results/spade_scenarios.json` и `results/spade_messages.jsonl`.
+Подробная таблица сценариев — `spade/README.md`.
 
 ## 7. OSTIS-реализация
 
@@ -230,7 +232,9 @@ cd valik_variant/spade
 `program_for_searching_department_executors`:
 
 - входы: `.._department`, `.._position`;
-- выход: `.._result` — структура `concept_employee`;
+- выход: `.._result` — структура `concept_employee` (узлы и дуги
+  `concept_employee -> сотрудник`/`руководитель`, чтобы результат
+  отображался в sc-web);
 - проверка классов, поиск руководителя, перебор сотрудников, проверка
   `nrel_has_supervisor`, формирование результата;
 - неверный аргумент → результат не формируется; пустой результат →
@@ -324,8 +328,8 @@ $APP/interface/sc-web/.venv/bin/python test_ui_command.py
 
 Пользовательский вызов:
 
-- SPADE — консольный клиент `main.py --mode cli` (ввод подразделения и
-  должности, вывод статуса и результата);
+- SPADE — консольная команда `semantic_spade_agents.py <department> <position>`
+  (параметры передаются аргументами, ответ печатается в консоль);
 - OSTIS — команды `ui_menu_for_searching_department_executors` и
   `ui_menu_for_searching_department_executors_cpp`, проверенные
   `test_ui_command.py` (сценарии 1 и 3 для каждой).
@@ -393,7 +397,7 @@ valik_variant/
 │   ├── lab2_requests.txt             # запросы ЛР2 (исходные)
 │   ├── lab3_queries.txt              # Q1/Q2 ЛР3, параметры, результаты
 │   └── execute_queries.py            # контрольное выполнение Q1/Q2
-├── spade/                            # SPADE-агенты, протокол, README
+├── spade/                            # semantic_spade_agents.py, data/, README
 ├── scp/                              # SCP-программа, sc-агент, UI, тесты
 ├── problem-solver/                   # C++-модуль, тесты, скрипты
 ├── ostis/                            # repo.path, конфигурация, скрипты проверки
@@ -421,7 +425,7 @@ valik_variant/
 
 Порядок запуска:
 
-1. SPADE: `spade/README.md` (встроенный XMPP-сервер, `.env`).
+1. SPADE: `spade/README.md` (встроенный XMPP-сервер, `SPADE_PASSWORD`).
 2. OSTIS: `ostis/README.md` (сборка `kb.bin`, запуск sc-machine, тесты).
 3. C++: `problem-solver/README.md` (`conan install`, CMake, ctest,
    `run-cpp-agent.sh --check`).
