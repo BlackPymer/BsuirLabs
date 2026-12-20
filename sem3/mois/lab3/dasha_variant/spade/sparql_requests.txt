@@ -22,7 +22,7 @@ ORDER BY ?supplierName ?productName
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX pm:   <http://www.semanticweb.org/dashulya/ontologies/2026/8/untitled-ontology-3#>
-SELECT DISTINCT ?approver ?approverName
+SELECT DISTINCT ?approver ?approverName ?request
 WHERE {
   ?request rdf:type/rdfs:subClassOf* pm:PurchaseRequest ;
            pm:approvedBy ?approver .

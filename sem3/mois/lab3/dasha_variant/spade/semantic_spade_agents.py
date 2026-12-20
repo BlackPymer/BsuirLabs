@@ -48,7 +48,7 @@ ORDER BY ?supplierName ?productName
 """
 
 APPROVER_QUERY = PREFIXES + """
-SELECT DISTINCT ?approver ?approverName
+SELECT DISTINCT ?approver ?approverName ?request
 WHERE {
   ?request rdf:type/rdfs:subClassOf* pm:PurchaseRequest ;
            pm:approvedBy ?approver .
@@ -82,6 +82,15 @@ def local_name(term: Any) -> str:
     return str(term)
 
 
+def label(graph: Graph, entity: URIRef, lang: str = "ru") -> str:
+    """Название сущности: сначала литерал нужного языка, затем любой."""
+    for value in graph.objects(entity, RDFS.label):
+        if isinstance(value, Literal) and value.language == lang:
+            return str(value)
+    value = graph.value(entity, RDFS.label)
+    return str(value) if value is not None else local_name(entity)
+
+
 def resolve_entity(value: str) -> URIRef:
     value = value.strip()
     if value.startswith(("http://", "https://")):
@@ -109,6 +118,7 @@ class ProcessingResult:
     approver: dict[str, str] | None = None
     suppliers: list[dict[str, Any]] = field(default_factory=list)
     excluded: list[dict[str, Any]] = field(default_factory=list)
+    relations: list[dict[str, str]] = field(default_factory=list)
     request: dict[str, str] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
@@ -119,6 +129,7 @@ class ProcessingResult:
             "approver": self.approver,
             "suppliers": self.suppliers,
             "excluded": self.excluded,
+            "relations": self.relations,
         }
 
 
@@ -234,14 +245,20 @@ def process_request(graph: Graph, request: dict[str, Any]) -> ProcessingResult:
         "department": local_name(department),
         "category": local_name(category),
     }
+    department_name = label(graph, department)
+    category_name = label(graph, category)
+
+    relations: list[dict[str, str]] = []
 
     approver_row = next(
         iter(graph.query(APPROVER_QUERY, initBindings={"department": department})), None
     )
     approver = None
     approver_uri = None
+    request_uri = None
     if approver_row is not None:
         approver_uri = approver_row.approver
+        request_uri = getattr(approver_row, "request", None)
         approver = {
             "uri": local_name(approver_row.approver),
             "name": (
@@ -249,7 +266,26 @@ def process_request(graph: Graph, request: dict[str, Any]) -> ProcessingResult:
                 if approver_row.approverName is not None
                 else local_name(approver_row.approver)
             ),
+            "department": local_name(department),
+            "departmentName": department_name,
         }
+        if request_uri is not None:
+            approver["request"] = local_name(request_uri)
+        relations.append(
+            {
+                "subject": local_name(approver_row.approver),
+                "predicate": "pm:belongsToDepartment",
+                "object": local_name(department),
+            }
+        )
+        if request_uri is not None:
+            relations.append(
+                {
+                    "subject": local_name(request_uri),
+                    "predicate": "pm:approvedBy",
+                    "object": local_name(approver_row.approver),
+                }
+            )
 
     grouped: dict[str, dict[str, Any]] = {}
     rows = list(graph.query(SUPPLIERS_QUERY, initBindings={"category": category}))
@@ -264,6 +300,8 @@ def process_request(graph: Graph, request: dict[str, Any]) -> ProcessingResult:
                     if row.supplierName is not None
                     else local_name(row.supplier)
                 ),
+                "category": local_name(category),
+                "categoryName": category_name,
                 "products": [],
                 "_uri": row.supplier,
             },
@@ -272,16 +310,37 @@ def process_request(graph: Graph, request: dict[str, Any]) -> ProcessingResult:
         if row.quantity is not None:
             value = row.quantity.toPython()
             quantity = int(value) if isinstance(value, (int, float)) else 0
-        group["products"].append(
-            {
-                "uri": local_name(row.product),
-                "name": (
-                    str(row.productName)
-                    if row.productName is not None
-                    else local_name(row.product)
-                ),
-                "quantity": quantity,
-            }
+        product = {
+            "uri": local_name(row.product),
+            "name": (
+                str(row.productName)
+                if row.productName is not None
+                else local_name(row.product)
+            ),
+            "quantity": quantity,
+            "supplier": local_name(row.supplier),
+            "category": local_name(category),
+            "categoryName": category_name,
+        }
+        group["products"].append(product)
+        relations.extend(
+            [
+                {
+                    "subject": product["uri"],
+                    "predicate": "pm:hasSupplier",
+                    "object": group["uri"],
+                },
+                {
+                    "subject": product["uri"],
+                    "predicate": "pm:belongsToCategory",
+                    "object": local_name(category),
+                },
+                {
+                    "subject": product["uri"],
+                    "predicate": "pm:quantity",
+                    "object": str(quantity),
+                },
+            ]
         )
 
     suppliers = []
@@ -291,6 +350,8 @@ def process_request(graph: Graph, request: dict[str, Any]) -> ProcessingResult:
         candidate = {
             "uri": group["uri"],
             "name": group["name"],
+            "category": group["category"],
+            "categoryName": group["categoryName"],
             "products": group["products"],
         }
         if approver_uri is None:
@@ -303,6 +364,19 @@ def process_request(graph: Graph, request: dict[str, Any]) -> ProcessingResult:
             suppliers.append(candidate)
 
     suppliers.sort(key=lambda item: item["name"])
+
+    # Убираем возможные дубли связей, сохраняя порядок.
+    unique_relations: list[dict[str, str]] = []
+    seen_relations: set[tuple[str, str, str]] = set()
+    for relation in relations:
+        key = (
+            relation["subject"],
+            relation["predicate"],
+            relation["object"],
+        )
+        if key not in seen_relations:
+            seen_relations.add(key)
+            unique_relations.append(relation)
 
     if approver_uri is None:
         message = "У подразделения нет ответственного за согласование"
@@ -320,6 +394,7 @@ def process_request(graph: Graph, request: dict[str, Any]) -> ProcessingResult:
         approver=approver,
         suppliers=suppliers,
         excluded=excluded,
+        relations=unique_relations,
         request=request_info,
     )
 
@@ -358,14 +433,14 @@ class QueryAgent(Agent):
                 logging.warning("invalid request thread=%s: %s", msg.thread, error)
                 reply.set_metadata("performative", "refuse")
                 reply.body = json.dumps(
-                    {"status": "refused", "message": str(error)},
+                    {"status": "refused", "message": str(error), "relations": []},
                     ensure_ascii=False,
                 )
             except Exception:
                 logging.exception("internal error thread=%s", msg.thread)
                 reply.set_metadata("performative", "failure")
                 reply.body = json.dumps(
-                    {"status": "error", "message": "Внутренняя ошибка обработки"},
+                    {"status": "error", "message": "Внутренняя ошибка обработки", "relations": []},
                     ensure_ascii=False,
                 )
             await self.send(reply)

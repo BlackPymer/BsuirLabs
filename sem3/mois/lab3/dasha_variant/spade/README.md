@@ -18,6 +18,7 @@ RDF-граф и выполняет два параметризованных SPA
 | `semantic_spade_agents.py` | агенты, SPARQL-запросы, проверка аргументов |
 | `data/procurement_management.ttl` | RDF-данные предметной области (Turtle-копия `лр1_09.26.owl` с тестовыми данными) |
 | `sparql_requests.txt` | используемые параметризованные SPARQL-запросы |
+| `example_output.json` | пример ответа с блоком `relations` |
 | `requirements.txt` | зависимости: SPADE 4.1.4, RDFLib 7.6.0 |
 
 ## Запуск
@@ -82,6 +83,25 @@ OWL-файл не изменялся.
 На этой машине порты `5222`/`5269` заняты Prosody, поэтому внизу
 `semantic_spade_agents.py` есть блок, запускающий встроенный
 XMPP-сервер на `5223`/`5270`.
+
+## Связи в выходных данных
+
+Чтобы результат был не просто набором сущностей, в JSON добавлен блок
+`relations` — связи между объектами результата:
+
+| subject | predicate | object |
+|---|---|---|
+| согласующий сотрудник | `pm:belongsToDepartment` | подразделение |
+| заявка | `pm:approvedBy` | согласующий сотрудник |
+| товар | `pm:hasSupplier` | поставщик |
+| товар | `pm:belongsToCategory` | категория |
+| товар | `pm:quantity` | остаток (литерал) |
+
+Кроме того, у поставщика появились поля `category`/`categoryName`, у товара —
+`supplier`/`category`/`categoryName`, у согласующего — `department`/
+`departmentName`/`request`. Эти поля дублируют связи в удобной для чтения
+форме; блок `relations` соответствует рёбрам RDF-графа и отношениям
+`nrel_supplies`, `nrel_quantity`, `nrel_product_category` в OSTIS-модели.
 
 ## Результаты
 
