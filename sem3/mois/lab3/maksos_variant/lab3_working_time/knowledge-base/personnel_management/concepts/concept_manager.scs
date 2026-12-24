@@ -1,0 +1,16 @@
+concept_manager
+<- sc_node_class;
+=> nrel_main_idtf:
+    [руководитель]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [manager]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [Руководитель — штатный сотрудник, осуществляющий организационное руководство подразделением и контроль учёта рабочего времени.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A manager is a staff employee exercising organizational leadership over a department and monitoring working time records.]
+    (* <- lang_en;; *);;

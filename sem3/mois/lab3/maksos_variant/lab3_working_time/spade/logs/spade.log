@@ -1,0 +1,286 @@
+2026-12-24 19:14:48,922 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:14:49,627 INFO JID set to: knowledge-server@localhost/3332946f-8519-4bfc-8578-32450ea36f3d
+2026-12-24 19:14:49,628 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:14:49,641 INFO RDF loaded: 314 triples
+2026-12-24 19:14:49,691 INFO JID set to: wt-client@localhost/38e51ed4-c3c7-4b65-8fc7-f7a084a3a1d1
+2026-12-24 19:14:49,692 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:14:49,693 INFO send thread=workingtime-query-Отдел_Разработки-Программист body={"department": "Отдел_Разработки", "position": "Программист"}
+2026-12-24 19:14:49,795 INFO query thread=workingtime-query-Отдел_Разработки-Программист status=ok employees=3
+2026-12-24 19:14:49,795 INFO answer thread=workingtime-query-Отдел_Разработки-Программист performative=inform body={"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": []}
+2026-12-24 19:14:49,796 INFO connection_lost: (None,)
+2026-12-24 19:14:49,797 INFO Client disconnected.
+2026-12-24 19:14:49,798 INFO connection_lost: (None,)
+2026-12-24 19:14:49,798 INFO Client disconnected.
+2026-12-24 19:19:43,286 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:19:44,041 INFO JID set to: knowledge-server@localhost/e71e2dc1-c63f-4a59-a100-45f7f060c481
+2026-12-24 19:19:44,042 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:19:44,058 INFO RDF loaded: 322 triples
+2026-12-24 19:19:44,114 INFO JID set to: wt-client@localhost/7521fc8e-577d-4c37-9e37-82c442a5a337
+2026-12-24 19:19:44,114 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:19:44,115 INFO send thread=workingtime-query-Отдел_Разработки-Тестировщик body={"department": "Отдел_Разработки", "position": "Тестировщик"}
+2026-12-24 19:19:44,199 INFO query thread=workingtime-query-Отдел_Разработки-Тестировщик status=empty employees=0
+2026-12-24 19:19:44,199 INFO answer thread=workingtime-query-Отдел_Разработки-Тестировщик performative=inform body={"status": "empty", "message": "Подходящих сотрудников с графиком работы нет (пустой результат)", "request": {"department": "Отдел_Разработки", "position": "Тестировщик"}, "employees": [], "excluded": []}
+2026-12-24 19:19:44,200 INFO connection_lost: (None,)
+2026-12-24 19:19:44,201 INFO Client disconnected.
+2026-12-24 19:19:44,202 INFO connection_lost: (None,)
+2026-12-24 19:19:44,203 INFO Client disconnected.
+2026-12-24 19:19:46,236 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:19:46,944 INFO JID set to: knowledge-server@localhost/da34fab2-a301-4336-89d8-1ec7a28392d0
+2026-12-24 19:19:46,946 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:19:46,961 INFO RDF loaded: 322 triples
+2026-12-24 19:19:47,012 INFO JID set to: wt-client@localhost/5b81a64f-0bee-4b6b-8d9a-7ee601e4ab60
+2026-12-24 19:19:47,013 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:19:47,014 INFO send thread=workingtime-query-График_5_2-Программист body={"department": "График_5_2", "position": "Программист"}
+2026-12-24 19:19:47,089 INFO query thread=workingtime-query-График_5_2-Программист status=refused employees=0
+2026-12-24 19:19:47,090 INFO answer thread=workingtime-query-График_5_2-Программист performative=refuse body={"status": "refused", "message": "Аргумент не является отделом: График_5_2", "request": {"department": "График_5_2", "position": "Программист"}, "employees": [], "excluded": []}
+2026-12-24 19:19:47,091 INFO connection_lost: (None,)
+2026-12-24 19:19:47,091 INFO Client disconnected.
+2026-12-24 19:19:47,092 INFO connection_lost: (None,)
+2026-12-24 19:19:47,092 INFO Client disconnected.
+2026-12-24 19:19:49,143 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:19:49,869 INFO JID set to: knowledge-server@localhost/2be80a5f-8333-4da3-84d9-25348fed65b8
+2026-12-24 19:19:49,871 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:19:49,887 INFO RDF loaded: 322 triples
+2026-12-24 19:19:49,939 INFO JID set to: wt-client@localhost/377f65c8-fb71-414d-b3a9-c258ee742182
+2026-12-24 19:19:49,940 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:19:49,940 INFO send thread=workingtime-query-Отдел_Разработки- body={"department": "Отдел_Разработки", "position": ""}
+2026-12-24 19:19:49,941 INFO query thread=workingtime-query-Отдел_Разработки- status=refused employees=0
+2026-12-24 19:19:49,941 INFO answer thread=workingtime-query-Отдел_Разработки- performative=refuse body={"status": "refused", "message": "Параметры department и position не должны быть пустыми", "request": {"department": "Отдел_Разработки", "position": ""}, "employees": [], "excluded": []}
+2026-12-24 19:19:49,941 INFO connection_lost: (None,)
+2026-12-24 19:19:49,942 INFO Client disconnected.
+2026-12-24 19:19:49,943 INFO connection_lost: (None,)
+2026-12-24 19:19:49,943 INFO Client disconnected.
+2026-12-24 19:19:51,968 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:19:52,708 INFO JID set to: knowledge-server@localhost/d1a6481d-e7c1-4c4d-a171-00f392961af3
+2026-12-24 19:19:52,710 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:19:52,726 INFO RDF loaded: 322 triples
+2026-12-24 19:19:52,775 INFO JID set to: wt-client@localhost/3bc88be9-2d52-4484-8bc0-5eda10a0fbe8
+2026-12-24 19:19:52,776 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:19:52,776 INFO send thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность body={"department": "Отдел_Разработки", "position": "Несуществующая_Должность"}
+2026-12-24 19:19:52,850 INFO query thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность status=refused employees=0
+2026-12-24 19:19:52,850 INFO answer thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность performative=refuse body={"status": "refused", "message": "Должность не найдена: Несуществующая_Должность", "request": {"department": "Отдел_Разработки", "position": "Несуществующая_Должность"}, "employees": [], "excluded": []}
+2026-12-24 19:19:52,851 INFO connection_lost: (None,)
+2026-12-24 19:19:52,851 INFO Client disconnected.
+2026-12-24 19:19:52,852 INFO connection_lost: (None,)
+2026-12-24 19:19:52,853 INFO Client disconnected.
+2026-12-24 19:19:54,834 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:19:55,521 INFO JID set to: knowledge-server@localhost/42a9e987-fdc3-4706-a8b6-d78ada1f85fb
+2026-12-24 19:19:55,522 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:19:55,538 INFO RDF loaded: 322 triples
+2026-12-24 19:19:55,588 INFO JID set to: wt-client@localhost/9d22b8ea-0c68-43f0-9dee-0e53b15c3514
+2026-12-24 19:19:55,588 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:19:55,589 INFO send thread=workingtime-query-Отдел_Разработки-Программист body={"department": "Отдел_Разработки", "position": "Программист"}
+2026-12-24 19:19:55,681 INFO query thread=workingtime-query-Отдел_Разработки-Программист status=ok employees=3
+2026-12-24 19:19:55,682 INFO answer thread=workingtime-query-Отдел_Разработки-Программист performative=inform body={"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+2026-12-24 19:19:55,682 INFO connection_lost: (None,)
+2026-12-24 19:19:55,683 INFO Client disconnected.
+2026-12-24 19:19:55,684 INFO connection_lost: (None,)
+2026-12-24 19:19:55,684 INFO Client disconnected.
+2026-12-24 19:19:57,632 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:19:58,329 INFO JID set to: knowledge-server@localhost/ac509f9f-99c8-4c24-9ee7-2fcc2ade0ea0
+2026-12-24 19:19:58,329 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:19:58,346 INFO RDF loaded: 322 triples
+2026-12-24 19:19:58,398 INFO JID set to: wt-client@localhost/caf0de92-8247-4d65-8391-2f424f9b1625
+2026-12-24 19:19:58,399 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:19:58,399 INFO send thread=workingtime-query-Отдел_Разработки-Программист body={"department": "Отдел_Разработки", "position": "Программист"}
+2026-12-24 19:19:58,511 INFO query thread=workingtime-query-Отдел_Разработки-Программист status=ok employees=3
+2026-12-24 19:19:58,512 INFO answer thread=workingtime-query-Отдел_Разработки-Программист performative=inform body={"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+2026-12-24 19:19:58,513 INFO connection_lost: (None,)
+2026-12-24 19:19:58,513 INFO Client disconnected.
+2026-12-24 19:19:58,514 INFO connection_lost: (None,)
+2026-12-24 19:19:58,514 INFO Client disconnected.
+2026-12-24 19:21:33,419 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:21:34,089 INFO JID set to: knowledge-server@localhost/f9d53e73-0cbd-43af-973a-161587e83a5d
+2026-12-24 19:21:34,089 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:21:34,104 INFO RDF loaded: 322 triples
+2026-12-24 19:21:34,152 INFO JID set to: wt-client@localhost/2f979dd2-2ac1-4706-b76a-17e4127fd118
+2026-12-24 19:21:34,153 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:21:34,154 INFO send thread=workingtime-query-Отдел_Разработки-Программист body={"department": "Отдел_Разработки", "position": "Программист"}
+2026-12-24 19:21:34,257 INFO query thread=workingtime-query-Отдел_Разработки-Программист status=ok employees=3
+2026-12-24 19:21:34,257 INFO answer thread=workingtime-query-Отдел_Разработки-Программист performative=inform body={"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+2026-12-24 19:21:34,258 INFO connection_lost: (None,)
+2026-12-24 19:21:34,259 INFO Client disconnected.
+2026-12-24 19:21:34,260 INFO connection_lost: (None,)
+2026-12-24 19:21:34,260 INFO Client disconnected.
+2026-12-24 19:21:36,177 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:21:36,819 INFO JID set to: knowledge-server@localhost/6f732fb2-37b1-428c-bf49-dfa1e1d19130
+2026-12-24 19:21:36,820 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:21:36,835 INFO RDF loaded: 322 triples
+2026-12-24 19:21:36,887 INFO JID set to: wt-client@localhost/00f3e228-2b36-4eab-aaac-3f58c1ef7b81
+2026-12-24 19:21:36,887 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:21:36,888 INFO send thread=workingtime-query-Отдел_Разработки-Тестировщик body={"department": "Отдел_Разработки", "position": "Тестировщик"}
+2026-12-24 19:21:36,967 INFO query thread=workingtime-query-Отдел_Разработки-Тестировщик status=empty employees=0
+2026-12-24 19:21:36,967 INFO answer thread=workingtime-query-Отдел_Разработки-Тестировщик performative=inform body={"status": "empty", "message": "Подходящих сотрудников с графиком работы нет (пустой результат)", "request": {"department": "Отдел_Разработки", "position": "Тестировщик"}, "employees": [], "excluded": []}
+2026-12-24 19:21:36,968 INFO connection_lost: (None,)
+2026-12-24 19:21:36,968 INFO Client disconnected.
+2026-12-24 19:21:36,969 INFO connection_lost: (None,)
+2026-12-24 19:21:36,969 INFO Client disconnected.
+2026-12-24 19:21:38,911 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:21:39,568 INFO JID set to: knowledge-server@localhost/f80e24c4-5ec4-403e-9391-e0d3b9c1d2f2
+2026-12-24 19:21:39,569 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:21:39,583 INFO RDF loaded: 322 triples
+2026-12-24 19:21:39,631 INFO JID set to: wt-client@localhost/61d4a693-e3e2-4f69-a98d-ecc774d70906
+2026-12-24 19:21:39,632 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:21:39,632 INFO send thread=workingtime-query-График_5_2-Программист body={"department": "График_5_2", "position": "Программист"}
+2026-12-24 19:21:39,702 INFO query thread=workingtime-query-График_5_2-Программист status=refused employees=0
+2026-12-24 19:21:39,702 INFO answer thread=workingtime-query-График_5_2-Программист performative=refuse body={"status": "refused", "message": "Аргумент не является отделом: График_5_2", "request": {"department": "График_5_2", "position": "Программист"}, "employees": [], "excluded": []}
+2026-12-24 19:21:39,703 INFO connection_lost: (None,)
+2026-12-24 19:21:39,704 INFO Client disconnected.
+2026-12-24 19:21:39,705 INFO connection_lost: (None,)
+2026-12-24 19:21:39,705 INFO Client disconnected.
+2026-12-24 19:21:41,617 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:21:42,299 INFO JID set to: knowledge-server@localhost/8fb44fdb-5d21-4e8e-86b8-a11007b448cb
+2026-12-24 19:21:42,299 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:21:42,316 INFO RDF loaded: 322 triples
+2026-12-24 19:21:42,367 INFO JID set to: wt-client@localhost/2dc8039a-0bde-4324-87b5-20d6bc4ff2c1
+2026-12-24 19:21:42,368 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:21:42,368 INFO send thread=workingtime-query-Отдел_Разработки- body={"department": "Отдел_Разработки", "position": ""}
+2026-12-24 19:21:42,368 INFO query thread=workingtime-query-Отдел_Разработки- status=refused employees=0
+2026-12-24 19:21:42,369 INFO answer thread=workingtime-query-Отдел_Разработки- performative=refuse body={"status": "refused", "message": "Параметры department и position не должны быть пустыми", "request": {"department": "Отдел_Разработки", "position": ""}, "employees": [], "excluded": []}
+2026-12-24 19:21:42,369 INFO connection_lost: (None,)
+2026-12-24 19:21:42,369 INFO Client disconnected.
+2026-12-24 19:21:42,370 INFO connection_lost: (None,)
+2026-12-24 19:21:42,370 INFO Client disconnected.
+2026-12-24 19:21:44,291 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:21:44,973 INFO JID set to: knowledge-server@localhost/776579a0-20a0-4332-94a2-ea719bd57913
+2026-12-24 19:21:44,973 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:21:44,987 INFO RDF loaded: 322 triples
+2026-12-24 19:21:45,036 INFO JID set to: wt-client@localhost/40839120-5427-4812-a7fb-497c047b98e2
+2026-12-24 19:21:45,036 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:21:45,037 INFO send thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность body={"department": "Отдел_Разработки", "position": "Несуществующая_Должность"}
+2026-12-24 19:21:45,109 INFO query thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность status=refused employees=0
+2026-12-24 19:21:45,109 INFO answer thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность performative=refuse body={"status": "refused", "message": "Должность не найдена: Несуществующая_Должность", "request": {"department": "Отдел_Разработки", "position": "Несуществующая_Должность"}, "employees": [], "excluded": []}
+2026-12-24 19:21:45,110 INFO connection_lost: (None,)
+2026-12-24 19:21:45,110 INFO Client disconnected.
+2026-12-24 19:21:45,111 INFO connection_lost: (None,)
+2026-12-24 19:21:45,112 INFO Client disconnected.
+2026-12-24 19:21:47,083 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:21:47,714 INFO JID set to: knowledge-server@localhost/394f3a06-716e-4eb3-8ee4-773a8c79520b
+2026-12-24 19:21:47,715 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:21:47,728 INFO RDF loaded: 322 triples
+2026-12-24 19:21:47,779 INFO JID set to: wt-client@localhost/b62a3e81-1c0b-4f48-93dd-06fdd6507567
+2026-12-24 19:21:47,779 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:21:47,780 INFO send thread=workingtime-query-Отдел_Разработки-Программист body={"department": "Отдел_Разработки", "position": "Программист"}
+2026-12-24 19:21:47,874 INFO query thread=workingtime-query-Отдел_Разработки-Программист status=ok employees=3
+2026-12-24 19:21:47,874 INFO answer thread=workingtime-query-Отдел_Разработки-Программист performative=inform body={"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+2026-12-24 19:21:47,875 INFO connection_lost: (None,)
+2026-12-24 19:21:47,875 INFO Client disconnected.
+2026-12-24 19:21:47,876 INFO connection_lost: (None,)
+2026-12-24 19:21:47,876 INFO Client disconnected.
+2026-12-24 19:22:27,734 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:22:28,609 INFO JID set to: knowledge-server@localhost/af4452d8-3194-4fe0-a9cb-9be8b693aece
+2026-12-24 19:22:28,610 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:22:28,628 INFO RDF loaded: 322 triples
+2026-12-24 19:22:28,701 INFO JID set to: wt-client@localhost/8c4a5b49-860e-4f3b-a208-3e180018b0e8
+2026-12-24 19:22:28,702 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:22:28,702 INFO send thread=workingtime-query-Отдел_Разработки-concept_position body={"department": "Отдел_Разработки", "position": "concept_position"}
+2026-12-24 19:22:28,809 INFO query thread=workingtime-query-Отдел_Разработки-concept_position status=refused employees=0
+2026-12-24 19:22:28,809 INFO answer thread=workingtime-query-Отдел_Разработки-concept_position performative=refuse body={"status": "refused", "message": "Должность не найдена: concept_position", "request": {"department": "Отдел_Разработки", "position": "concept_position"}, "employees": [], "excluded": []}
+2026-12-24 19:22:28,810 INFO connection_lost: (None,)
+2026-12-24 19:22:28,811 INFO Client disconnected.
+2026-12-24 19:22:28,812 INFO connection_lost: (None,)
+2026-12-24 19:22:28,812 INFO Client disconnected.
+2026-12-24 19:22:37,761 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:22:38,488 INFO JID set to: knowledge-server@localhost/87feea43-5a53-4f7e-b0fb-0bbdcef0af92
+2026-12-24 19:22:38,489 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:22:38,506 INFO RDF loaded: 322 triples
+2026-12-24 19:22:38,555 INFO JID set to: wt-client@localhost/6b9bbabb-1242-4d41-b097-29059b1e7faf
+2026-12-24 19:22:38,556 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:22:38,557 INFO send thread=workingtime-query-Отдел_Разработки-График_5_2 body={"department": "Отдел_Разработки", "position": "График_5_2"}
+2026-12-24 19:22:38,632 INFO query thread=workingtime-query-Отдел_Разработки-График_5_2 status=refused employees=0
+2026-12-24 19:22:38,633 INFO answer thread=workingtime-query-Отдел_Разработки-График_5_2 performative=refuse body={"status": "refused", "message": "Аргумент не является должностью: График_5_2", "request": {"department": "Отдел_Разработки", "position": "График_5_2"}, "employees": [], "excluded": []}
+2026-12-24 19:22:38,634 INFO connection_lost: (None,)
+2026-12-24 19:22:38,634 INFO Client disconnected.
+2026-12-24 19:22:38,636 INFO connection_lost: (None,)
+2026-12-24 19:22:38,636 INFO Client disconnected.
+2026-12-24 19:22:57,087 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:22:57,787 INFO JID set to: knowledge-server@localhost/c75212bc-41e9-4fa3-9578-74a893abd9f5
+2026-12-24 19:22:57,788 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:22:57,801 INFO RDF loaded: 322 triples
+2026-12-24 19:22:57,854 INFO JID set to: wt-client@localhost/560977cd-1dec-48bd-bcf9-f54a1a34266b
+2026-12-24 19:22:57,854 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:22:57,855 INFO send thread=workingtime-query-Отдел_Разработки-Программист body={"department": "Отдел_Разработки", "position": "Программист"}
+2026-12-24 19:22:57,967 INFO query thread=workingtime-query-Отдел_Разработки-Программист status=ok employees=3
+2026-12-24 19:22:57,968 INFO answer thread=workingtime-query-Отдел_Разработки-Программист performative=inform body={"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+2026-12-24 19:22:57,969 INFO connection_lost: (None,)
+2026-12-24 19:22:57,969 INFO Client disconnected.
+2026-12-24 19:22:57,970 INFO connection_lost: (None,)
+2026-12-24 19:22:57,970 INFO Client disconnected.
+2026-12-24 19:23:00,073 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:23:00,775 INFO JID set to: knowledge-server@localhost/13679164-b676-41a6-bb39-b8fea22814a4
+2026-12-24 19:23:00,776 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:23:00,790 INFO RDF loaded: 322 triples
+2026-12-24 19:23:00,841 INFO JID set to: wt-client@localhost/132c1bfd-d584-401c-967c-6b4538e0c666
+2026-12-24 19:23:00,842 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:23:00,843 INFO send thread=workingtime-query-Отдел_Разработки-Тестировщик body={"department": "Отдел_Разработки", "position": "Тестировщик"}
+2026-12-24 19:23:00,942 INFO query thread=workingtime-query-Отдел_Разработки-Тестировщик status=empty employees=0
+2026-12-24 19:23:00,942 INFO answer thread=workingtime-query-Отдел_Разработки-Тестировщик performative=inform body={"status": "empty", "message": "Подходящих сотрудников с графиком работы нет (пустой результат)", "request": {"department": "Отдел_Разработки", "position": "Тестировщик"}, "employees": [], "excluded": []}
+2026-12-24 19:23:00,944 INFO connection_lost: (None,)
+2026-12-24 19:23:00,944 INFO Client disconnected.
+2026-12-24 19:23:00,946 INFO connection_lost: (None,)
+2026-12-24 19:23:00,946 INFO Client disconnected.
+2026-12-24 19:23:02,971 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:23:03,657 INFO JID set to: knowledge-server@localhost/a27b01e1-0892-44fe-abc5-49c9077c6b2c
+2026-12-24 19:23:03,657 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:23:03,675 INFO RDF loaded: 322 triples
+2026-12-24 19:23:03,726 INFO JID set to: wt-client@localhost/d06b192c-679d-4c38-8f9c-f1ba5a55233f
+2026-12-24 19:23:03,726 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:23:03,727 INFO send thread=workingtime-query-График_5_2-Программист body={"department": "График_5_2", "position": "Программист"}
+2026-12-24 19:23:03,804 INFO query thread=workingtime-query-График_5_2-Программист status=refused employees=0
+2026-12-24 19:23:03,805 INFO answer thread=workingtime-query-График_5_2-Программист performative=refuse body={"status": "refused", "message": "Аргумент не является отделом: График_5_2", "request": {"department": "График_5_2", "position": "Программист"}, "employees": [], "excluded": []}
+2026-12-24 19:23:03,806 INFO connection_lost: (None,)
+2026-12-24 19:23:03,806 INFO Client disconnected.
+2026-12-24 19:23:03,807 INFO connection_lost: (None,)
+2026-12-24 19:23:03,807 INFO Client disconnected.
+2026-12-24 19:23:05,759 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:23:06,462 INFO JID set to: knowledge-server@localhost/ab709aa9-e370-4f36-9fc7-f02a0a24aa1a
+2026-12-24 19:23:06,462 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:23:06,479 INFO RDF loaded: 322 triples
+2026-12-24 19:23:06,528 INFO JID set to: wt-client@localhost/25d1ba28-7db6-43fe-bf8f-d803c8a97b33
+2026-12-24 19:23:06,528 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:23:06,529 INFO send thread=workingtime-query-Отдел_Разработки- body={"department": "Отдел_Разработки", "position": ""}
+2026-12-24 19:23:06,529 INFO query thread=workingtime-query-Отдел_Разработки- status=refused employees=0
+2026-12-24 19:23:06,529 INFO answer thread=workingtime-query-Отдел_Разработки- performative=refuse body={"status": "refused", "message": "Параметры department и position не должны быть пустыми", "request": {"department": "Отдел_Разработки", "position": ""}, "employees": [], "excluded": []}
+2026-12-24 19:23:06,530 INFO connection_lost: (None,)
+2026-12-24 19:23:06,530 INFO Client disconnected.
+2026-12-24 19:23:06,531 INFO connection_lost: (None,)
+2026-12-24 19:23:06,531 INFO Client disconnected.
+2026-12-24 19:23:08,537 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:23:09,250 INFO JID set to: knowledge-server@localhost/f711ace2-fee1-465d-a975-dde4268ea80b
+2026-12-24 19:23:09,251 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:23:09,266 INFO RDF loaded: 322 triples
+2026-12-24 19:23:09,320 INFO JID set to: wt-client@localhost/f8a9782e-58a1-46a3-a4e4-eca44cf5d054
+2026-12-24 19:23:09,320 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:23:09,321 INFO send thread=workingtime-query-Отдел_Разработки-График_5_2 body={"department": "Отдел_Разработки", "position": "График_5_2"}
+2026-12-24 19:23:09,402 INFO query thread=workingtime-query-Отдел_Разработки-График_5_2 status=refused employees=0
+2026-12-24 19:23:09,402 INFO answer thread=workingtime-query-Отдел_Разработки-График_5_2 performative=refuse body={"status": "refused", "message": "Аргумент не является должностью: График_5_2", "request": {"department": "Отдел_Разработки", "position": "График_5_2"}, "employees": [], "excluded": []}
+2026-12-24 19:23:09,404 INFO connection_lost: (None,)
+2026-12-24 19:23:09,405 INFO Client disconnected.
+2026-12-24 19:23:09,407 INFO connection_lost: (None,)
+2026-12-24 19:23:09,407 INFO Client disconnected.
+2026-12-24 19:23:11,461 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:23:12,182 INFO JID set to: knowledge-server@localhost/ab0b00bb-2fa6-49da-872e-9079c07290a3
+2026-12-24 19:23:12,182 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:23:12,203 INFO RDF loaded: 322 triples
+2026-12-24 19:23:12,255 INFO JID set to: wt-client@localhost/7bdac817-5bbb-48f3-8913-7a35719470d4
+2026-12-24 19:23:12,256 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:23:12,256 INFO send thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность body={"department": "Отдел_Разработки", "position": "Несуществующая_Должность"}
+2026-12-24 19:23:12,336 INFO query thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность status=refused employees=0
+2026-12-24 19:23:12,336 INFO answer thread=workingtime-query-Отдел_Разработки-Несуществующая_Должность performative=refuse body={"status": "refused", "message": "Должность не найдена: Несуществующая_Должность", "request": {"department": "Отдел_Разработки", "position": "Несуществующая_Должность"}, "employees": [], "excluded": []}
+2026-12-24 19:23:12,337 INFO connection_lost: (None,)
+2026-12-24 19:23:12,337 INFO Client disconnected.
+2026-12-24 19:23:12,338 INFO connection_lost: (None,)
+2026-12-24 19:23:12,338 INFO Client disconnected.
+2026-12-24 19:23:14,423 INFO SPADE XMPP server running on localhost:5223
+2026-12-24 19:23:15,135 INFO JID set to: knowledge-server@localhost/57a8a133-4d1e-4a93-b4bb-d294fd3caec9
+2026-12-24 19:23:15,136 INFO Agent knowledge-server@localhost connected and authenticated.
+2026-12-24 19:23:15,152 INFO RDF loaded: 322 triples
+2026-12-24 19:23:15,201 INFO JID set to: wt-client@localhost/ca193263-fc61-4dd0-bed0-9fbe7a7e9264
+2026-12-24 19:23:15,202 INFO Agent wt-client@localhost connected and authenticated.
+2026-12-24 19:23:15,202 INFO send thread=workingtime-query-Отдел_Разработки-Программист body={"department": "Отдел_Разработки", "position": "Программист"}
+2026-12-24 19:23:15,302 INFO query thread=workingtime-query-Отдел_Разработки-Программист status=ok employees=3
+2026-12-24 19:23:15,302 INFO answer thread=workingtime-query-Отдел_Разработки-Программист performative=inform body={"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+2026-12-24 19:23:15,303 INFO connection_lost: (None,)
+2026-12-24 19:23:15,303 INFO Client disconnected.
+2026-12-24 19:23:15,304 INFO connection_lost: (None,)
+2026-12-24 19:23:15,304 INFO Client disconnected.

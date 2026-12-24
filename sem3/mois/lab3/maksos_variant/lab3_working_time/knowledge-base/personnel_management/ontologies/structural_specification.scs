@@ -1,0 +1,39 @@
+structural_specification_of_working_time = [*
+<- concept_structural_specification_of_subject_domain;;
+subject_domain_of_working_time = [*
+-> rrel_maximum_studied_object_class:
+    concept_employee;
+    concept_department;
+    concept_position;
+    concept_timesheet;
+    concept_working_day;
+-> rrel_not_maximum_studied_object_class:
+    concept_staff_employee;
+    concept_specialist;
+    concept_manager;
+    concept_intern;
+    concept_part_time_worker;
+    concept_schedule;
+    concept_period;
+    concept_mark;
+    concept_arrival_mark;
+    concept_departure_mark;
+    concept_absence;
+    concept_time_type;
+-> rrel_explored_relation:
+    nrel_works_in;
+    nrel_has_position;
+    nrel_has_schedule;
+    nrel_has_mark;
+    nrel_has_absence;
+    nrel_relates_to_timesheet;
+    nrel_for_period;
+    nrel_has_time_type;
+    nrel_staff_number;
+    nrel_date;
+    nrel_hours_worked;
+    nrel_is_day_off;
+    nrel_arrival_time;
+    nrel_departure_time;;
+*];;
+*];;

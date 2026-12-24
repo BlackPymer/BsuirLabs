@@ -1,0 +1,28 @@
+=== Отдел_Разработки / Программист ===
+inform
+{"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+
+=== Отдел_Разработки / Тестировщик ===
+inform
+{"status": "empty", "message": "Подходящих сотрудников с графиком работы нет (пустой результат)", "request": {"department": "Отдел_Разработки", "position": "Тестировщик"}, "employees": [], "excluded": []}
+
+=== График_5_2 / Программист ===
+refuse
+{"status": "refused", "message": "Аргумент не является отделом: График_5_2", "request": {"department": "График_5_2", "position": "Программист"}, "employees": [], "excluded": []}
+
+=== Отдел_Разработки /  ===
+refuse
+{"status": "refused", "message": "Параметры department и position не должны быть пустыми", "request": {"department": "Отдел_Разработки", "position": ""}, "employees": [], "excluded": []}
+
+=== Отдел_Разработки / График_5_2 ===
+refuse
+{"status": "refused", "message": "Аргумент не является должностью: График_5_2", "request": {"department": "Отдел_Разработки", "position": "График_5_2"}, "employees": [], "excluded": []}
+
+=== Отдел_Разработки / Несуществующая_Должность ===
+refuse
+{"status": "refused", "message": "Должность не найдена: Несуществующая_Должность", "request": {"department": "Отдел_Разработки", "position": "Несуществующая_Должность"}, "employees": [], "excluded": []}
+
+=== Отдел_Разработки / Программист ===
+inform
+{"status": "ok", "message": "Найдено сотрудников: 3", "request": {"department": "Отдел_Разработки", "position": "Программист"}, "employees": [{"uri": "Иванов_ИИ", "name": "Иванов Иван Иванович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Петров_ПП", "name": "Петров Пётр Петрович", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}, {"uri": "Сидорова_АА", "name": "Сидорова Анна Алексеевна", "position": "Программист", "schedule": "График_5_2", "schedule_name": "График 5/2"}], "excluded": [{"uri": "Соколов_СС", "name": "Соколов С. С.", "position": "Программист", "reason": "missing_schedule"}]}
+

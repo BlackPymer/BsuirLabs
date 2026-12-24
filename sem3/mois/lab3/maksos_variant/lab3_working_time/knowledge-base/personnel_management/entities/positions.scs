@@ -1,0 +1,21 @@
+subject_domain_of_working_time = [*
+
+programmist
+<- concept_position;
+=> nrel_main_idtf:
+    [Программист]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Programmer]
+    (* <- lang_en;; *);;
+
+tester
+<- concept_position;
+=> nrel_main_idtf:
+    [Тестировщик]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Tester]
+    (* <- lang_en;; *);;
+
+*];;

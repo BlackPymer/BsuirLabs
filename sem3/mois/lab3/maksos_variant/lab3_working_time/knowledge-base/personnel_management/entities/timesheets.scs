@@ -1,0 +1,23 @@
+subject_domain_of_working_time = [*
+
+mart_2024
+<- concept_period;
+=> nrel_main_idtf:
+    [Март 2024]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [March 2024]
+    (* <- lang_en;; *);;
+
+tabel_mart_2024
+<- concept_timesheet;
+=> nrel_main_idtf:
+    [Табель Март 2024]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Timesheet March 2024]
+    (* <- lang_en;; *);
+=> nrel_for_period:
+    mart_2024;;
+
+*];;

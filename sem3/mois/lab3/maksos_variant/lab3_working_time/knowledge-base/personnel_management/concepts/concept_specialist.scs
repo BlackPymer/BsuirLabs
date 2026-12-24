@@ -1,0 +1,16 @@
+concept_specialist
+<- sc_node_class;
+=> nrel_main_idtf:
+    [специалист]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [specialist]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [Специалист — штатный сотрудник, выполняющий профессиональные задачи в рамках своей квалификации и должности.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A specialist is a staff employee performing professional tasks within their qualification and position.]
+    (* <- lang_en;; *);;

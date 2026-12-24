@@ -1,0 +1,249 @@
+program_for_searching_working_time_records
+=> nrel_main_idtf:
+    [Программа поиска записей учёта рабочего времени в подразделении по должности]
+    (*
+        <- lang_ru;;
+    *);
+=> nrel_main_idtf:
+    [Program for searching working time records in department by position]
+    (*
+        <- lang_en;;
+    *);
+<- scp_program;
+-> rrel_key_sc_element:
+    .._process;;
+
+program_for_searching_working_time_records = [*
+    .._process
+    <-_ scp_process;
+
+    _-> rrel_1:: rrel_in:: .._department;
+    _-> rrel_2:: rrel_in:: .._position;
+    _-> rrel_3:: rrel_out:: .._result;
+
+    <=_ nrel_decomposition_of_action:: _...
+    (*
+        _-> rrel_1:: .._check_department
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_department;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_department_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._department;;
+
+            _=> nrel_then:: .._check_position;;
+            _=> nrel_else:: .._print_that_department_is_incorrect;;
+        *);;
+
+        _-> .._check_position
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_position;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_position_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._position;;
+
+            _=> nrel_then:: .._generate_result_structure;;
+            _=> nrel_else:: .._print_that_position_is_incorrect;;
+        *);;
+
+        _-> .._generate_result_structure
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: rrel_structure:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: concept_employee;;
+
+            _=> nrel_goto:: .._search_department_employees;;
+        *);;
+
+        _-> .._search_department_employees
+        (*
+            <-_ searchSetStr5;;
+
+            _-> rrel_1:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: .._employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_common_arc:: .._arc_employee_department;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._department;;
+            _-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_works_in_relation;;
+            _-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_works_in;;
+
+            _-> rrel_set_1:: rrel_assign:: rrel_scp_var:: .._employees;;
+
+            _=> nrel_then:: .._get_next_employee;;
+            _=> nrel_else:: .._return;;
+        *);;
+
+        _-> .._get_next_employee
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._employees;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_from_employees_to_employee;;
+            _-> rrel_3:: rrel_assign:: rrel_scp_var:: .._employee;;
+
+            _=> nrel_then:: .._pop_employee_from_set;;
+            _=> nrel_else:: .._return;;
+        *);;
+
+        _-> .._pop_employee_from_set
+        (*
+            <-_ eraseEl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: rrel_erase:: .._arc_from_employees_to_employee;;
+
+            _=> nrel_goto:: .._check_employee_class;;
+        *);;
+
+        _-> .._check_employee_class
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_employee_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._employee;;
+
+            _=> nrel_then:: .._check_employee_position;;
+            _=> nrel_else:: .._get_next_employee;;
+        *);;
+
+        _-> .._check_employee_position
+        (*
+            <-_ searchElStr5;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_common_arc:: .._arc_employee_position;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: .._position;;
+            _-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_has_position_relation;;
+            _-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_has_position;;
+
+            _=> nrel_then:: .._check_employee_schedule;;
+            _=> nrel_else:: .._get_next_employee;;
+        *);;
+
+        _-> .._check_employee_schedule
+        (*
+            <-_ searchElStr5;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_common_arc:: .._arc_employee_schedule;;
+            _-> rrel_3:: rrel_assign:: rrel_scp_var:: rrel_const:: rrel_node:: .._schedule;;
+            _-> rrel_4:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_has_schedule_relation;;
+            _-> rrel_5:: rrel_fixed:: rrel_scp_const:: nrel_has_schedule;;
+
+            _=> nrel_then:: .._add_employee_to_result;;
+            _=> nrel_else:: .._get_next_employee;;
+        *);;
+
+        // Включить в результат дугу concept_employee -> сотрудник,
+        // чтобы sc-web отображал результат связным графом, а не набором узлов.
+        _-> .._add_employee_to_result
+        (*
+            <-_ searchSetStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_employee;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_employee_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._employee;;
+
+            _-> rrel_set_2:: rrel_fixed:: rrel_scp_var:: .._result;;
+
+            _=> nrel_goto:: .._add_employee_node_to_result;;
+        *);;
+
+        _-> .._add_employee_node_to_result
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_employee;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._employee;;
+
+            _=> nrel_goto:: .._add_schedule_to_result;;
+        *);;
+
+        // Не добавлять один и тот же график повторно (он общий для сотрудников).
+        _-> .._add_schedule_to_result
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_existing_schedule;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._schedule;;
+
+            _=> nrel_then:: .._get_next_employee;;
+            _=> nrel_else:: .._add_schedule_class_arc_to_result;;
+        *);;
+
+        // Включить в результат дугу concept_schedule -> график.
+        _-> .._add_schedule_class_arc_to_result
+        (*
+            <-_ searchSetStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: concept_schedule;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_schedule_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._schedule;;
+
+            _-> rrel_set_2:: rrel_fixed:: rrel_scp_var:: .._result;;
+
+            _=> nrel_goto:: .._add_schedule_class_node_to_result;;
+        *);;
+
+        // Узел класса concept_schedule включается один раз.
+        _-> .._add_schedule_class_node_to_result
+        (*
+            <-_ searchElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_schedule_class;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: concept_schedule;;
+
+            _=> nrel_then:: .._add_schedule_node_to_result;;
+            _=> nrel_else:: .._generate_schedule_class_node_in_result;;
+        *);;
+
+        _-> .._generate_schedule_class_node_in_result
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_schedule_class_new;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_const:: concept_schedule;;
+
+            _=> nrel_goto:: .._add_schedule_node_to_result;;
+        *);;
+
+        _-> .._add_schedule_node_to_result
+        (*
+            <-_ genElStr3;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_var:: .._result;;
+            _-> rrel_2:: rrel_assign:: rrel_scp_var:: rrel_const_perm_pos_arc:: .._arc_result_schedule;;
+            _-> rrel_3:: rrel_fixed:: rrel_scp_var:: .._schedule;;
+
+            _=> nrel_goto:: .._get_next_employee;;
+        *);;
+
+        _-> .._print_that_department_is_incorrect
+        (*
+            <-_ printNl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is not department];;
+
+            _=> nrel_goto:: .._return;;
+        *);;
+
+        _-> .._print_that_position_is_incorrect
+        (*
+            <-_ printNl;;
+
+            _-> rrel_1:: rrel_fixed:: rrel_scp_const:: [Specified argument is not position];;
+
+            _=> nrel_goto:: .._return;;
+        *);;
+
+        _-> .._return
+        (*
+            <-_ return;;
+        *);;
+    *);;
+*];;

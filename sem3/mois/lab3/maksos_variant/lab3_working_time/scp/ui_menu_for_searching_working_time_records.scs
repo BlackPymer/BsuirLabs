@@ -1,0 +1,30 @@
+ui_menu_for_searching_working_time_records
+<- ui_user_command_class_atom;
+<- ui_user_command_class_view_kb;
+=> nrel_main_idtf:
+    [Найти записи учёта рабочего времени в подразделении по должности]
+    (*
+        <- lang_ru;;
+    *);
+    [Search working time records in department for position]
+    (*
+        <- lang_en;;
+    *);
+=> ui_nrel_command_template:
+    [*
+        action_search_working_time_records _-> .._action
+        (*
+            _-> rrel_1:: ui_arg_1;;
+            _-> rrel_2:: ui_arg_2;;
+        *);;
+        .._action <-_ action;;
+    *];
+=> ui_nrel_command_lang_template:
+    [Найти записи учёта рабочего времени в подразделении $ui_arg_1 на должности $ui_arg_2]
+    (*
+        <- lang_ru;;
+    *);
+    [Search working time records in department $ui_arg_1 for position $ui_arg_2]
+    (*
+        <- lang_en;;
+    *);;

@@ -1,0 +1,16 @@
+concept_departure_mark
+<- sc_node_class;
+=> nrel_main_idtf:
+    [отметка ухода]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [departure mark]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [Отметка ухода — отметка, фиксирующая время окончания работы сотрудника.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A departure mark is a mark recording the time an employee finishes work.]
+    (* <- lang_en;; *);;

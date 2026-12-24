@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GWF version="2.0">
+    <staticSector>
+        <node type="node/const/relation" idtf="адрес*" shapeColor="0" id="110331515216400" uid="fc260a3a-5e7b-4d02-82d6-ab258f193183" parent="0" left="0" top="0" right="45.2969" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="353.406" y="609.334" haveBus="false" idtf_pos="4">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/asymmetry" idtf="" shapeColor="0" id="110331514161072" uid="f93cc757-dcfa-4cee-bf06-14574943e05a" parent="0" x="588.235" y="241.899" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="дата с'" shapeColor="0" id="110331509997008" uid="f050fb7b-e928-42a1-9220-14d93d6cd9e3" parent="0" left="0" top="0" right="51.1719" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="101.961" y="573.529" haveBus="false" idtf_pos="3">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="выдан с'" shapeColor="0" id="110331515398848" uid="ec5fa43c-c4b4-48e1-b513-72908dbc97f2" parent="0" left="0" top="0" right="56.5781" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="411.455" y="395.924" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="" shapeColor="0" id="110331514965872" uid="e96ee8a1-8dc2-4370-8eeb-569250e53141" parent="0" x="716.888" y="573.655" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[200 белорусских рублей]]></content>
+        </node>
+        <node type="node/const/asymmetry" idtf="" shapeColor="0" id="110331515442032" uid="e7d06768-bb48-47f4-a401-2664d13972ef" parent="0" x="752.926" y="384.454" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="" shapeColor="0" id="110331515524432" uid="d58f84fd-e662-4f19-b8bc-bad29294910a" parent="0" x="27.5392" y="518.5" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[3 мая]]></content>
+        </node>
+        <node type="node/const/group" idtf="" shapeColor="0" id="110331514340848" uid="c6be8f9c-9d89-42ac-b9fb-640ccb0bf5e8" parent="0" x="586.407" y="697.833" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[55 белорусских рублей]]></content>
+        </node>
+        <node type="node/const/general_node" idtf="Автомобиль Volkswagen Polo" shapeColor="0" id="110331512783280" uid="c236cf17-9366-467e-a9b8-599afab05c8d" parent="0" left="0" top="0" right="174.641" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="267.935" y="240.918" haveBus="false" idtf_pos="4">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="" shapeColor="0" id="110331514487520" uid="b2f7db13-cc23-4439-b1e0-d8b7a13171f4" parent="0" x="417.242" y="693.845" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[проспект Независимости, 40]]></content>
+        </node>
+        <node type="node/const/attribute" idtf="вноситель'" shapeColor="0" id="110331514802480" uid="b1215b6c-cc66-4209-89ec-ce93a1f23129" parent="0" left="0" top="0" right="73.0625" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="831.785" y="334.011" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="тип оплаты" shapeColor="0" id="110331514986400" uid="9620ac9c-93fe-4beb-940d-3441e2793f08" parent="0" left="0" top="0" right="81.7969" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="842.179" y="508.838" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="арендутель'" shapeColor="0" id="110331506602064" uid="8d073633-f92d-4406-944c-9b1242bc6024" parent="0" left="0" top="0" right="78.5781" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="691.556" y="133.146" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="аренда*" shapeColor="0" id="110331515203296" uid="8c00fb9c-cc89-4fb6-85c1-f2addb02a64f" parent="0" left="0" top="0" right="53.4063" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="587.388" y="162.472" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="стоянка1" shapeColor="0" id="110331505781584" uid="8b854175-9d41-4242-ac4f-a6856a75dd54" parent="0" left="0" top="0" right="63.1719" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="419.129" y="570.183" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="дата по'" shapeColor="0" id="110331514935088" uid="84ff095c-d15a-49ea-bf53-097dffb49644" parent="0" left="0" top="0" right="59.125" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="251.961" y="575.49" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="стоянка" shapeColor="0" id="110331514334096" uid="828be516-4d47-4c91-a875-7a25b915bb92" parent="0" left="0" top="0" right="56.6719" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="421.462" y="449.876" haveBus="false" idtf_pos="4">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="транспорт'" shapeColor="0" id="110331515523392" uid="7762a88f-cda9-413c-b9df-e94a12a11912" parent="0" left="0" top="0" right="78.8438" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="384.417" y="179.169" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="" shapeColor="0" id="110331514341568" uid="769b4fdf-e515-4391-b41f-854c95212373" parent="0" x="267.969" y="392.545" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[1234 АВ-7]]></content>
+        </node>
+        <node type="node/const/relation" idtf="номер*" shapeColor="0" id="110331514740448" uid="76128e0c-b903-4560-a754-6e29f34fab1e" parent="0" left="0" top="0" right="48.8594" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="143.137" y="312.843" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="цена в сутки*" shapeColor="0" id="110331515175488" uid="72cd9627-9fae-4614-a83a-ee777e25f161" parent="0" left="0" top="0" right="88.8281" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="525.299" y="397.383" haveBus="false" idtf_pos="3">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="временной интервал'" shapeColor="0" id="110331513982992" uid="6b8299ed-9d0d-4455-b4f2-dcafc9972656" parent="0" left="0" top="0" right="131.859" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="119.608" y="454.275" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="" shapeColor="0" id="110331514307888" uid="6900b59a-e92c-4ad5-8b54-8f3a31991029" parent="0" x="176.471" y="632.353" haveBus="false" idtf_pos="0">
+            <content type="1" mime_type="content/term" content_visibility="true" file_name=""><![CDATA[7 мая]]></content>
+        </node>
+        <node type="node/const/general_node" idtf="Наличными" shapeColor="0" id="110331515445904" uid="64974753-70bb-439c-aaaa-86ac1a7fb534" parent="0" left="0" top="0" right="77.625" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="752.617" y="508.131" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="автомобиль" shapeColor="0" id="110331515311808" uid="60295c06-ecdf-4f13-953e-a7be99db8bbf" parent="0" left="0" top="0" right="77.9219" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="265.649" y="122.284" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="клиентка" shapeColor="0" id="110331514098576" uid="54cf424f-6d02-4e9a-a3dd-35fec0cb5ea0" parent="0" left="0" top="0" right="64.5469" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="748.039" y="4.90196" haveBus="false" idtf_pos="3">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="размер'" shapeColor="0" id="110331510061536" uid="544dd6f1-4ec6-4a1d-9c8a-efe2f7c5f813" parent="0" left="0" top="0" right="51.5" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="689.149" y="301.659" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="человек" shapeColor="0" id="110331515031776" uid="53012858-b603-4bcb-8237-2267a22dfdcd" parent="0" left="0" top="0" right="51.3906" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="586.96" y="3.69306" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="тип оплаты'" shapeColor="0" id="110331509997616" uid="5008aa90-9ae3-423c-9f74-ac5d006cc78a" parent="0" left="0" top="0" right="86.4063" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="837.122" y="443.373" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="залог*" shapeColor="0" id="110331515100064" uid="496024fe-9539-4c62-a0da-aefca6b57a63" parent="0" left="0" top="0" right="44.0156" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="835.043" y="386.238" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="менеджер проката" shapeColor="0" id="110331515125584" uid="3d86592d-6382-44a2-b958-b742f8518c86" parent="0" left="0" top="0" right="119.031" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="422.549" y="3.92157" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/asymmetry" idtf="" shapeColor="0" id="110331514411968" uid="3c3f3834-6efd-4451-8ab1-4e8eacf11bf5" parent="0" x="179.412" y="519.608" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="включение*" shapeColor="0" id="110331516048704" uid="2970d3e4-3ad8-45e2-b943-fe0334ad3a6f" parent="0" left="0" top="0" right="75.875" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="164.595" y="26.5443" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="Алексей Орлов" shapeColor="0" id="110331513977472" uid="1dcd5287-7dea-4f9c-86dc-8fde09eb0fc1" parent="0" left="0" top="0" right="91.3125" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="421.677" y="140" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="включение*" shapeColor="0" id="110331516506256" uid="1c3345bb-fcc6-4ece-837b-e86d484892b4" parent="0" left="0" top="0" right="75.875" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="587.97" y="-83.4586" haveBus="false" idtf_pos="3">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/attribute" idtf="оформитель'" shapeColor="0" id="110331515351248" uid="1a514d0a-15c2-412e-abb2-21f587584245" parent="0" left="0" top="0" right="84.8438" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="499.199" y="51.6446" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="деньга" shapeColor="0" id="110331512325888" uid="195d784c-a03a-4752-b62d-19ad09f09557" parent="0" left="0" top="0" right="44.6406" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="720.573" y="698.253" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="Анна Белова" shapeColor="0" id="110331515477712" uid="0905689c-7d35-4e23-b1ce-a4e0e894ea6c" parent="0" left="0" top="0" right="79.8594" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="752.58" y="240.565" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="дата" shapeColor="0" id="110331515236784" uid="08adc527-db37-4bb4-8f11-de77641ddb4b" parent="0" left="0" top="0" right="37.5469" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="25.1961" y="631.824" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="транспортное средство" shapeColor="0" id="110331515325136" uid="02adfe6e-bec2-4123-a742-5c9a75e0e8b6" parent="0" left="0" top="0" right="149.094" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="95.1791" y="122.542" haveBus="false" idtf_pos="2">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515357280" uid="ac2b38e7-49dd-4b67-93c1-f1051c5eed39" parent="0" id_b="110331515523392" id_e="110331514908288" b_x="384.417" b_y="179.169" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.64115">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515516912" uid="a8e4afef-5cc2-4476-a694-a5d506d2cbf7" parent="0" id_b="110331506602064" id_e="110331514105488" b_x="691.556" b_y="133.146" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.658642">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514307408" uid="83a68bc9-c0d9-4921-b591-887cf396cbea" parent="0" id_b="110331510061536" id_e="110331514540912" b_x="689.149" b_y="301.659" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.517839">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514307056" uid="6ac97196-3b0b-4f4c-8e6e-2b322c9f8140" parent="0" id_b="110331509997008" id_e="110331515507584" b_x="101.961" b_y="573.529" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.569702">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515514752" uid="2d7e3e48-ff08-4b83-b19e-b27e20c1b65a" parent="0" id_b="110331516506256" id_e="110331515420560" b_x="587.97" b_y="-83.4586" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.457862">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514215904" uid="291720e1-9ad1-4559-a608-99bcdacce9f1" parent="0" id_b="110331516048704" id_e="110331516053632" b_x="164.595" b_y="26.5443" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.390712">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515507936" uid="09009362-5c56-4083-98ce-72b45c8f6ad5" parent="0" id_b="110331515175488" id_e="110331515475760" b_x="525.299" b_y="397.383" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.346646">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515507584" uid="ffaacf99-fd88-4b5f-be32-2e24cf256678" parent="0" id_b="110331514411968" id_e="110331515524432" b_x="179.412" b_y="519.608" e_x="27.5392" e_y="518.5" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514105488" uid="fc394306-6d33-4234-90d7-4fee9e2435cf" parent="0" id_b="110331514161072" id_e="110331515477712" b_x="588.235" b_y="241.899" e_x="752.58" e_y="240.565" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331513974416" uid="f5e9a08d-09e3-4cf0-b75a-b4aeda51eef1" parent="0" id_b="110331513982992" id_e="110331516081936" b_x="119.608" b_y="454.275" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.765296">
+            <points/>
+        </arc>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331516053632" uid="f19528ab-c70a-459b-bf77-45f34f760eaf" parent="0" id_b="110331515325136" id_e="110331515311808" b_x="95.1791" b_y="122.542" e_x="265.649" e_y="122.284" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514334944" uid="e955f6df-3a2d-4260-a952-9d72f8c2fcaf" parent="0" id_b="110331515216400" id_e="110331514068016" b_x="353.406" b_y="609.334" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.330368">
+            <points/>
+        </arc>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331515475760" uid="e3bccd86-89c3-4ed1-ac54-952ee6448609" parent="0" id_b="110331514161072" id_e="110331514340848" b_x="588.235" b_y="241.899" e_x="586.407" e_y="697.833" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331516060624" uid="e1f4a2f9-2a0e-4fe0-a70d-99e8503cf6ca" parent="0" id_b="110331515311808" id_e="110331512783280" b_x="265.649" b_y="122.284" e_x="267.935" e_y="240.918" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514449648" uid="db524c7e-d252-45ee-9dd0-c37a1155f2a0" parent="0" id_b="110331515398848" id_e="110331514901280" b_x="411.455" b_y="395.924" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.468771">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515481008" uid="d772e467-ace3-42ff-b14b-770a8e4e8a20" parent="0" id_b="110331515351248" id_e="110331513758336" b_x="499.199" b_y="51.6446" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.544751">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515480752" uid="cc245d1d-8f09-44fd-8e8b-e4887313f61b" parent="0" id_b="110331514935088" id_e="110331515366992" b_x="251.961" b_y="575.49" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.534788">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514908288" uid="c971059b-4180-46dc-9315-b9bb572637b0" parent="0" id_b="110331514161072" id_e="110331512783280" b_x="588.235" b_y="241.899" e_x="267.935" e_y="240.918" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514908032" uid="c70479f0-a3cd-43b6-a692-cb0481f06bfe" parent="0" id_b="110331514802480" id_e="110331513842304" b_x="831.785" b_y="334.011" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.322786">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515405760" uid="b09d84c3-d172-451f-88d6-3c9159187bfc" parent="0" id_b="110331514334096" id_e="110331505781584" b_x="421.462" b_y="449.876" e_x="419.129" e_y="570.183" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515256064" uid="aec53e8f-3e6b-4e69-8726-5e8b86ef2ddf" parent="0" id_b="110331509997616" id_e="110331514871072" b_x="837.122" b_y="443.373" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.464771">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514871072" uid="a6eb5ad2-d47d-479b-a123-415b9cdaf59a" parent="0" id_b="110331515442032" id_e="110331515445904" b_x="752.926" b_y="384.454" e_x="752.617" e_y="508.131" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514899680" uid="a1f167aa-e449-452f-a1be-e3a8a1de6153" parent="0" id_b="110331515100064" id_e="110331515442032" b_x="835.043" b_y="386.238" e_x="752.926" e_y="384.454" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514540912" uid="982d1f4b-f164-433d-b8a3-f947656bc31f" parent="0" id_b="110331515442032" id_e="110331514540368" b_x="752.926" b_y="384.454" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.446256">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514901536" uid="8b828ba7-a72d-48b7-b720-52fea2dbbfe1" parent="0" id_b="110331515236784" id_e="110331515524432" b_x="25.1961" b_y="631.824" e_x="27.5392" e_y="518.5" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514901280" uid="82df74af-6a84-4a08-b8b6-aa5422eb77fe" parent="0" id_b="110331514161072" id_e="110331505781584" b_x="588.235" b_y="241.899" e_x="419.129" e_y="570.183" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331513842304" uid="81b319a0-85cf-4050-96fa-3742538349e7" parent="0" id_b="110331515442032" id_e="110331515477712" b_x="752.926" b_y="384.454" e_x="752.58" e_y="240.565" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331513842048" uid="80868949-d5b3-4206-b341-5d4ba7887e3a" parent="0" id_b="110331515125584" id_e="110331513977472" b_x="422.549" b_y="3.92157" e_x="421.677" e_y="140" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514090784" uid="75786f61-9fc3-4ac0-a8af-9963f82c52cb" parent="0" id_b="110331514740448" id_e="110331514090528" b_x="143.137" b_y="312.843" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.494168">
+            <points/>
+        </arc>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331514090528" uid="6e6c49ad-59ba-4df4-a48d-eb4e5a8bcd6c" parent="0" id_b="110331512783280" id_e="110331514341568" b_x="267.935" b_y="240.918" e_x="267.969" e_y="392.545" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514068016" uid="6cdfa1b6-ea73-48ee-8e3b-2566ff198552" parent="0" id_b="110331505781584" id_e="110331514487520" b_x="419.129" b_y="570.183" e_x="417.242" e_y="693.845" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515433728" uid="5ddff5fa-7726-4a45-836e-20702577aeea" parent="0" id_b="110331516506256" id_e="110331513984608" b_x="587.97" b_y="-83.4586" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.496428">
+            <points/>
+        </arc>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331513984608" uid="4886545a-0728-4407-82a3-1a2ec42c41ea" parent="0" id_b="110331515031776" id_e="110331515125584" b_x="586.96" b_y="3.69306" e_x="422.549" e_y="3.92157" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331514540368" uid="4684b0ae-9646-4445-8757-53f07f8eac4a" parent="0" id_b="110331514161072" id_e="110331514965872" b_x="588.235" b_y="241.899" e_x="716.888" e_y="573.655" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331515420560" uid="3bdc01f4-64e3-4e64-986b-5775ce44bc82" parent="0" id_b="110331515031776" id_e="110331514098576" b_x="586.96" b_y="3.69306" e_x="748.039" e_y="4.90196" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514570560" uid="2eafb418-73af-44c9-9a34-1ba21f77c5d2" parent="0" id_b="110331514098576" id_e="110331515477712" b_x="748.039" b_y="4.90196" e_x="752.58" e_y="240.565" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331516081936" uid="21990fd0-50f4-49a7-b531-c2aa9c7112c0" parent="0" id_b="110331514161072" id_e="110331514411968" b_x="588.235" b_y="241.899" e_x="179.412" e_y="519.608" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514476368" uid="20f5b0c5-d04d-40ef-a06f-dc4ada127fd6" parent="0" id_b="110331514986400" id_e="110331515445904" b_x="842.179" b_y="508.838" e_x="752.617" e_y="508.131" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515366992" uid="1fcb7dde-add8-4305-9341-63912f943d99" parent="0" id_b="110331514411968" id_e="110331514307888" b_x="179.412" b_y="519.608" e_x="176.471" e_y="632.353" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331513758336" uid="1ec4b12c-ec54-4649-9ba6-25590b66879e" parent="0" id_b="110331514161072" id_e="110331513977472" b_x="588.235" b_y="241.899" e_x="421.677" e_y="140" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514327504" uid="1cec9586-6218-4db5-bd6a-2815a9258c29" parent="0" id_b="110331515236784" id_e="110331514307888" b_x="25.1961" b_y="631.824" e_x="176.471" e_y="632.353" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331516098528" uid="1772af4e-971b-4b81-aebf-0d08d64a0079" parent="0" id_b="110331515203296" id_e="110331514161072" b_x="587.388" b_y="162.472" e_x="588.235" e_y="241.899" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331508430464" uid="08d28bc2-ab67-40cb-ade3-3bf27b4e1dfe" parent="0" id_b="110331512325888" id_e="110331514340848" b_x="720.573" b_y="698.253" e_x="586.407" e_y="697.833" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514810224" uid="0850b38f-2d94-47a2-abfa-88d25bc11e15" parent="0" id_b="110331512325888" id_e="110331514965872" b_x="720.573" b_y="698.253" e_x="716.888" e_y="573.655" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+    </staticSector>
+</GWF>

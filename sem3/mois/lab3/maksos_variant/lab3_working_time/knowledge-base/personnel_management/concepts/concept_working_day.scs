@@ -1,0 +1,16 @@
+concept_working_day
+<- sc_node_class;
+=> nrel_main_idtf:
+    [рабочий день]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [working day]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [Рабочий день — учётная единица календарного дня с датой, количеством отработанных часов, признаком выходного и отметками.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A working day is a calendar-day accounting unit with a date, hours worked, day-off flag, and time marks.]
+    (* <- lang_en;; *);;

@@ -1,0 +1,16 @@
+concept_absence
+<- sc_node_class;
+=> nrel_main_idtf:
+    [отсутствие]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [absence]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [Отсутствие — период невыхода сотрудника на работу (например, по болезни или в отпуске).]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [An absence is a period when an employee does not work (for example, due to illness or vacation).]
+    (* <- lang_en;; *);;

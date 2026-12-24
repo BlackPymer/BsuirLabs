@@ -1,0 +1,16 @@
+concept_schedule
+<- sc_node_class;
+=> nrel_main_idtf:
+    [график работы]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [work schedule]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [График работы — установленный режим распределения рабочего времени и выходных дней.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A work schedule is an established regime for distributing working hours and days off.]
+    (* <- lang_en;; *);;

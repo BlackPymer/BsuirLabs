@@ -1,0 +1,74 @@
+subject_domain_of_working_time = [*
+
+ivanov_ii
+<- concept_employee;
+<- concept_staff_employee;
+=> nrel_main_idtf:
+    [Иванов И. И.]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Ivanov I. I.]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    otdel_razrabotki;
+=> nrel_has_position:
+    programmist;
+=> nrel_has_schedule:
+    grafik_5_2;
+=> nrel_has_absence:
+    bolnichny_ivanov;
+=> nrel_staff_number:
+    [101]
+    (* <- concept_integer;; *);;
+
+petrov_pp
+<- concept_employee;
+<- concept_specialist;
+=> nrel_main_idtf:
+    [Петров П. П.]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Petrov P. P.]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    otdel_razrabotki;
+=> nrel_has_position:
+    programmist;
+=> nrel_has_schedule:
+    grafik_5_2;
+=> nrel_staff_number:
+    [102]
+    (* <- concept_integer;; *);;
+
+sidorova_aa
+<- concept_employee;
+=> nrel_main_idtf:
+    [Сидорова А. А.]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Sidorova A. A.]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    otdel_razrabotki;
+=> nrel_has_position:
+    programmist;
+=> nrel_has_schedule:
+    grafik_5_2;;
+
+// Сотрудник без графика: подходит по отделу и должности, но исключается
+// дополнительным условием.
+
+sokolov_ss
+<- concept_employee;
+=> nrel_main_idtf:
+    [Соколов С. С.]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Sokolov S. S.]
+    (* <- lang_en;; *);
+=> nrel_works_in:
+    otdel_razrabotki;
+=> nrel_has_position:
+    programmist;;
+
+*];;

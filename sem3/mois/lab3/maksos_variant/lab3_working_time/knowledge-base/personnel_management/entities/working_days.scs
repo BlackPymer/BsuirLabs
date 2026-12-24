@@ -1,0 +1,46 @@
+subject_domain_of_working_time = [*
+
+den_01_03_2024
+<- concept_working_day;
+=> nrel_main_idtf:
+    [День 01.03.2024]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Day 01.03.2024]
+    (* <- lang_en;; *);
+=> nrel_relates_to_timesheet:
+    tabel_mart_2024;
+=> nrel_date:
+    [2024-03-01T00:00:00]
+    (* <- concept_datetime;; *);
+=> nrel_hours_worked:
+    [8]
+    (* <- concept_decimal;; *);
+=> nrel_is_day_off:
+    [false]
+    (* <- concept_boolean;; *);
+=> nrel_has_mark:
+    mark_prihod_01;
+    mark_uhod_01;;
+
+den_02_03_2024
+<- concept_working_day;
+=> nrel_main_idtf:
+    [День 02.03.2024]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Day 02.03.2024]
+    (* <- lang_en;; *);
+=> nrel_relates_to_timesheet:
+    tabel_mart_2024;
+=> nrel_date:
+    [2024-03-02T00:00:00]
+    (* <- concept_datetime;; *);
+=> nrel_hours_worked:
+    [10]
+    (* <- concept_decimal;; *);
+=> nrel_is_day_off:
+    [false]
+    (* <- concept_boolean;; *);;
+
+*];;

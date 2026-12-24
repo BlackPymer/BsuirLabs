@@ -1,0 +1,16 @@
+concept_staff_employee
+<- sc_node_class;
+=> nrel_main_idtf:
+    [штатный сотрудник]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [staff employee]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [Штатный сотрудник — сотрудник, работающий в организации на постоянной основе в соответствии с правилами внутреннего трудового распорядка.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A staff employee is an employee working in an organization on a permanent basis in accordance with internal work regulations.]
+    (* <- lang_en;; *);;

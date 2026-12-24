@@ -1,0 +1,505 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.workingtime.com/ontologies/workingtime.owl#"
+     xml:base="http://www.workingtime.com/ontologies/workingtime.owl"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:workingtime="http://www.workingtime.com/ontologies/workingtime.owl#">
+    <owl:Ontology rdf:about="http://www.workingtime.com/ontologies/workingtime.owl">
+        <rdfs:label xml:lang="ru">Онтология предметной области «Учёт рабочего времени»</rdfs:label>
+        <owl:versionInfo>1.0</owl:versionInfo>
+    </owl:Ontology>
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+    -->
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#за_период">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Табель"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Период"/>
+        <rdfs:label xml:lang="ru">за период</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#занимает_должность">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Должность"/>
+        <rdfs:label xml:lang="ru">занимает должность</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#имеет_вид_времени">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+        <rdfs:label xml:lang="ru">имеет вид времени</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#имеет_график">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ГрафикРаботы"/>
+        <rdfs:label xml:lang="ru">имеет график</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#имеет_отметку">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+        <rdfs:label xml:lang="ru">имеет отметку</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#имеет_отсутствие">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отсутствие"/>
+        <rdfs:label xml:lang="ru">имеет отсутствие</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#относится_к_табелю">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Табель"/>
+        <rdfs:label xml:lang="ru">относится к табелю</rdfs:label>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#работает_в">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <rdfs:range rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отдел"/>
+        <rdfs:label xml:lang="ru">работает в</rdfs:label>
+    </owl:ObjectProperty>
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+    -->
+
+    <owl:DatatypeProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#время_прихода">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:label xml:lang="ru">время прихода</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#время_ухода">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:label xml:lang="ru">время ухода</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#дата">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:label xml:lang="ru">дата</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#количество_часов">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="ru">количество часов</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#табельный_номер">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="ru">табельный номер</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#является_выходным">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:label xml:lang="ru">является выходным</rdfs:label>
+    </owl:DatatypeProperty>
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+    -->
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени">
+        <rdfs:label xml:lang="ru">Вид времени</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#ВремяБолезни">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВремяОтпуска"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочееВремя"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#СверхурочноеВремя"/>
+        <rdfs:label xml:lang="ru">Время болезни</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#ВремяОтпуска">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочееВремя"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#СверхурочноеВремя"/>
+        <rdfs:label xml:lang="ru">Время отпуска</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#ГрафикРаботы">
+        <rdfs:label xml:lang="ru">График работы</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Должность">
+        <rdfs:label xml:lang="ru">Должность</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отдел">
+        <rdfs:label xml:lang="ru">Отдел</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отметка">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#имеет_вид_времени"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Отметка</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#ОтметкаПрихода">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#время_прихода"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#время_ухода"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ОтметкаУхода"/>
+        <rdfs:label xml:lang="ru">Отметка прихода</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#ОтметкаУхода">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#время_ухода"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#время_прихода"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Отметка ухода</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отсутствие">
+        <rdfs:label xml:lang="ru">Отсутствие</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Период">
+        <rdfs:label xml:lang="ru">Период</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#РабочееВремя">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#СверхурочноеВремя"/>
+        <rdfs:label xml:lang="ru">Рабочее время</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#имеет_отметку"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#имеет_отметку"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#относится_к_табелю"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Табель"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#дата"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#количество_часов"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#является_выходным"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Рабочий день</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Руководитель">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ШтатныйСотрудник"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Специалист"/>
+        <rdfs:label xml:lang="ru">Руководитель</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#СверхурочноеВремя">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+        <rdfs:label xml:lang="ru">Сверхурочное время</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Совместитель">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Стажёр"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ШтатныйСотрудник"/>
+        <rdfs:label xml:lang="ru">Совместитель</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#занимает_должность"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Должность"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#работает_в"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отдел"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#имеет_график"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ГрафикРаботы"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#табельный_номер"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Сотрудник</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Специалист">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ШтатныйСотрудник"/>
+        <rdfs:label xml:lang="ru">Специалист</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Стажёр">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <owl:disjointWith rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ШтатныйСотрудник"/>
+        <rdfs:label xml:lang="ru">Стажёр</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Табель">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#за_период"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Период"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="ru">Табель</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#ШтатныйСотрудник">
+        <rdfs:subClassOf rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <rdfs:label xml:lang="ru">Штатный сотрудник</rdfs:label>
+    </owl:Class>
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+    -->
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Больничный_Иванов">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отсутствие"/>
+        <rdfs:label xml:lang="ru">Больничный (Иванов И. И.)</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#График_5_2">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ГрафикРаботы"/>
+        <rdfs:label xml:lang="ru">График 5/2</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#День_01_03_2024">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень"/>
+        <имеет_отметку rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Приход_01"/>
+        <имеет_отметку rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Уход_01"/>
+        <относится_к_табелю rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Табель_Март_2024"/>
+        <дата rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-03-01T00:00:00</дата>
+        <количество_часов rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</количество_часов>
+        <является_выходным rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</является_выходным>
+        <rdfs:label xml:lang="ru">Рабочий день 01.03.2024</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#День_02_03_2024">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#РабочийДень"/>
+        <имеет_отметку rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Приход_02"/>
+        <имеет_отметку rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Уход_02"/>
+        <относится_к_табелю rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Табель_Март_2024"/>
+        <дата rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-03-02T00:00:00</дата>
+        <количество_часов rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</количество_часов>
+        <является_выходным rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</является_выходным>
+        <rdfs:label xml:lang="ru">Рабочий день 02.03.2024</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Иванов_ИИ">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ШтатныйСотрудник"/>
+        <занимает_должность rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Программист"/>
+        <имеет_график rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#График_5_2"/>
+        <имеет_отсутствие rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Больничный_Иванов"/>
+        <работает_в rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отдел_Разработки"/>
+        <табельный_номер rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">101</табельный_номер>
+        <rdfs:label xml:lang="ru">Иванов Иван Иванович</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Март_2024">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Период"/>
+        <rdfs:label xml:lang="ru">Март 2024</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отдел_Разработки">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отдел"/>
+        <rdfs:label xml:lang="ru">Отдел разработки</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Приход_01">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ОтметкаПрихода"/>
+        <имеет_вид_времени rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Рабочее_Время"/>
+        <время_прихода rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-03-01T09:00:00</время_прихода>
+        <rdfs:label xml:lang="ru">Отметка прихода 01.03.2024</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Уход_01">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ОтметкаУхода"/>
+        <имеет_вид_времени rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Рабочее_Время"/>
+        <время_ухода rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-03-01T18:00:00</время_ухода>
+        <rdfs:label xml:lang="ru">Отметка ухода 01.03.2024</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Приход_02">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ОтметкаПрихода"/>
+        <имеет_вид_времени rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Рабочее_Время"/>
+        <время_прихода rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-03-02T09:00:00</время_прихода>
+        <rdfs:label xml:lang="ru">Отметка прихода 02.03.2024</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Отметка_Уход_02">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ОтметкаУхода"/>
+        <имеет_вид_времени rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сверхурочное_Время"/>
+        <время_ухода rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2024-03-02T20:00:00</время_ухода>
+        <rdfs:label xml:lang="ru">Отметка ухода 02.03.2024</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Петров_ПП">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Специалист"/>
+        <занимает_должность rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Программист"/>
+        <имеет_график rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#График_5_2"/>
+        <работает_в rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отдел_Разработки"/>
+        <табельный_номер rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">102</табельный_номер>
+        <rdfs:label xml:lang="ru">Петров Пётр Петрович</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Программист">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Должность"/>
+        <rdfs:label xml:lang="ru">Программист</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Рабочее_Время">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+        <rdfs:label xml:lang="ru">Рабочее время</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Сверхурочное_Время">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#ВидВремени"/>
+        <rdfs:label xml:lang="ru">Сверхурочное время</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Сидорова_АА">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <занимает_должность rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Программист"/>
+        <имеет_график rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#График_5_2"/>
+        <работает_в rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отдел_Разработки"/>
+        <rdfs:label xml:lang="ru">Сидорова Анна Алексеевна</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Соколов_СС">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Сотрудник"/>
+        <занимает_должность rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Программист"/>
+        <работает_в rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Отдел_Разработки"/>
+        <rdfs:label xml:lang="ru">Соколов С. С.</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Тестировщик">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Должность"/>
+        <rdfs:label xml:lang="ru">Тестировщик</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://www.workingtime.com/ontologies/workingtime.owl#Табель_Март_2024">
+        <rdf:type rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Табель"/>
+        <за_период rdf:resource="http://www.workingtime.com/ontologies/workingtime.owl#Март_2024"/>
+        <rdfs:label xml:lang="ru">Табель за март 2024</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>

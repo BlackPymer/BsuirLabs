@@ -1,0 +1,68 @@
+================================================================================
+SPARQL-ЗАПРОСЫ ДЛЯ ПРЕДМЕТНОЙ ОБЛАСТИ «УЧЁТ РАБОЧЕГО ВРЕМЕНИ»
+================================================================================
+
+RDF/OWL-онтология: ../rdf/working_time.rdf
+Пространство имён: http://www.workingtime.com/ontologies/workingtime.owl#
+Движок выполнения: SPARQL 1.1 (rdflib); запросы воспроизводимы в Protégé.
+
+--------------------------------------------------------------------------------
+ЗАПРОС 1. СОТРУДНИКИ, ОТДЕЛЫ, ДОЛЖНОСТИ И ГРАФИКИ РАБОТЫ
+--------------------------------------------------------------------------------
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wt:   <http://www.workingtime.com/ontologies/workingtime.owl#>
+
+SELECT ?employee ?department ?position ?schedule
+WHERE {
+  ?employee rdf:type/rdfs:subClassOf* wt:Сотрудник ;
+            wt:работает_в ?department ;
+            wt:занимает_должность ?position .
+  OPTIONAL { ?employee wt:имеет_график ?schedule . }
+}
+ORDER BY ?employee
+
+--------------------------------------------------------------------------------
+ЗАПРОС 2. РАБОЧИЕ ДНИ, ТАБЕЛИ И ЧАСЫ (FILTER)
+--------------------------------------------------------------------------------
+PREFIX wt: <http://www.workingtime.com/ontologies/workingtime.owl#>
+
+SELECT ?day ?timesheet ?hours ?isWeekend
+WHERE {
+  ?day wt:относится_к_табелю ?timesheet ;
+       wt:количество_часов ?hours ;
+       wt:является_выходным ?isWeekend .
+  FILTER(?hours >= 8 && ?isWeekend = false)
+}
+ORDER BY ?day
+
+--------------------------------------------------------------------------------
+ЗАПРОС 3. ОТМЕТКИ ПРИХОДА И УХОДА С ВИДОМ ВРЕМЕНИ
+--------------------------------------------------------------------------------
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wt:   <http://www.workingtime.com/ontologies/workingtime.owl#>
+
+SELECT ?day ?mark ?timeTypeLabel ?arrival ?departure
+WHERE {
+  ?day wt:имеет_отметку ?mark .
+  ?mark wt:имеет_вид_времени ?timeType .
+  OPTIONAL { ?timeType rdfs:label ?timeTypeLabel . }
+  OPTIONAL { ?mark wt:время_прихода ?arrival . }
+  OPTIONAL { ?mark wt:время_ухода ?departure . }
+}
+ORDER BY ?day ?mark
+
+--------------------------------------------------------------------------------
+ЗАПРОС 4. ПРОВЕРКА НАЛИЧИЯ СОТРУДНИКОВ С ГРАФИКОМ В ОТДЕЛЕ (ASK)
+--------------------------------------------------------------------------------
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wt:   <http://www.workingtime.com/ontologies/workingtime.owl#>
+
+ASK {
+  ?employee rdf:type/rdfs:subClassOf* wt:Сотрудник ;
+            wt:работает_в wt:Отдел_Разработки ;
+            wt:занимает_должность wt:Программист ;
+            wt:имеет_график ?schedule .
+}
+================================================================================

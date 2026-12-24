@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GWF version="2.0">
+    <staticSector>
+        <node type="node/const/relation" idtf="не равно*" shapeColor="193" id="110331509908096" uid="7706c4e5-af69-41a8-89c3-14eab5e34604" parent="0" left="0" top="0" right="63.2188" bottom="23" textColor="244" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="890" y="354" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="по одну сторону*" shapeColor="0" id="110331514209008" uid="cb7859f6-b874-4db3-bdf3-625007d877ec" parent="0" left="0" top="0" right="108.625" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="344" y="433" haveBus="false" idtf_pos="4">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="по другую сторону*" shapeColor="0" id="110331516089984" uid="b84da8d1-5a1d-40c9-b005-8b208c142517" parent="0" left="0" top="0" right="121.469" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="703" y="455" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="AB" shapeColor="0" id="110331514799888" uid="a8f2cf70-72ce-45ef-aa86-894abb63ef1f" parent="0" left="0" top="0" right="25.3125" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="503" y="395" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="Треугольник ABC" shapeColor="0" id="110331516493264" uid="a5d55e97-c6af-4b32-b784-51c668a961a0" parent="0" left="0" top="0" right="108.422" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="173" y="54" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="точка" shapeColor="0" id="134982836202368" uid="985f3222-d513-481a-917b-e5cdd445ede1" parent="0" left="0" top="0" right="43.6563" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="514" y="625" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="включение*" shapeColor="0" id="110331514377600" uid="8fee11e8-4985-44d8-b989-f745fb7c2932" parent="0" left="0" top="0" right="75.875" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="709" y="-144" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="С" shapeColor="0" id="110331514769664" uid="7c4d4097-1049-40f4-9654-bf117aa964d1" parent="0" left="0" top="0" right="17.6563" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="316" y="544" haveBus="false" idtf_pos="4">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/relation" idtf="основание*" shapeColor="0" id="110331510038432" uid="7857dae4-c4c4-4861-9dd7-8a050f84740e" parent="0" left="0" top="0" right="72.8594" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="491" y="154" haveBus="false" idtf_pos="3">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="AC1" shapeColor="0" id="110331517234304" uid="64389cea-baf6-4530-a0e0-14afc58a773a" parent="0" left="0" top="0" right="31.8125" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="819" y="415" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="AC" shapeColor="0" id="110331515483216" uid="629db2ac-d779-42ae-a7e9-089e5722b125" parent="0" left="0" top="0" right="26.3125" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="807" y="307" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="Треугольник ABC1" shapeColor="0" id="110331516487280" uid="5f3a47b5-3bc1-4b44-8074-e65b7699c173" parent="0" left="0" top="0" right="113.922" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="829" y="53" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="прямая" shapeColor="0" id="110331514344448" uid="3b7b9150-ae7f-4018-8b2a-19f51eeff6e0" parent="0" left="0" top="0" right="50.3125" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="656" y="395" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="равнобедренный треугольник" shapeColor="0" id="110331514472160" uid="0c3797a6-4e92-4f0a-95d7-5736e3e04273" parent="0" left="0" top="0" right="177.719" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="536" y="-100" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/general_node" idtf="С1" shapeColor="0" id="110331516080736" uid="04d595b5-5f50-48b8-95cb-8af5870a3955" parent="0" left="0" top="0" right="23.1563" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="715" y="544" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <node type="node/const/group" idtf="треугольник" shapeColor="0" id="110331513821168" uid="02115add-0e92-49e3-8b0a-08181c649b21" parent="0" left="0" top="0" right="80.7031" bottom="23" textColor="164" text_angle="0" text_font="Times New Roman [Arial]" font_size="10" x="538" y="-187" haveBus="false" idtf_pos="0">
+            <content type="0" mime_type="" content_visibility="false" file_name=""/>
+        </node>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514333488" uid="bfcd9a6a-b490-4a4c-9602-2aba9b20cc52" parent="0" id_b="110331516089984" id_e="110331514032800" b_x="703" b_y="455" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.599318">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515472688" uid="3d4c90a1-294b-4715-8d65-eb02ecd2d229" parent="0" id_b="110331514209008" id_e="110331514420448" b_x="344" b_y="433" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.396802">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331513971696" uid="39d1d5a0-8669-4021-b262-b2fb8d7d06ce" parent="0" id_b="110331514377600" id_e="110331515036784" b_x="709" b_y="-144" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.303188">
+            <points>
+                <point x="556" y="-145"/>
+                <point x="557" y="-144"/>
+            </points>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515480368" uid="10c974b0-86f9-4086-9560-132e75ab1dbe" parent="0" id_b="110331510038432" id_e="110331517033856" b_x="491" b_y="154" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.471135">
+            <points/>
+        </arc>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331515036784" uid="fc8592cd-42b7-432f-a188-3f609ee5bac1" parent="0" id_b="110331513821168" id_e="110331514472160" b_x="538" b_y="-187" e_x="536" e_y="-100" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331514032800" uid="f86c9875-c8b3-4792-96df-284bdc548fd3" parent="0" id_b="110331514799888" id_e="110331516080736" b_x="503" b_y="395" e_x="715" e_y="544" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514570864" uid="f703a799-e653-4e23-b3a7-85e17bfb5833" parent="0" id_b="110331514472160" id_e="110331516487280" b_x="536" b_y="-100" e_x="829" e_y="53" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514203968" uid="e6f379e5-d6ad-4fb9-b017-3f6f01117040" parent="0" id_b="110331510038432" id_e="110331506238320" b_x="491" b_y="154" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.585658">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515373632" uid="cbf7109e-c073-47de-aab6-bc2dec44426d" parent="0" id_b="110331514472160" id_e="110331516493264" b_x="536" b_y="-100" e_x="173" e_y="54" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514464528" uid="ba8f36e8-9efa-458b-a567-4b195cea2279" parent="0" id_b="110331514344448" id_e="110331517234304" b_x="656" b_y="395" e_x="819" e_y="415" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515119760" uid="b9210dba-7604-44d5-890e-8f4ff01ca1e9" parent="0" id_b="134982836202368" id_e="110331514769664" b_x="514" b_y="625" e_x="316" e_y="544" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331506238320" uid="b31ca8b7-4fc8-484a-8061-f63e0bf86438" parent="0" id_b="110331516487280" id_e="110331514799888" b_x="829" b_y="53" e_x="503" e_y="395" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331515816288" uid="9c4d9fc5-81de-4a10-b525-994ef343ff15" parent="0" id_b="110331509908096" id_e="110331513822240" b_x="890" b_y="354" e_x="0" e_y="0" dotBBalance="0" dotEBalance="0.528579">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331512327392" uid="8d458bac-ba97-46ca-956c-ca0d06d6e7d4" parent="0" id_b="134982836202368" id_e="110331516080736" b_x="514" b_y="625" e_x="715" e_y="544" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331514420448" uid="7ee1e879-afb0-492a-a39b-270e137e1171" parent="0" id_b="110331514799888" id_e="110331514769664" b_x="503" b_y="395" e_x="316" e_y="544" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/synonym" idtf="" shapeColor="0" id="110331513822240" uid="7c6b5514-4137-4ff4-a7b1-3fc43287808b" parent="0" id_b="110331515483216" id_e="110331517234304" b_x="807" b_y="307" e_x="819" e_y="415" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <pair type="pair/const/orient" idtf="" shapeColor="0" id="110331517033856" uid="7948a8c1-381e-4fd2-8364-a2749ac5af44" parent="0" id_b="110331516493264" id_e="110331514799888" b_x="173" b_y="54" e_x="503" e_y="395" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </pair>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331513731392" uid="744b5f1a-c55b-4b63-be17-daa32861dca7" parent="0" id_b="110331514344448" id_e="110331514799888" b_x="656" b_y="395" e_x="503" e_y="395" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+        <arc type="arc/const/pos" idtf="" shapeColor="0" id="110331514492800" uid="6d535e6a-e710-4fc4-84c6-2154878cf070" parent="0" id_b="110331514344448" id_e="110331515483216" b_x="656" b_y="395" e_x="807" e_y="307" dotBBalance="0" dotEBalance="0">
+            <points/>
+        </arc>
+    </staticSector>
+</GWF>

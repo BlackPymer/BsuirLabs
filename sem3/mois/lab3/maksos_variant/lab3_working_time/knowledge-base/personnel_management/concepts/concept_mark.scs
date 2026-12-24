@@ -1,0 +1,16 @@
+concept_mark
+<- sc_node_class;
+=> nrel_main_idtf:
+    [отметка]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [time mark]
+    (* <- lang_en;; *);
+<- rrel_explored_concept:
+    subject_domain_of_working_time;
+=> nrel_definition:
+    [Отметка — запись о фиксации факта или времени прихода либо ухода сотрудника.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A time mark is a record capturing the fact or time of an employee's arrival or departure.]
+    (* <- lang_en;; *);;

@@ -1,0 +1,183 @@
+{
+  "url": "ws://localhost:8090/ws",
+  "scp": [
+    {
+      "id": "SCP-1",
+      "description": "Отдел разработки + Программист (непустой результат)",
+      "program": "test_program_for_searching_dev_programmers",
+      "action": "ScAddr(530536)",
+      "status": "action_finished_successfully",
+      "result": "ScAddr(596180)",
+      "members": [
+        {
+          "addr": "ScAddr(148007)",
+          "idtf": "сотрудник"
+        },
+        {
+          "addr": "ScAddr(148011)",
+          "idtf": "Иванов И. И."
+        },
+        {
+          "addr": "ScAddr(184751)",
+          "idtf": "график работы"
+        },
+        {
+          "addr": "ScAddr(148047)",
+          "idtf": "График 5/2"
+        },
+        {
+          "addr": "ScAddr(148080)",
+          "idtf": "Петров П. П."
+        },
+        {
+          "addr": "ScAddr(148111)",
+          "idtf": "Сидорова А. А."
+        }
+      ]
+    },
+    {
+      "id": "SCP-2",
+      "description": "Отдел разработки + Тестировщик (пустой результат)",
+      "program": "test_program_for_searching_testers",
+      "action": "ScAddr(530666)",
+      "status": "action_finished_successfully",
+      "result": "ScAddr(660167)",
+      "members": [
+        {
+          "addr": "ScAddr(148007)",
+          "idtf": "сотрудник"
+        }
+      ]
+    },
+    {
+      "id": "SCP-3",
+      "description": "Некорректный аргумент: не отдел вместо концепта отдела",
+      "program": "test_program_for_searching_with_incorrect_argument",
+      "action": "ScAddr(530796)",
+      "status": "action_finished_successfully",
+      "result": null,
+      "members": []
+    }
+  ],
+  "agent": [
+    {
+      "id": "SCP-AGENT-1",
+      "description": "Отдел разработки + Программист (непустой результат)",
+      "department": "otdel_razrabotki",
+      "position": "programmist",
+      "action": "ScAddr(790318)",
+      "status": "action_finished_successfully",
+      "members": [
+        {
+          "addr": "ScAddr(148007)",
+          "idtf": "сотрудник"
+        },
+        {
+          "addr": "ScAddr(148011)",
+          "idtf": "Иванов И. И."
+        },
+        {
+          "addr": "ScAddr(184751)",
+          "idtf": "график работы"
+        },
+        {
+          "addr": "ScAddr(148047)",
+          "idtf": "График 5/2"
+        },
+        {
+          "addr": "ScAddr(148080)",
+          "idtf": "Петров П. П."
+        },
+        {
+          "addr": "ScAddr(148111)",
+          "idtf": "Сидорова А. А."
+        }
+      ]
+    },
+    {
+      "id": "SCP-AGENT-2",
+      "description": "Отдел разработки + Тестировщик (пустой результат)",
+      "department": "otdel_razrabotki",
+      "position": "tester",
+      "action": "ScAddr(531223)",
+      "status": "action_finished_successfully",
+      "members": [
+        {
+          "addr": "ScAddr(148007)",
+          "idtf": "сотрудник"
+        }
+      ]
+    },
+    {
+      "id": "SCP-AGENT-3",
+      "description": "Некорректный класс первого аргумента",
+      "department": "grafik_5_2",
+      "position": "programmist",
+      "action": "ScAddr(598199)",
+      "status": "action_finished_unsuccessfully",
+      "members": []
+    },
+    {
+      "id": "SCP-AGENT-4",
+      "description": "Отсутствует обязательный аргумент position",
+      "department": "otdel_razrabotki",
+      "position": null,
+      "action": "ScAddr(531444)",
+      "status": "action_finished_unsuccessfully",
+      "members": []
+    },
+    {
+      "id": "SCP-AGENT-5",
+      "description": "Некорректный класс второго аргумента (график вместо должности)",
+      "department": "otdel_razrabotki",
+      "position": "grafik_5_2",
+      "action": "ScAddr(725739)",
+      "status": "action_finished_unsuccessfully",
+      "members": []
+    },
+    {
+      "id": "SCP-AGENT-6",
+      "description": "Повторный запрос с теми же аргументами",
+      "runs": [
+        {
+          "action": "ScAddr(791187)",
+          "status": "action_finished_successfully",
+          "members": [
+            "График 5/2",
+            "Иванов И. И.",
+            "Петров П. П.",
+            "Сидорова А. А.",
+            "график работы",
+            "сотрудник"
+          ]
+        },
+        {
+          "action": "ScAddr(662941)",
+          "status": "action_finished_successfully",
+          "members": [
+            "График 5/2",
+            "Иванов И. И.",
+            "Петров П. П.",
+            "Сидорова А. А.",
+            "график работы",
+            "сотрудник"
+          ]
+        }
+      ],
+      "same_result": true
+    }
+  ],
+  "template_search": {
+    "department": "otdel_razrabotki",
+    "position": "programmist",
+    "employees": [
+      "Иванов И. И.",
+      "Петров П. П.",
+      "Сидорова А. А."
+    ],
+    "days": [
+      "День 01.03.2024",
+      "День 02.03.2024"
+    ]
+  }
+}

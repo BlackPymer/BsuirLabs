@@ -1,0 +1,48 @@
+sc_agent_for_searching_working_time_records
+=> nrel_main_idtf:
+    [sc-агент поиска записей учёта рабочего времени]
+    (*
+        <- lang_ru;;
+    *);
+    [sc-agent for searching working time records]
+    (*
+        <- lang_en;;
+    *);
+<- abstract_sc_agent;
+=> nrel_primary_initiation_condition:
+    (sc_event_after_generate_outgoing_arc => action_initiated);
+=> nrel_initiation_condition_and_result:
+    (..sc_agent_for_searching_working_time_records_condition => ..sc_agent_for_searching_working_time_records_result);
+=> nrel_sc_agent_action_class:
+    action_search_working_time_records;
+<= nrel_sc_agent_key_sc_elements:
+{
+    action_initiated;
+    action_search_working_time_records
+};
+=> nrel_inclusion:
+    .platform_independent_implementation_of_sc_agent_for_searching_working_time_records
+    (*
+        <- platform_independent_abstract_sc_agent;;
+        <= nrel_sc_agent_program:
+        {
+            agent_program_for_searching_working_time_records;
+            program_for_searching_working_time_records
+        };;
+
+        -> scp_agent_for_searching_working_time_records
+        (*
+            <- active_sc_agent;;
+        *);;
+    *);;
+
+..sc_agent_for_searching_working_time_records_condition
+= [*
+    action_search_working_time_records _-> .._action;;
+    action_initiated _-> .._action;;
+*];;
+
+..sc_agent_for_searching_working_time_records_result
+= [*
+    concept_employee _-> .._employee;;
+*];;

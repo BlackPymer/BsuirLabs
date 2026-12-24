@@ -1,0 +1,86 @@
+{
+  "commands": [
+    {
+      "info": {
+        "command_idtf": "ui_menu_for_searching_working_time_records",
+        "command": "Найти записи учёта рабочего времени в подразделении по должности",
+        "is_atom_command": true,
+        "is_view_kb_command": true
+      },
+      "template_members": [
+        "действие. поиск записей учёта рабочего времени в подразделении по должности",
+        "1'",
+        "ScAddr(115631)",
+        "2'",
+        "ScAddr(345050)",
+        "ScAddr(122214)",
+        "действие"
+      ]
+    },
+    {
+      "info": {
+        "command_idtf": "ui_menu_for_searching_working_time_records_cpp",
+        "command": "Найти записи учёта рабочего времени в подразделении (C++)",
+        "is_atom_command": true,
+        "is_view_kb_command": true
+      },
+      "template_members": [
+        "действие. поиск записей учёта рабочего времени в подразделении (реализация на C++)",
+        "1'",
+        "ScAddr(115631)",
+        "2'",
+        "ScAddr(208273)",
+        "ScAddr(122214)",
+        "действие"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "action_class": "action_search_working_time_records",
+      "department": "otdel_razrabotki",
+      "position": "programmist",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник",
+        "Иванов И. И.",
+        "график работы",
+        "График 5/2",
+        "Петров П. П.",
+        "Сидорова А. А."
+      ]
+    },
+    {
+      "action_class": "action_search_working_time_records",
+      "department": "otdel_razrabotki",
+      "position": "tester",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник"
+      ]
+    },
+    {
+      "action_class": "action_search_working_time_records_cpp",
+      "department": "otdel_razrabotki",
+      "position": "programmist",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник",
+        "Сидорова А. А.",
+        "график работы",
+        "График 5/2",
+        "Петров П. П.",
+        "Иванов И. И."
+      ]
+    },
+    {
+      "action_class": "action_search_working_time_records_cpp",
+      "department": "otdel_razrabotki",
+      "position": "tester",
+      "status": "action_finished_successfully",
+      "members": [
+        "сотрудник"
+      ]
+    }
+  ]
+}

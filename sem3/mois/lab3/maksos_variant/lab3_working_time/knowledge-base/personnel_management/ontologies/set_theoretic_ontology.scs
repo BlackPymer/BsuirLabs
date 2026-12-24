@@ -1,0 +1,51 @@
+set_theoretic_ontology_of_working_time = [*
+<- concept_set_theoretic_ontology_of_subject_domain;;
+
+concept_employee
+=> nrel_subdividing: {
+    concept_staff_employee;
+    concept_intern;
+    concept_part_time_worker
+};;
+
+concept_staff_employee
+=> nrel_subdividing: {
+    concept_specialist;
+    concept_manager
+};;
+
+concept_mark
+=> nrel_subdividing: {
+    concept_arrival_mark;
+    concept_departure_mark
+};;
+
+concept_staff_employee
+<= nrel_inclusion:
+    concept_employee;;
+
+concept_intern
+<= nrel_inclusion:
+    concept_employee;;
+
+concept_part_time_worker
+<= nrel_inclusion:
+    concept_employee;;
+
+concept_specialist
+<= nrel_inclusion:
+    concept_staff_employee;;
+
+concept_manager
+<= nrel_inclusion:
+    concept_staff_employee;;
+
+concept_arrival_mark
+<= nrel_inclusion:
+    concept_mark;;
+
+concept_departure_mark
+<= nrel_inclusion:
+    concept_mark;;
+
+*];;

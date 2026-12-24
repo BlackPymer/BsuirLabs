@@ -1,0 +1,13 @@
+action_search_working_time_records
+<- sc_node_class;
+=> nrel_main_idtf:
+    [действие. поиск записей учёта рабочего времени в подразделении по должности]
+    (*
+        <- lang_ru;;
+    *);
+    [action. search working time records in department by position]
+    (*
+        <- lang_en;;
+    *);
+<= nrel_inclusion:
+    information_action;;

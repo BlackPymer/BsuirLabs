@@ -1,0 +1,20 @@
+nrel_has_absence
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [имеет отсутствие*]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [has absence*]
+    (* <- lang_en;; *);
+<- rrel_explored_relation:
+    subject_domain_of_working_time;
+=> nrel_first_domain:
+    concept_employee;
+=> nrel_second_domain:
+    concept_absence;
+=> nrel_definition:
+    [Отношение между сотрудником и зафиксированным периодом его отсутствия.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A relation between an employee and a recorded absence period.]
+    (* <- lang_en;; *);;

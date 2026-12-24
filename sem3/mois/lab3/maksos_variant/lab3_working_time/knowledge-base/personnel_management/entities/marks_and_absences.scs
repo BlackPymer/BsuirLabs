@@ -1,0 +1,58 @@
+subject_domain_of_working_time = [*
+
+bolnichny_ivanov
+<- concept_absence;
+=> nrel_main_idtf:
+    [Больничный Иванов]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Sick leave Ivanov]
+    (* <- lang_en;; *);;
+
+mark_prihod_01
+<- concept_arrival_mark;
+=> nrel_main_idtf:
+    [Отметка приход 01]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Arrival mark 01]
+    (* <- lang_en;; *);
+=> nrel_has_time_type:
+    rabochee_vremya;
+=> nrel_arrival_time:
+    [2024-03-01T09:00:00]
+    (* <- concept_datetime;; *);;
+
+mark_uhod_01
+<- concept_departure_mark;
+=> nrel_main_idtf:
+    [Отметка уход 01]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Departure mark 01]
+    (* <- lang_en;; *);
+=> nrel_has_time_type:
+    rabochee_vremya;
+=> nrel_departure_time:
+    [2024-03-01T18:00:00]
+    (* <- concept_datetime;; *);;
+
+rabochee_vremya
+<- concept_time_type;
+=> nrel_main_idtf:
+    [Рабочее время]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Working time]
+    (* <- lang_en;; *);;
+
+sverhurochnoe_vremya
+<- concept_time_type;
+=> nrel_main_idtf:
+    [Сверхурочное время]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [Overtime]
+    (* <- lang_en;; *);;
+
+*];;

@@ -1,0 +1,16 @@
+# Генерируемые артефакты
+ostis/kb.bin/
+ostis/logs/*
+!ostis/logs/.gitkeep
+problem-solver/build/
+problem-solver/working-time-processing-module/test/repo/
+problem-solver/working-time-processing-module/build/
+spade/.venv/
+sparql/.venv/
+spade/__pycache__/
+sparql/__pycache__/
+ostis/__pycache__/
+__pycache__/
+*.pyc
+
+problem-solver/working-time-processing-module/test/cmake_test_discovery_*.json

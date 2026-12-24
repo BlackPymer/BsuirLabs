@@ -1,0 +1,19 @@
+Test project /home/maksim/Documents/labs/sem3/mois/lab3/maksos_variant/lab3_working_time/problem-solver/build/Release
+    Start 1: WorkingTimeRecordsAgentTest.ReturnsMatchingEmployeesWithSchedule
+1/7 Test #1: WorkingTimeRecordsAgentTest.ReturnsMatchingEmployeesWithSchedule .........   Passed    0.02 sec
+    Start 2: WorkingTimeRecordsAgentTest.ReturnsEmptyResultWithoutMatchingEmployees
+2/7 Test #2: WorkingTimeRecordsAgentTest.ReturnsEmptyResultWithoutMatchingEmployees ...   Passed    0.02 sec
+    Start 3: WorkingTimeRecordsAgentTest.ExcludesEmployeeWithoutSchedule
+3/7 Test #3: WorkingTimeRecordsAgentTest.ExcludesEmployeeWithoutSchedule ..............   Passed    0.02 sec
+    Start 4: WorkingTimeRecordsAgentTest.FailsWithoutArguments
+4/7 Test #4: WorkingTimeRecordsAgentTest.FailsWithoutArguments ........................   Passed    0.02 sec
+    Start 5: WorkingTimeRecordsAgentTest.FailsForInvalidDepartmentClass
+5/7 Test #5: WorkingTimeRecordsAgentTest.FailsForInvalidDepartmentClass ...............   Passed    0.02 sec
+    Start 6: WorkingTimeRecordsAgentTest.FailsForInvalidPositionClass
+6/7 Test #6: WorkingTimeRecordsAgentTest.FailsForInvalidPositionClass .................   Passed    0.02 sec
+    Start 7: WorkingTimeRecordsAgentTest.RepeatedRequestReturnsSameResult
+7/7 Test #7: WorkingTimeRecordsAgentTest.RepeatedRequestReturnsSameResult .............   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.16 sec

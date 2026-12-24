@@ -1,0 +1,20 @@
+nrel_has_time_type
+<- sc_node_non_role_relation;
+=> nrel_main_idtf:
+    [имеет вид времени*]
+    (* <- lang_ru;; *);
+=> nrel_main_idtf:
+    [has time type*]
+    (* <- lang_en;; *);
+<- rrel_explored_relation:
+    subject_domain_of_working_time;
+=> nrel_first_domain:
+    concept_mark;
+=> nrel_second_domain:
+    concept_time_type;
+=> nrel_definition:
+    [Отношение между отметкой и видом учитываемого времени.]
+    (* <- lang_ru;; *);
+=> nrel_definition:
+    [A relation between a mark and the type of accounted time.]
+    (* <- lang_en;; *);;
